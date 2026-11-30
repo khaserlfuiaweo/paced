@@ -44,40 +44,40 @@ colors:
   stop-soft-night: "#3B1E19"
 typography:
   display:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(28px, 7vw, 34px)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "22px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "17px"
     fontWeight: 500
     lineHeight: 1.3
   body:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.45
   label:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "14px"
     fontWeight: 600
     lineHeight: 1.3
   figure:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: 1
     fontFeature: "tnum"
   timer:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(64px, 19vw, 100px)"
     fontWeight: 500
     lineHeight: 1
@@ -182,7 +182,7 @@ On 2026-11-30 the owner said the app had "a lot of small random UI issues" and d
 - Rows with a round checkbox, the name, one small grey line with date chips, and a quiet ▶.
 - Rows separated by hairlines that start after the checkbox, as in Google Tasks; no row cards. Only the task being edited lifts into a card.
 - One accent colour (blue by default, chosen in Settings) for the add row, ticks, the active tab, primary buttons and the now line.
-- Inter for everything, clocks included (tabular figures). Neutral grays, no beige or cream, and a crisp blue (#1A73E8, dark #8AB4F8).
+- Plus Jakarta Sans for everything, clocks bold with tabular figures. Neutral grays and Paced's own deep teal (#0F766E, dark #5EEAD4).
 - One centered column, never side-by-side panes.
 
 ## Scales
@@ -215,7 +215,7 @@ The `now`, `hl-*` and `margin` tokens in the front matter are left from the note
 
 ## Typography
 
-**Font:** Inter (with system-ui) for every word and number; clocks use tabular figures. On 2026-11-30 a tester said the UI "looks cursed", so the quirky Atkinson Hyperlegible font and the warm cream-on-blue colours were replaced with Inter and neutral grays.
+**Font:** Plus Jakarta Sans (with system-ui) for every word and number; clocks use tabular figures. On 2026-11-30 a tester said the UI "looks cursed", so the quirky Atkinson Hyperlegible font and the warm cream-on-blue colours were replaced with Inter and neutral grays.
 
 ### Hierarchy
 - **Display** (700, clamp(28px, 7vw, 34px)): page titles such as History.
@@ -227,7 +227,7 @@ The `now`, `hl-*` and `margin` tokens in the front matter are left from the note
 
 ## Layout
 
-One centered column, max-width 632px (792px from 1400px). Header: the logo (an accent circle with a white check, also the tab icon) and wordmark on the left, Settings on the right, then the **My tasks | Today | History** tabs with an accent underline on the selected one. A visually hidden h1 names each view for screen readers.
+One centered column, max-width 632px (792px from 1400px). Header: the logo (a rounded accent tile with a white ring three-quarters closed around a dot, like a steady timer; also the tab icon. It replaced a check-in-a-circle that looked too much like Google Tasks) and wordmark on the left, Settings on the right, then the **My tasks | Today | History** tabs with an accent underline on the selected one. A visually hidden h1 names each view for screen readers.
 
 My tasks: Add a task row, the list, then **Templates (n)** and **Completed (n)** fold buttons. Today: Next up card, the timeline, then **Not on today yet**, whose rows have a grip and a **+** to add them after what's planned.
 
@@ -235,6 +235,9 @@ Sheets rise from the bottom on phones and float centered from 700px. The running
 
 ### Computer screens
 From 1000px wide, a fixed 256px navigation sidebar sits on the left (logo, Tasks / Today / History, Lists with counts, New list, Settings at the bottom), with rows 40px tall and pill-shaped, the chosen one in accent-soft. The content column beside it is 760px (880px from 1500px), centered in the space left. The top header and list chips are hidden there; each page gets a 28px title instead. The running bar, select bar and toast center under the content. The owner asked for this on 2026-11-30 because the empty space either side of the narrow column felt wrong. It's navigation only, still one content column.
+
+### Identity (2026-11-30)
+The owner said the app looked too much like Google Tasks. The structure stays, but Paced gets its own identity: deep teal instead of Google blue (blue is still a choice in Settings), Plus Jakarta Sans instead of Inter, and the logo's pace ring as a signature. It appears in two places (a third, a day line above the list, was tried and removed): the **today ring** (worked today out of worked plus planned, in the sidebar or the phone header), and a thin **progress ring** around a timed task's ▶ (by step minutes).
 
 ## Elevation & Depth
 

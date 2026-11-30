@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script src="firebase-config.js"></script>
-<script>window.PACED_BUILT = '2026-11-30 23:08 UTC';</script>
+<script>window.PACED_BUILT = '2026-11-30 23:19 UTC';</script>
 <meta charset="utf-8">
 <title>Paced</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 /* World: a calm to-do list, laid out like Google Tasks. My tasks is only the list; Today holds the timeline and Next up.
    Layout: one centered column with two tabs; sheets rise from the bottom on phones and float centered on wide screens; the working screen takes the whole screen */
@@ -17,9 +17,9 @@
   --muted: #5F6368;
   --line: #E3E5E8;
   --pencil: #80868B;
-  --accent: #1A73E8;
+  --accent: #0F766E;
   --accent-ink: #FFFFFF;
-  --accent-soft: #E8F0FE;
+  --accent-soft: #DDF3EF;
   --warn-on-ink: #E9AC4F; /* amber that reads on the inverted running bar */
   --zone: #1D7650;
   --zone-soft: #D8EFE3;
@@ -30,9 +30,9 @@
   --scrim: rgba(20, 24, 32, .4);
   --shadow: 0 1px 2px rgba(20, 24, 32, .06), 0 8px 24px rgba(20, 24, 32, .08);
   /* One plain, familiar font everywhere. Clocks use it too, with even-width digits. */
-  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* One type scale and one corner scale for everything */
   --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 28px;
   --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
@@ -40,7 +40,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #131314; --surface: #1E1F20; --surface-2: #2A2B2D; --ink: #E3E3E3; --muted: #A8ABB0; --line: #303134; --pencil: #8E9196;
-    --accent: #8AB4F8; --accent-ink: #0B1E3F; --accent-soft: #233350;
+    --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
     --warn-on-ink: #8A5300;
     --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
     --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
@@ -49,7 +49,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #131314; --surface: #1E1F20; --surface-2: #2A2B2D; --ink: #E3E3E3; --muted: #A8ABB0; --line: #303134; --pencil: #8E9196;
-  --accent: #8AB4F8; --accent-ink: #0B1E3F; --accent-soft: #233350;
+  --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
   --warn-on-ink: #8A5300;
   --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
   --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
@@ -237,6 +237,21 @@ button.prow-body { cursor: pointer; }
 .prow.live { background: var(--accent-soft); }
 .prow.lifted { width: min(260px, 70%); }
 .prow.lifted .prow-meta, .prow.lifted .prow-acts { display: none; }
+/* Paced's own pieces */
+.ring-track { stroke: var(--line); }
+.ring-fill { stroke: var(--accent); }
+.today-ring { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 6px; border: none; border-radius: 999px; background: none; color: var(--ink); font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums; text-align: left; }
+.today-ring:hover { background: var(--surface-2); }
+.today-ring span { display: grid; white-space: nowrap; line-height: 1.3; }
+.today-ring b { color: var(--accent); font-weight: 700; }
+.today-ring small { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); }
+.today-ring.compact span { display: block; }
+.today-ring.compact { padding: 0 10px 0 4px; gap: 6px; font-size: var(--fs-xs); color: var(--muted); }
+@media (max-width: 420px) { .today-ring.compact span { display: none; } }
+.side .today-ring { width: 100%; }
+.play { position: relative; }
+.play .ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.play .ring .ring-track { stroke: transparent; }
 /* Choosing several tasks */
 .check.box > span { border-radius: 5px; }
 .task.picked { background: var(--accent-soft); }
@@ -695,6 +710,15 @@ body.wide .toast { left: calc(50% + var(--side-w) / 2); }
 @keyframes fade { from { opacity: 0; } }
 .focus-in:focus { outline: none; }
 .focus-in { max-width: 560px; margin: 0 auto; padding-block: 14px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+/* On a computer the timer gets room: a wider column, a bigger clock, and the clock sitting a third of the way down */
+@media (min-width: 1000px) {
+  .focus-in { max-width: 680px; padding-block: 20px 72px; gap: 24px; }
+  .focus .hero { padding-block: clamp(32px, 12vh, 120px) 8px; }
+  .focus .timer { font-size: clamp(100px, 11vw, 148px); margin-top: 18px; }
+  .focus .step-name { font-size: 32px; }
+  .focus .hero .bar { max-width: 320px; }
+  .focus .actions { margin-top: 24px; }
+}
 .fbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 40px; }
 .fbar-end { position: relative; display: flex; align-items: center; gap: 2px; }
 .fbar-end .icon-btn[aria-expanded="true"] { background: var(--surface-2); color: var(--ink); }
@@ -710,7 +734,7 @@ body.wide .toast { left: calc(50% + var(--side-w) / 2); }
 .eyebrow { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
 .step-name { font: 700 var(--fs-xl)/1.2 var(--font-display); letter-spacing: -.01em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
 .hero { display: grid; justify-items: center; text-align: center; gap: 6px; padding-block: 14px 4px; }
-.timer { font: 600 clamp(64px, 19vw, 100px)/1 var(--font-mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 14px; }
+.timer { font: 700 clamp(64px, 19vw, 100px)/1 var(--font-mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 14px; }
 .timer .colon { display: inline-block; margin: 0 .02em; transform: translateY(-.06em); }
 .timer.paused { color: var(--muted); }
 .est-line { color: var(--muted); font-size: var(--fs-sm); }
@@ -949,7 +973,7 @@ body.has-mini .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 'use strict';
 
 const ICON = {
-  mark: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.2 12.4l3.2 3.2 6.4-6.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  mark: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="bg" x="1" y="1" width="22" height="22" rx="7" fill="currentColor"/><path d="M12 6.2a5.8 5.8 0 1 1-5.8 5.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="12" cy="12" r="1.9" fill="#fff"/></svg>',
   plus: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
   plusCircle: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
   play: '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z" fill="currentColor"/></svg>',
@@ -1225,9 +1249,9 @@ function methodStats() {
 
 /* Look and feel: accent color and light/dark, saved with your account. [light accent, text on it, soft tint] / same for dark. */
 const COLORS = {
+  teal: { name: 'Teal', light: ['#0F766E', '#FFFFFF', '#DDF3EF'], dark: ['#5EEAD4', '#042F2E', '#123B37'] },
   ink: { name: 'Ink', light: ['#1F1F1F', '#FFFFFF', '#F1F3F4'], dark: ['#E3E3E3', '#131314', '#2A2B2D'] },
   blue: { name: 'Blue', light: ['#1A73E8', '#FFFFFF', '#E8F0FE'], dark: ['#8AB4F8', '#0B1E3F', '#233350'] },
-  teal: { name: 'Teal', light: ['#0D7373', '#FFFFFF', '#D8EFEE'], dark: ['#5FD0CC', '#052625', '#133433'] },
   purple: { name: 'Purple', light: ['#6B3FC4', '#FFFFFF', '#ECE4FA'], dark: ['#B79CFF', '#1E1035', '#2B2147'] },
   pink: { name: 'Pink', light: ['#B5356F', '#FFFFFF', '#F8E1EC'], dark: ['#F28DB9', '#33101F', '#3A1C2B'] },
   orange: { name: 'Orange', light: ['#AD4E0C', '#FFFFFF', '#FBE7D6'], dark: ['#F4A261', '#2E1606', '#3A2514'] },
@@ -1235,14 +1259,14 @@ const COLORS = {
 };
 let themeSetByApp = false;
 function applyLook() {
-  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS.blue;
+  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS.teal; // Paced's own teal, unless you picked another color
   let el = document.getElementById('look-vars');
   if (!el) { el = document.createElement('style'); el.id = 'look-vars'; document.body.appendChild(el); } // after the page's own styles, so it wins
   const v = ([a, ink, soft]) => `--accent:${a};--accent-ink:${ink};--accent-soft:${soft};`;
   el.textContent = `:root{${v(c.light)}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${v(c.dark)}}}:root[data-theme="dark"]{${v(c.dark)}}`;
   // The browser tab icon: the same metronome as the header, in your color.
   const mark = ICON.mark.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')
-    .replace('aria-hidden="true">', `><style>circle{fill:${c.light[0]}}</style>`);
+    .replace('aria-hidden="true">', `><style>.bg{fill:${c.light[0]}}</style>`);
   const href = 'data:image/svg+xml,' + encodeURIComponent(mark);
   let icon = document.getElementById('tab-icon');
   if (!icon) { icon = document.createElement('link'); icon.id = 'tab-icon'; icon.rel = 'icon'; icon.type = 'image/svg+xml'; document.head.appendChild(icon); }
@@ -2228,10 +2252,31 @@ const wideChanged = () => { if (document.body.classList.contains('wide') !== isW
 WIDE.addEventListener('change', wideChanged);
 window.addEventListener('resize', wideChanged);
 const onMainScreen = () => ['home', 'today', 'history'].includes(state.view);
+/* ----- Paced's own pieces: the pace ring, and progress on tasks ----- */
+// A ring that fills from the top, clockwise. frac is 0 to 1.
+function ringSVG(frac, size = 28, width = 3) {
+  const r = (size - width) / 2, c = 2 * Math.PI * r, f = clamp(frac || 0, 0, 1);
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${width}" fill="none"/>${f > 0 ? `<circle class="ring-fill" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-width="${width}" fill="none" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ''}</svg>`;
+}
+// Time worked today, including the step running now, and what's still planned for the rest of the day.
+function todayPace() {
+  const a = state.meta.session?.active;
+  const done = perfStats({ span: 'day', at: dateKey() }, perfEvents()).sec;
+  const running = a && !a.pausedAt ? Math.max(0, elapsedSec(a) - (a.mark || a.carry || 0)) : 0;
+  const worked = done + running, left = layoutDay().planMin * 60;
+  return { worked, total: worked + left };
+}
+// The today ring: worked out of worked plus planned. Hidden on a day with nothing planned or done.
+function todayRingHTML(compact) {
+  const { worked, total } = todayPace();
+  if (total < 60) return '';
+  const short = sec => sec < 60 ? '0 min' : fmtMin(sec / 60), words = `${short(worked)} of ${short(total)}`;
+  return `<button class="today-ring${compact ? ' compact' : ''}" data-act="show-today" title="Today: ${words} worked" aria-label="Today: ${words} worked. Open Today.">${ringSVG(worked / total, compact ? 26 : 30, 3)}<span><b>${short(worked)}</b> of ${short(total)}${compact ? '' : '<small>worked today</small>'}</span></button>`;
+}
 function topbarHTML() {
   const tab = (v, label, dot) => `<button class="tab" role="tab" data-act="show-${v}" aria-selected="${state.view === v}" aria-controls="main">${label}${dot ? '<span class="tab-dot" title="Yesterday left something unfinished"></span>' : ''}</button>`;
   return `<div class="brand-row"><div class="brand">${ICON.mark}<span class="brand-name">Paced</span></div>
-    <div class="row-actions"><button class="icon-btn" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}</button></div></div>
+    <div class="row-actions">${todayRingHTML(true)}<button class="icon-btn" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}</button></div></div>
     <div class="tabs" role="tablist" aria-label="Views">${tab('home', 'Tasks')}${tab('today', 'Today', state.view !== 'today' && !!carryOver())}${tab('history', 'History')}</div>`;
 }
 
@@ -2911,10 +2956,13 @@ function taskHTML(t, lay) {
   const current = live && (!a?.batch || listOwner(a, a.stepId)?.id === t.id);
   if (live) parts.unshift(`<span class="live-word">${current ? 'Working on this now' : 'Next in Quick tasks'}</span>`);
   const multi = total > 1 && !isSelf(t), timed = isTimed(t);
+  // How much of the task is done, by minutes where steps have them: shown as a ring around ▶.
+  const weight = st => st.est || 1, all = t.steps.reduce((n, st) => n + weight(st), 0);
+  const progress = all ? t.steps.filter(st => st.done).reduce((n, st) => n + weight(st), 0) / all : 0;
   // A plain task has no ▶. With nothing left to do there's nothing to start, so the button is for adding more.
   const action = !timed ? '' : !total || (!left && !stepsLeft(t).length && !live)
     ? `<button class="btn text" data-act="add-steps" data-id="${t.id}">${total ? 'Add a step' : 'Add steps'}</button>`
-    : `<button class="play${live ? ' live' : ''}${live && (!current || a.autoStopped || a.pausedAt) ? ' wait' : ''} start" data-act="focus-task" data-id="${t.id}" title="${live ? 'Open the timer' : 'Start'}" aria-label="${live ? 'Open the timer for' : 'Start'} “${esc(t.title)}”">${live ? '<span class="dot"></span>' : ICON.play}</button>`;
+    : `<button class="play${live ? ' live' : ''}${live && (!current || a.autoStopped || a.pausedAt) ? ' wait' : ''} start" data-act="focus-task" data-id="${t.id}" title="${live ? 'Open the timer' : 'Start'}" aria-label="${live ? 'Open the timer for' : 'Start'} “${esc(t.title)}”${progress > 0 ? `, ${Math.round(progress * 100)}% done` : ''}">${progress > 0 ? ringSVG(progress, 34, 2.5) : ''}${live ? '<span class="dot"></span>' : ICON.play}</button>`;
   return `<li class="task" data-id="${t.id}">
     <button class="check" data-act="complete-task" data-id="${t.id}" title="Mark as done" aria-label="Mark “${esc(t.title)}” as done"><span>${ICON.check}</span></button>
     <button class="task-body" data-act="open-task" data-id="${t.id}" aria-label="${esc(t.title)}. Click to change it.">
@@ -3055,6 +3103,7 @@ function sideHTML() {
   const list = (id, name) => edit?.id && edit.id === id ? form : `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
   return `<div class="side-in">
     <div class="brand side-brand">${ICON.mark}<span class="brand-name">Paced</span></div>
+    ${todayRingHTML(false)}
     <div class="side-group">
       ${nav('home', ICON.check, 'Tasks')}${nav('today', ICON.clock, 'Today', v !== 'today' && !!carryOver())}${nav('history', ICON.history, 'History')}
     </div>
@@ -3627,7 +3676,7 @@ window.addEventListener('resize', () => { autosizeAll($('#layer')); autosizeAll(
 const setRow = (label, desc, control, id) => `<div class="set-row"><div class="set-text">${id ? `<label for="${id}">${label}</label>` : `<b>${label}</b>`}${desc ? `<small>${desc}</small>` : ''}</div><div class="set-ctl">${control}</div></div>`;
 const setSelect = (id, setting, cur, opts) => `<select id="${id}" class="text-input set-select" data-setting="${setting}">${opts.map(([v, l]) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 function lookHTML(enter) {
-  const look = state.meta.look || {}, theme = look.theme || 'auto', color = COLORS[look.color] ? look.color : 'blue';
+  const look = state.meta.look || {}, theme = look.theme || 'auto', color = COLORS[look.color] ? look.color : 'teal';
   const themeBtn = (v, label) => `<button class="seg-btn${theme === v ? ' on' : ''}" data-act="look-theme" data-v="${v}" aria-pressed="${theme === v}">${label}</button>`;
   const sound = state.meta.sound !== false, n = Alert.notifyState();
   const notify = n === 'ask' ? '<button class="btn tonal" data-act="alert-notify">Turn on</button>' : `<span class="set-state">${{ on: 'On', blocked: 'Blocked', none: 'Not available' }[n]}</span>`;
