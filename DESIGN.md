@@ -2,18 +2,18 @@
 name: Paced
 description: A calm to-do list laid out like Google Tasks, with a Today tab for the timeline.
 colors:
-  page: "#F7F7F3"
-  page-night: "#15181F"
+  page: "#FFFFFF"
+  page-night: "#131314"
   sheet: "#FFFFFF"
-  sheet-night: "#1B1F28"
-  shade: "#ECEDE8"
-  shade-night: "#262B36"
-  ink: "#1A1D24"
-  ink-night: "#E7E4DA"
-  muted: "#5B606C"
-  muted-night: "#9A9DA6"
-  rule: "#D5DDE8"
-  rule-night: "#282E3A"
+  sheet-night: "#1E1F20"
+  shade: "#F1F3F4"
+  shade-night: "#2A2B2D"
+  ink: "#1F1F1F"
+  ink-night: "#E3E3E3"
+  muted: "#5F6368"
+  muted-night: "#A8ABB0"
+  rule: "#E3E5E8"
+  rule-night: "#303134"
   pencil: "#8A8F99"
   pencil-night: "#7F8490"
   margin: "#E7A9BC"
@@ -44,40 +44,40 @@ colors:
   stop-soft-night: "#3B1E19"
 typography:
   display:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(28px, 7vw, 34px)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "22px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "17px"
     fontWeight: 500
     lineHeight: 1.3
   body:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.45
   label:
-    fontFamily: "Atkinson Hyperlegible Next, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "14px"
     fontWeight: 600
     lineHeight: 1.3
   figure:
-    fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: 1
     fontFeature: "tnum"
   timer:
-    fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, SF Mono, Menlo, Consolas, monospace"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(64px, 19vw, 100px)"
     fontWeight: 500
     lineHeight: 1
@@ -182,7 +182,7 @@ On 2026-11-30 the owner said the app had "a lot of small random UI issues" and d
 - Rows with a round checkbox, the name, one small grey line with date chips, and a quiet ▶.
 - Rows separated by hairlines that start after the checkbox, as in Google Tasks; no row cards. Only the task being edited lifts into a card.
 - One accent colour (blue by default, chosen in Settings) for the add row, ticks, the active tab, primary buttons and the now line.
-- Atkinson Hyperlegible Next for everything; mono only for the clocks.
+- Inter for everything, clocks included (tabular figures). Neutral grays, no beige or cream, and a crisp blue (#1A73E8, dark #8AB4F8).
 - One centered column, never side-by-side panes.
 
 ## Scales
@@ -215,7 +215,7 @@ The `now`, `hl-*` and `margin` tokens in the front matter are left from the note
 
 ## Typography
 
-**Font:** Atkinson Hyperlegible Next (with system-ui) for every word. **Mono:** Atkinson Hyperlegible Mono only for the timer, the running bar time and the pop-out timer.
+**Font:** Inter (with system-ui) for every word and number; clocks use tabular figures. On 2026-11-30 a tester said the UI "looks cursed", so the quirky Atkinson Hyperlegible font and the warm cream-on-blue colours were replaced with Inter and neutral grays.
 
 ### Hierarchy
 - **Display** (700, clamp(28px, 7vw, 34px)): page titles such as History.
