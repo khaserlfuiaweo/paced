@@ -254,6 +254,15 @@ The owner said on 2026-11-30 that Add a task should clearly be the main thing on
 ### Editor (in place)
 The row grows into a card: the name as a textarea, a summary line, chips for **Add a due date** and **Plan when to work on it** (calendar opens under them), minutes for a one-step task, steps as subtasks with quiet minute fields, an **Add a step** row, the checklist switch, then delete, **Done** and **Start**. Escape, Done or a click outside closes it and keeps what was typed.
 
+### Plain and timed rows
+A plain task (no minutes, nothing recorded) has no ▶ and no minutes anywhere: circle, name, details snippet, grey line, steps. A timed task adds ▶ and minutes. Steps always show indented under their task.
+
+### List chips
+Pill chips above the add box (`My tasks 4`, `School 2`), the chosen one in accent-soft. **+ New list** is a text button that turns into an inline pill input. The chosen list's ⋯ menu (Rename, Delete) uses the shared menu style. Select sits at the right of the same row.
+
+### Selection bar
+A sheet-coloured floating bar at the bottom (16px corners, hairline and lift) with the count and text buttons with icons: Due date and Move to open menus upward, then Complete, Delete (red text) and ✕. Below 520px the buttons show icons only. Selected rows get an accent-soft fill and square checkboxes.
+
 ### Completed and Templates
 Fold buttons with a chevron at the end of the list. Completed rows have a filled check (press to put back) and a struck-through name; opening one shows Save as template, Put back and Delete for good.
 
