@@ -73,8 +73,9 @@ input, textarea { caret-color: var(--ink); }
 html { scrollbar-color: var(--pencil) transparent; }
 .muted { color: var(--muted); }
 
-.app { max-width: 632px; margin: 0 auto; padding: 22px var(--side-r) 96px var(--side-l); }
-.topbar { max-width: 632px; margin: 0 auto; padding: 12px var(--side-r) 0 var(--side-l); }
+:root { --col: 632px; --side-w: 256px; }
+.app { max-width: var(--col); margin: 0 auto; padding: 22px var(--side-r) 96px var(--side-l); }
+.topbar { max-width: var(--col); margin: 0 auto; padding: 12px var(--side-r) 0 var(--side-l); }
 .topbar:empty { display: none; }
 /* One spacing rhythm on the main screens: 16px under the tabs, 12px between the parts of a list */
 .topbar:not(:empty) ~ .app { padding-top: 16px; }
@@ -83,6 +84,7 @@ html { scrollbar-color: var(--pencil) transparent; }
 .brand svg { color: var(--accent); width: 22px; height: 22px; }
 /* My tasks | Today: two tabs under the name, like Google Tasks' lists */
 .tabs { display: flex; gap: 4px; margin-top: 6px; border-bottom: 1px solid var(--line); }
+.tab:first-child { margin-left: -14px; }
 .tab { position: relative; display: inline-flex; align-items: center; gap: 6px; border: none; background: none; padding: 11px 14px; white-space: nowrap; font-weight: 600; font-size: var(--fs-sm); color: var(--muted); border-radius: var(--r-sm) var(--r-sm) 0 0; }
 .tab:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
 .tab[aria-selected="true"] { color: var(--accent); }
@@ -168,21 +170,23 @@ button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
 .tstep.done > span { color: var(--muted); text-decoration: line-through; }
 .tstep small { font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Completed and Templates fold away at the bottom of the list */
-.fold-btn { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 16px; padding: 8px 8px; border: none; border-radius: 0; background: none; color: var(--ink); font-weight: 600; font-size: var(--fs-sm); text-align: left; }
+.fold-btn { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 16px; padding: 8px 4px; border: none; border-radius: 0; background: none; color: var(--ink); font-weight: 600; font-size: var(--fs-sm); text-align: left; }
 .fold-btn:hover { color: var(--accent); }
 .fold-btn svg { color: var(--muted); transition: transform .15s; }
 .fold-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .done-list .task-title { color: var(--muted); text-decoration: line-through; }
 .done-acts { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 10px 6px; }
 .grip-cell { width: 44px; height: 46px; display: grid; place-items: center; color: var(--pencil); }
-.plan-add { color: var(--accent); }
+.plan-add { width: 34px; height: 34px; margin-top: 6px; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--line); }
 .plan-add:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
 .quick-run { display: flex; justify-content: flex-end; margin: 8px 0 0; }
 .quick-run .btn { min-height: 30px; font-size: var(--fs-sm); }
 .muted-in { font-weight: 500; opacity: .75; }
 /* Lists: a row of chips above the add box, with Select on the right */
 .list-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 0; min-height: 36px; }
-.list-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.list-chips { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.list-chips::-webkit-scrollbar { display: none; }
+.list-chips > * { flex: none; }
 .list-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font-weight: 600; font-size: var(--fs-sm); }
 .list-chip:hover { border-color: var(--accent); }
 .list-chip.on { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
@@ -190,21 +194,55 @@ button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
 .list-chip.on .list-count { color: inherit; opacity: .75; }
 .list-new { min-height: 32px; padding-inline: 8px; }
 .list-new svg { width: 15px; height: 15px; }
+@media (max-width: 480px) { .list-chips .list-new { width: 32px; padding: 0; } .list-new-word { display: none; } }
 .list-form .text-input { width: 160px; min-height: 32px; padding: 5px 12px; border-radius: 999px; font-size: var(--fs-sm); }
 .list-tools { display: flex; align-items: center; gap: 2px; flex: none; }
 .list-more { position: relative; }
 .list-menu { right: 0; top: calc(100% + 4px); min-width: 190px; }
-.list-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.list-pick { position: relative; display: inline-flex; align-items: center; color: var(--muted); }
+.list-pick svg { position: absolute; left: 12px; pointer-events: none; }
+.list-pick select { min-height: 34px; padding: 6px 12px 6px 34px; border-radius: 999px; font-size: var(--fs-sm); background: transparent; }
 .list-tag { display: inline-flex; align-items: center; gap: 4px; }
 .list-tag svg { width: 13px; height: 13px; }
+/* Today's plan: a card of rows with a start time on the left */
+.plan-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-top: 4px; }
+.plan-head .section-head { margin: 0; }
+.plan-sum { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.plan-tools { display: flex; align-items: center; gap: 4px; }
+.plan-tools .btn svg { width: 16px; height: 16px; }
+.plan-menu { right: 0; top: calc(100% + 4px); min-width: 220px; }
+#main .plan-rows { margin-top: 12px; }
+#main .plan-list { margin-top: 12px; }
+.prow { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; column-gap: 4px; min-height: 56px; padding: 0 4px 0 0; border-radius: var(--r-sm); }
+.prow + .prow::before { content: ""; position: absolute; left: 72px; right: 8px; top: 0; border-top: 1px solid var(--line); pointer-events: none; }
+.prow:not(.fixed) { cursor: grab; }
+.prow:not(.fixed):hover { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.prow-time { padding-left: 12px; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prow.live .prow-time { color: var(--accent); }
+.prow-body { min-width: 0; display: grid; gap: 2px; padding: 9px 6px; border: none; background: none; text-align: left; color: inherit; }
+button.prow-body { cursor: pointer; }
+.prow:not(.fixed) button.prow-body { cursor: inherit; }
+.prow-title { display: flex; align-items: center; gap: 8px; font-weight: 500; overflow-wrap: anywhere; }
+.prow-title svg { flex: none; width: 16px; height: 16px; color: var(--muted); }
+.prow-meta { font-size: var(--fs-sm); color: var(--muted); }
+.prow-late { color: var(--warn); }
+.prow-acts { display: flex; align-items: center; gap: 2px; }
+.prow-acts .play { margin-top: 0; }
+.prow-acts .icon-btn { width: 34px; height: 34px; }
+.prow.break .prow-title { color: var(--zone); }
+.prow.break .prow-title svg { color: var(--zone); }
+.prow.event .prow-title { color: var(--muted); }
+.prow.live { background: var(--accent-soft); }
+.prow.lifted { width: min(260px, 70%); }
+.prow.lifted .prow-meta, .prow.lifted .prow-acts { display: none; }
 /* Choosing several tasks */
 .check.box > span { border-radius: 5px; }
 .task.picked { background: var(--accent-soft); }
 .task.picked + .task::before, .task.picked::before { border-color: transparent; }
 .selbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.selbar-in { max-width: 632px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 10px 32px rgba(20, 24, 28, .2); }
+.selbar-in { max-width: var(--col); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 10px 32px rgba(20, 24, 28, .2); }
 .sel-count { font-weight: 700; font-size: var(--fs-sm); }
-.sel-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.sel-acts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .sel-acts .btn { padding-inline: 10px; }
 .sel-acts .btn svg { width: 15px; height: 15px; }
 .sel-pop { position: relative; }
@@ -215,26 +253,32 @@ body.has-selbar .app { padding-bottom: 140px; }
 body.has-selbar .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 /* Dragging a task to a new place in the list */
 body.reordering { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-body.reordering .my-tasks > .task:not(.lifted) { transition: transform .15s ease; }
-.task.lifted { z-index: 5; background: var(--surface); box-shadow: var(--shadow); pointer-events: none; }
+#main .tasks { position: relative; }
+.task.lifted, .prow.lifted { z-index: 5; width: min(260px, 70%); background: var(--surface); border-radius: var(--r-md); box-shadow: 0 0 0 1.5px var(--accent), 0 8px 24px rgba(0, 0, 0, .18); pointer-events: none; opacity: .96; }
+.task.lifted .task-title { -webkit-line-clamp: 1; }
+.task.lifted .check { height: 40px; }
+.task.lifted .task-body { padding-block: 9px; }
+.task.lifted .task-steps, .task.lifted .task-notes, .task.lifted .task-meta, .task.lifted .task-acts, .task.lifted .task-ask { display: none; }
+.drop-line { position: absolute; left: 40px; right: 8px; z-index: 4; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+.drop-line::before { content: ""; position: absolute; left: -6px; top: -3.5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); box-sizing: border-box; }
 body.reordering .list-chip:not(.on) { border-style: dashed; border-color: var(--accent); }
 .list-chip.drop { background: var(--accent); border-style: solid; color: var(--accent-ink); transform: scale(1.06); }
 .list-chip.drop .list-count { color: inherit; }
 .task.lifted::before, .task.lifted + .task::before { border-color: transparent; }
 .task-notes { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--fs-sm); color: var(--muted); }
-.edit-notes { width: 100%; min-height: 0; margin: -6px 0 0 -6px; padding: 4px 6px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; font: 400 var(--fs-sm)/1.45 var(--font-body); color: var(--ink); resize: none; overflow: hidden; }
-.edit-notes:hover { border-color: var(--line); }
-.edit-notes:focus { outline: none; border-color: var(--accent); background: var(--bg); }
+.edit-notes { width: 100%; min-height: 40px; margin: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font: 400 var(--fs-sm)/1.45 var(--font-body); color: var(--ink); resize: none; overflow: hidden; }
+.edit-notes:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.edit-notes:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
 .edit-notes::placeholder { color: var(--muted); }
 .task.editing.plain .min-field { display: none; }
 .edit-foot .btn.text { padding-inline: 10px; }
 /* Editing a task right in the list */
 .task.editing { margin: 2px 0; padding: 0 12px 12px 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); cursor: default; }
-.edit-body { grid-column: 2 / -1; min-width: 0; display: grid; gap: 10px; padding-top: 8px; }
+.edit-body { grid-column: 2 / -1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 8px 0 0 6px; }
 .edit-title { font: 600 var(--fs-md)/1.3 var(--font-body) !important; padding: 4px 6px !important; margin-left: -6px; }
 .edit-sum { margin: -6px 0 0; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
 .edit-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.edit-chips .due-row { gap: 2px; }
+.edit-chips .due-row { gap: 6px; }
 .edit-chips .due-btn { padding: 6px 12px; border-radius: 999px; font-size: var(--fs-sm); background: transparent; }
 .edit-chips .field-x { width: 30px; height: 30px; }
 .due-row .due-time { width: auto; min-height: 34px; padding: 6px 10px; border-radius: 999px; font-size: var(--fs-sm); background: transparent; }
@@ -243,20 +287,26 @@ body.reordering .list-chip:not(.on) { border-style: dashed; border-color: var(--
 .steps.subs { margin: 0; }
 .steps.subs .step { grid-template-columns: auto minmax(0, 1fr) auto auto; border-bottom: none; padding: 0; gap: 2px; }
 .steps.subs .step-title { padding: 6px; font-size: var(--fs-md); }
+.edit-chips > .min-field { min-height: 34px; border-radius: 999px; padding-right: 12px; background: transparent; }
 .min-field.quiet { border-color: transparent; background: transparent; }
 .min-field.quiet:hover { border-color: var(--line); }
 .min-field.quiet input { font-family: var(--font-body); font-size: var(--fs-sm); width: 2.6em; padding: 6px 2px; }
 .steps.subs .icon-btn { width: 34px; height: 34px; }
-.sub-add { display: flex; align-items: center; gap: 2px; margin: 0; flex-wrap: nowrap; }
-.sub-add .add-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; color: var(--accent); }
-.sub-add > .text-input { flex: 1; border-color: transparent; background: transparent; padding: 8px 6px; }
-.sub-add > .text-input:focus { border-color: var(--accent); background: var(--bg); }
+/* Add a step looks like a button until you click into it, then it's a field to type in */
+.sub-add { display: flex; align-items: center; gap: 2px; margin: 0; flex-wrap: nowrap; padding: 0 6px 0 4px; border: 1.5px dashed color-mix(in srgb, var(--accent) 50%, var(--line)); border-radius: var(--r-md); background: color-mix(in srgb, var(--accent-soft) 60%, transparent); cursor: text; }
+.sub-add:hover { border-color: var(--accent); }
+.sub-add:focus-within { border-style: solid; border-color: var(--accent); background: var(--bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
+.sub-add .add-icon { width: 32px; height: 38px; flex: none; display: grid; place-items: center; color: var(--accent); }
+.sub-add > .text-input { flex: 1; border: none; background: transparent; padding: 8px 4px; }
+.sub-add > .text-input:focus { box-shadow: none; }
+.sub-add:not(:focus-within) > .text-input::placeholder { color: var(--accent); font-weight: 600; }
 .sub-add:not(:focus-within) .min-field, .sub-add:not(:focus-within) .btn { display: none; }
 .edit-body .list-switch { margin: 0; }
-.edit-foot { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-.edit-foot .spacer { flex: 1; }
+.edit-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 6px; margin-top: 2px; }
+.edit-end { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .edit-foot .icon-btn:hover { color: var(--stop); }
 .empty { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 20px; display: grid; gap: 12px; justify-items: start; }
+.empty-line { margin: 16px 0 0; text-align: center; color: var(--muted); font-size: var(--fs-sm); }
 .empty h2 { font: 700 var(--fs-lg)/1.2 var(--font-display); margin: 0; }
 .empty p { margin: 0; color: var(--muted); max-width: 52ch; }
 .how-list { margin: 0 0 6px; padding-left: 22px; display: grid; gap: 6px; max-width: 52ch; }
@@ -267,7 +317,11 @@ body.reordering .list-chip:not(.on) { border-style: dashed; border-color: var(--
 
 /* The day's timeline: the first card in the column, above your list, in the same width and style.
    It scrolls with the page, and only sticks to the top while you drag something onto it. */
-.day { position: relative; z-index: 21; max-width: 632px; margin: 0 auto; padding: 8px var(--side-r) 8px var(--side-l); background: var(--bg); }
+.day { position: relative; z-index: 21; max-width: var(--col); margin: 0 auto; padding: 24px var(--side-r) 0 var(--side-l); background: var(--bg); }
+.next:not([hidden]) + .day { padding-top: 24px; }
+.next[hidden] + .day { padding-top: 16px; }
+.day:not([hidden]) ~ .app { padding-top: 0; }
+.day:not([hidden]) ~ .app #main > .section-head:first-of-type { margin-top: 28px; }
 body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .day-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 40px; }
 .day-head h2 { font: 700 var(--fs-lg)/1.2 var(--font-display); letter-spacing: -.01em; margin: 0; }
@@ -384,12 +438,13 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 /* One column, with today's timeline above your list. On a big screen it gets a little wider, so the timeline
    shows more of the day, but it stays a single centered column: rows stretched wider are harder to read. */
 /* The one thing to do next, above everything else. When yesterday left work unfinished, it asks about that first. */
-.next { max-width: 632px; margin: 0 auto; padding: 16px var(--side-r) 4px var(--side-l); }
-.next-card { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 14px 14px 14px 18px; border-radius: var(--r-md); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
-.next-card.carry { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.next { max-width: var(--col); margin: 0 auto; padding: 16px var(--side-r) 0 var(--side-l); }
+.next-card { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 14px 14px 14px 18px; border-radius: var(--r-md); background: var(--surface); border: 1.5px solid var(--line); }
+.next-card.carry { background: var(--surface); }
 .next-text { flex: 1 1 240px; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
 .next-text b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font: 700 var(--fs-lg)/1.25 var(--font-display); }
 .next-text span:last-child { font-size: var(--fs-sm); color: var(--muted); }
+.next-eyebrow { font-size: var(--fs-xs); font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
 .next-card .row-actions { gap: 8px; margin-left: auto; }
 /* Add a task: a row at the top of the list with a plus, like Google Tasks. Enter adds it. */
 .quick-add { display: flex; align-items: center; gap: 10px; min-height: 54px; margin: 12px 0 0; padding: 0 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(20, 24, 32, .05); transition: border-color .15s, box-shadow .15s; }
@@ -437,8 +492,42 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
   .start-word { display: none; } /* on the smallest phones the play icon is enough, so the name gets the room */
   .task-toggle { width: 28px; }
 }
+/* Computer screens: a navigation sidebar on the left, and one wider column of content beside it */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.skip:focus { top: 8px; }
+.side { position: fixed; left: 0; top: 0; bottom: 0; z-index: 22; width: var(--side-w); overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg); }
+.side-in { min-height: 100%; display: flex; flex-direction: column; gap: 20px; padding: 16px 12px; }
+.side-brand { padding: 6px 12px 0; font-size: var(--fs-lg); }
+.side-group { display: grid; gap: 2px; }
+.side-label { padding: 0 12px 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.side-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border: none; border-radius: 999px; background: none; color: var(--ink); font-weight: 500; font-size: var(--fs-sm); text-align: left; }
+.side-row svg { flex: none; width: 18px; height: 18px; color: var(--muted); }
+.side-row > span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.side-row:hover { background: var(--surface-2); }
+.side-row.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.side-row.on svg { color: var(--accent); }
+.side .list-chip { border: none; min-height: 40px; }
+.side .list-chip.drop { background: var(--accent); color: var(--accent-ink); transform: none; }
+.side .list-chip.drop svg { color: inherit; }
+body.reordering .side .list-chip:not(.on) { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.side-new { color: var(--accent); }
+.side-new svg { color: var(--accent); }
+.side .list-form { padding: 2px 4px; }
+.side .list-form .text-input { width: 100%; }
+.side-foot { margin-top: auto; }
+.page-title { margin: 0; font: 700 var(--fs-xl)/1.2 var(--font-display); letter-spacing: -.015em; }
+body.wide { --col: 760px; }
+body.wide .topbar { display: none; }
+body.wide .app, body.wide .next, body.wide .day { margin-left: calc(var(--side-w) + max(0px, (100vw - var(--side-w) - var(--col)) / 2)); margin-right: 0; }
+body.wide .app { padding-top: 28px; }
+body.wide .next:not([hidden]) { padding-top: 28px; }
+body.wide .next:not([hidden]) ~ .app { padding-top: 20px; }
+body.wide .next:not([hidden]) ~ .app .page-title { display: none; }
+body.wide #main > .page-title { margin-bottom: 16px; }
+body.wide .mini, body.wide .selbar { left: var(--side-w); }
+body.wide .toast { left: calc(50% + var(--side-w) / 2); }
+@media (min-width: 1500px) { body.wide { --col: 880px; } }
 @media (min-width: 1400px) {
-  .app, .topbar, .day, .next { max-width: 792px; }
   .mini-in { max-width: 760px; }
 }
 .mini-dot { width: 9px; height: 9px; border-radius: 50%; color: var(--zone); animation: none; }
@@ -627,7 +716,7 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .hero .bar { width: 100%; max-width: 240px; height: 4px; margin-top: 12px; }
 .hero-task { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
-.panel { background: var(--surface); border-radius: var(--r-md); padding: 20px; box-shadow: 0 0 0 1px var(--line); display: grid; gap: 10px; }
+.panel { background: var(--surface); border-radius: var(--r-md); padding: 20px; border: 1.5px solid var(--line); display: grid; gap: 10px; }
 .status { gap: 8px; }
 .status-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .status h3 { margin: 0; font: 700 var(--fs-lg)/1.2 var(--font-display); display: flex; align-items: center; gap: 10px; }
@@ -683,7 +772,7 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .panel-head .link { display: inline-flex; align-items: center; gap: 6px; }
 .fsteps { list-style: none; margin: 0; padding: 0; display: grid; }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.stat { background: var(--surface); border-radius: var(--r-md); padding: 14px 16px; box-shadow: 0 0 0 1px var(--line); display: grid; align-content: start; gap: 2px; min-width: 0; }
+.stat { background: var(--surface); border-radius: var(--r-md); padding: 14px 16px; border: 1.5px solid var(--line); display: grid; align-content: start; gap: 2px; min-width: 0; }
 .stat b { font: 700 var(--fs-xl)/1.15 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .stat span { color: var(--muted); font-size: var(--fs-sm); }
 .insight { margin-top: 10px; }
@@ -692,7 +781,7 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .bar-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 46px; gap: 10px; align-items: center; font-size: var(--fs-sm); }
 .bar-row small { display: block; color: var(--muted); font-size: var(--fs-xs); }
 .bar-row .value { text-align: right; font-variant-numeric: tabular-nums; }
-.perf { position: relative; display: grid; gap: 12px; margin-top: 12px; }
+.perf { position: relative; display: grid; gap: 12px; margin-top: 0; }
 .perf-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .perf-span { margin: 0; min-width: 180px; }
 .perf-nav { display: flex; align-items: center; gap: 6px; }
@@ -723,6 +812,7 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .bar-track i { display: block; height: 10px; background: var(--accent); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
 .bar-track em { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
 .section-head { font: 700 var(--fs-lg)/1.2 var(--font-display); margin: 28px 0 0; }
+.section-head + .help { margin-top: 6px; }
 .session-day { margin: 18px 0 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
 .sessions { list-style: none; margin: 0; padding: 0; display: grid; }
 .sessions > li + li { border-top: 1px solid var(--line); }
@@ -785,6 +875,7 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 /* Settings rows */
 .set-head { margin: 22px 0 2px; font-size: var(--fs-sm); font-weight: 700; color: var(--accent); }
 .set-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sheet > .set-row:last-child { border-bottom: none; padding-bottom: 0; }
 .set-text { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; }
 .set-text label, .set-text b { font-weight: 600; }
 .set-text small { font-size: var(--fs-sm); color: var(--muted); }
@@ -841,6 +932,8 @@ body.has-mini .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 </style>
 
+<a class="skip" href="#main">Skip to your tasks</a>
+<nav class="side" id="side" aria-label="Paced" hidden></nav>
 <header class="topbar" id="topbar"></header>
 <section class="next" id="next" aria-label="Next up" hidden></section>
 <aside class="day" id="day" aria-label="Today" hidden></aside>
@@ -1755,6 +1848,7 @@ function render() {
   applyLook();
   if (state.ready) ensureOrder();
   renderMain();
+  renderSide();
   renderMini();
   renderSelbar();
   renderFocus();
@@ -2123,6 +2217,14 @@ function connectedHTML() {
 // Like Google Tasks: the name, then two tabs. My tasks is only your list; Today is your timeline and what's next.
 // History is the third tab, and Settings the one icon on the right. Completed tasks fold away at the end of your list.
 try { state.listId = localStorage.getItem(LIST_KEY) || null; } catch (e) {}
+// On a computer screen (1000px and wider) the views and lists move into a sidebar, like Google Tasks on the web.
+const WIDE = matchMedia('(min-width: 1000px)');
+const isWide = () => WIDE.matches;
+function setWide() { document.body.classList.toggle('wide', isWide()); }
+// Some browsers miss the change event when the window is resized, so resizing checks too.
+const wideChanged = () => { if (document.body.classList.contains('wide') !== isWide()) { setWide(); render(); } };
+WIDE.addEventListener('change', wideChanged);
+window.addEventListener('resize', wideChanged);
 const onMainScreen = () => ['home', 'today', 'history'].includes(state.view);
 function topbarHTML() {
   const tab = (v, label, dot) => `<button class="tab" role="tab" data-act="show-${v}" aria-selected="${state.view === v}" aria-controls="main">${label}${dot ? '<span class="tab-dot" title="Yesterday left something unfinished"></span>' : ''}</button>`;
@@ -2169,8 +2271,9 @@ function nextHTML() {
   const x = nextUp();
   if (!x || !x.st) return '';
   const step = x.t.steps.length > 1 ? `${x.st.title} · ` : '';
-  return `<div class="next-card"><div class="next-text"><b>${esc(x.t.title)}</b>
-      <span>${[step ? esc(x.st.title) : '', x.st.est ? stepMinWords(x.st) : '', esc(x.why)].filter(Boolean).join(' · ') || 'Next up'}</span></div>
+  const sub = [step ? esc(x.st.title) : '', x.st.est ? stepMinWords(x.st) : '', esc(x.why)].filter(Boolean).join(' · ');
+  return `<div class="next-card"><div class="next-text"><span class="next-eyebrow">Next up</span><b>${esc(x.t.title)}</b>
+      ${sub ? `<span>${sub}</span>` : ''}</div>
     <button class="btn primary" data-act="next-start" data-id="${x.t.id}" data-step="${x.st.id}">${ICON.play}Start</button></div>`;
 }
 function renderNext() {
@@ -2327,19 +2430,12 @@ function homeHTML() {
   const list = shownTasks(), lay = list.length ? layoutDay() : null;
   if (state.editing && !list.some(t => t.id === state.editing)) state.editing = null;
   const q = quickRun();
-  return `<h1 class="vh">${esc(listName(state.listId))}</h1>
+  return `${isWide() ? '' : `<h1 class="vh">${esc(listName(state.listId))}</h1>`}
   ${listBarHTML()}
   ${quickHTML()}
   ${q ? `<div class="quick-run"><button class="btn text" data-act="start-quick" title="Run these on one timer and tick each off as you go: ${esc(q.map(t => t.title).join(', '))}">${ICON.play}Do all quick tasks <span class="muted-in">· ${q.length} · ${fmtMin(q.reduce((n, t) => n + quickLeft(t), 0))}</span></button></div>` : ''}
-  ${list.length ? `<ul class="tasks my-tasks" aria-label="My tasks. Drag a task, or press Alt and an arrow key, to move it.">${list.map(t => taskHTML(t, lay)).join('')}</ul>` : `
-  <section class="empty">
-    <h2>Here’s how Paced works</h2>
-    <ol class="how-list">
-      <li>Type a task in the box above. Minutes are optional, like “essay 40m”.</li>
-      <li>Press ▶ to start it. Paced times it and tells you when it’s time for a break. Tasks of 15 minutes or less run together on one timer.</li>
-      <li>Add steps in the same line after a colon, like “essay 45m: outline, draft, edit”. Click a task to change it.</li>
-    </ol>
-  </section>`}
+  ${list.length ? `<ul class="tasks my-tasks" aria-label="My tasks. Drag a task, or press Alt and an arrow key, to move it.">${list.map(t => taskHTML(t, lay)).join('')}</ul>`
+    : guideHTML() || `<p class="empty-line">No tasks${userLists().length ? ` in ${esc(listName(state.listId))}` : ''} yet.</p>`}
   ${doneHTML()}
   `;
 }
@@ -2624,7 +2720,8 @@ function dayMenuHTML(v) {
 }
 
 function renderDay(how) {
-  const el = $('#day'), show = state.ready && Store.mode !== 'signin' && state.view === 'today' && !state.focusOpen, wasHidden = el.hidden;
+  // Today's plan is a list in the page now, so the old timeline strip stays hidden.
+  const el = $('#day'), show = false, wasHidden = el.hidden;
   el.hidden = !show;
   if (!show) { daySel = null; return; }
   const scroller = $('.rail-scroll');
@@ -2909,8 +3006,8 @@ function editorHTML(t) {
       <textarea id="detail-title" class="step-title edit-title" rows="1" aria-label="Task name">${esc(t.title)}</textarea>
       <textarea id="detail-notes" class="edit-notes" rows="1" placeholder="Add details" aria-label="Details">${esc(t.notes || '')}</textarea>
       ${self || !timed ? '' : `<p class="edit-sum" id="detail-sum">${detailSummary(t)}</p>`}
-      ${listPickHTML(t)}
       <div class="edit-chips">
+        ${listPickHTML(t)}
         <div id="due-field">${dueFieldHTML()}</div>
         ${timed ? `<div id="plan-field">${planFieldHTML()}</div>` : ''}
         ${one && timed ? `<label class="min-field" title="How long it will take (optional)"><input type="number" id="sm-${one.id}" min="1" max="600" inputmode="numeric" data-field="est" data-step="${one.id}" value="${one.est ?? ''}" placeholder="–" aria-label="Minutes it will take (optional)"><span>min</span></label>` : ''}
@@ -2927,17 +3024,66 @@ function editorHTML(t) {
       <div class="edit-foot">
         <button class="icon-btn" data-act="delete-task" data-id="${t.id}" title="Delete task" aria-label="Delete “${esc(t.title)}”">${ICON.trash}</button>
         ${!timed ? `<button class="btn text" data-act="time-on" data-id="${t.id}" title="Give it minutes, plan it on your day and start a timer">${ICON.clock}Time this task</button>` : !recorded ? `<button class="btn text" data-act="time-off" data-id="${t.id}" title="Make it a plain task you just tick off">Stop timing</button>` : ''}
-        <span class="spacer"></span>
-        <button class="btn text" data-act="close-edit">Done</button>
-        ${timed && stepsLeft(t).length ? `<button class="btn primary" data-act="focus-task" data-id="${t.id}">${ICON.play}Start</button>` : ''}
+        <span class="edit-end"><button class="btn text" data-act="close-edit">Done</button>
+        ${timed && stepsLeft(t).length ? `<button class="btn primary" data-act="focus-task" data-id="${t.id}">${ICON.play}Start</button>` : ''}</span>
       </div>
     </div>
   </li>`;
 }
 
 /* ----- Completed, and your templates, folded away at the end of the list ----- */
+// The how-it-works box shows only to someone brand new: once there's been a task, it never comes back.
+function guideHTML() {
+  if (state.tasks.size) { if (!state.meta.guideSeen) { state.meta.guideSeen = true; saveMeta(); } return ''; }
+  if (state.meta.guideSeen) return '';
+  return `<section class="empty">
+    <h2>Here’s how Paced works</h2>
+    <ol class="how-list">
+      <li>Type a task in the box above and press Enter. Add a day if you like, like “call mom fri”.</li>
+      <li>Give it minutes, like “essay 45m”, to time it. Press ▶ and Paced tells you when it’s time for a break.</li>
+      <li>Add steps after a colon, like “essay 45m: outline, draft, edit”. Click a task to change it.</li>
+    </ol>
+  </section>`;
+}
+function sideHTML() {
+  const v = state.view, ls = userLists(), cur = state.listId || null, edit = state.listEdit;
+  const count = id => activeTasks().filter(t => listOf(t) === id).length;
+  const nav = (view, icon, label, dot) => `<button class="side-row${v === view ? ' on' : ''}" data-act="show-${view}"${v === view ? ' aria-current="page"' : ''}>${icon}<span>${label}</span>${dot ? '<span class="tab-dot" title="Yesterday left something unfinished"></span>' : ''}</button>`;
+  const form = `<form class="list-form" id="list-form"><input id="list-name" class="text-input" maxlength="40" placeholder="List name" value="${esc(edit?.id ? listName(edit.id) : '')}" autocomplete="off" aria-label="${edit?.id ? 'New name for the list' : 'Name of the new list'}"></form>`;
+  const list = (id, name) => edit?.id && edit.id === id ? form : `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
+  return `<div class="side-in">
+    <div class="brand side-brand">${ICON.mark}<span class="brand-name">Paced</span></div>
+    <div class="side-group">
+      ${nav('home', ICON.check, 'Tasks')}${nav('today', ICON.clock, 'Today', v !== 'today' && !!carryOver())}${nav('history', ICON.history, 'History')}
+    </div>
+    <div class="side-group">
+      <div class="side-label">Lists</div>
+      ${list(null, 'My tasks')}${ls.map(l => list(l.id, l.name)).join('')}
+      ${edit && !edit.id ? form : `<button class="side-row side-new" data-act="list-new">${ICON.plus}<span>New list</span></button>`}
+    </div>
+    <div class="side-foot"><button class="side-row" data-act="open-look">${ICON.gear}<span>Settings</span></button></div>
+  </div>`;
+}
+function renderSide() {
+  setWide();
+  const el = $('#side'), show = isWide() && state.ready && Store.mode !== 'signin' && onMainScreen();
+  el.hidden = !show;
+  if (!show) { el.innerHTML = ''; return; }
+  const ae = document.activeElement, keep = el.contains(ae) ? focusKey(ae) : null;
+  el.innerHTML = sideHTML();
+  if (keep && !el.contains(document.activeElement)) el.querySelector(keep)?.focus();
+}
 function listBarHTML() {
   const ls = userLists(), cur = state.listId || null, edit = state.listEdit;
+  if (isWide()) return `<div class="list-bar">
+    <h1 class="page-title">${esc(listName(cur))}</h1>
+    <div class="list-tools">
+      ${cur ? `<span class="list-more"><button class="icon-btn" data-act="list-menu" title="List options" aria-label="Options for ${esc(listName(cur))}" aria-haspopup="menu" aria-expanded="${!!state.listMenu}">${ICON.more}</button>${state.listMenu ? `<div class="fmenu list-menu" role="menu" aria-label="List options">
+      <button class="fmenu-item" role="menuitem" data-act="list-rename">${ICON.edit}<span>Rename list</span></button>
+      <button class="fmenu-item" role="menuitem" data-act="list-delete">${ICON.trash}<span>Delete list</span></button></div>` : ''}</span>` : ''}
+      ${shownTasks().length ? `<button class="btn text" data-act="select-start" aria-pressed="${!!state.sel}">${state.sel ? 'Done' : 'Select'}</button>` : ''}
+    </div>
+  </div>`;
   const count = id => activeTasks().filter(t => listOf(t) === id).length;
   const chip = (id, name) => `<button class="list-chip${cur === id ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${esc(name)}<span class="list-count">${count(id)}</span></button>`;
   const form = `<form class="list-form" id="list-form"><input id="list-name" class="text-input" maxlength="40" placeholder="List name" value="${esc(edit?.id ? listName(edit.id) : '')}" autocomplete="off" aria-label="${edit?.id ? 'New name for the list' : 'Name of the new list'}"></form>`;
@@ -2947,7 +3093,7 @@ function listBarHTML() {
   return `<div class="list-bar">
     <div class="list-chips" role="group" aria-label="Lists">
       ${ls.length ? chip(null, 'My tasks') + ls.map(l => edit?.id === l.id ? form : chip(l.id, l.name)).join('') : ''}
-      ${edit && !edit.id ? form : `<button class="btn text list-new" data-act="list-new">${ICON.plus}New list</button>`}
+      ${edit && !edit.id ? form : `<button class="btn text list-new" data-act="list-new" aria-label="New list" title="New list">${ICON.plus}<span class="list-new-word">New list</span></button>`}
     </div>
     <div class="list-tools">
       ${cur ? `<span class="list-more"><button class="icon-btn" data-act="list-menu" title="List options" aria-label="Options for ${esc(listName(cur))}" aria-haspopup="menu" aria-expanded="${!!state.listMenu}">${ICON.more}</button>${menu}</span>` : ''}
@@ -3013,24 +3159,83 @@ function doneHTML() {
 }
 
 /* ----- Today: what's next, the timeline, and what isn't on it yet ----- */
+/* ----- Today: what's next, today's plan as a list with start times, and what you can add to it ----- */
+// The plan is the same day the old timeline drew: tasks flow through your work hours in order, around breaks and
+// calendar events. Here it's a list, with each task's start time worked out for you.
+function planRowsHTML(lay) {
+  const rows = [
+    ...lay.blocks.map(b => ({ kind: 'task', s: b.pieces[0].s, e: b.pieces[b.pieces.length - 1].e, b })),
+    ...lay.stops.map(st => ({ kind: st.ev ? 'event' : 'break', s: st.s, e: st.e, st }))
+  ].sort((x, y) => x.s - y.s || (x.kind === 'task') - (y.kind === 'task'));
+  return rows.map(r => {
+    if (r.kind === 'task') {
+      const { b } = r, t = b.task, live = !!b.item.front, late = b.pieces.some(x => x.late), name = blockName(b);
+      const play = b.step ? `data-act="next-start" data-id="${t.id}" data-step="${b.step.id}"` : `data-act="focus-task" data-id="${t.id}"`;
+      const meta = [fmtMin(b.min), b.step ? esc(t.title) : '', late ? '<span class="prow-late">after your work hours</span>' : '', b.guess ? 'some steps have no minutes' : ''].filter(Boolean).join(' · ');
+      return `<li class="prow${live ? ' live fixed' : ''}" data-id="${esc(b.item.id)}">
+        <span class="prow-time">${live ? 'Now' : clockAt(r.s)}</span>
+        <button class="prow-body" data-act="open-task" data-id="${t.id}"><span class="prow-title">${esc(name)}</span><span class="prow-meta">${meta}</span></button>
+        <span class="prow-acts">
+          <button class="play${live ? ' live' : ''}" ${play} title="${live ? 'Open the timer' : 'Start'}" aria-label="${live ? 'Open the timer for' : 'Start'} “${esc(name)}”">${live ? '<span class="dot"></span>' : ICON.play}</button>
+          ${live ? '' : `<button class="icon-btn" data-act="plan-remove" data-item="${esc(b.item.id)}" title="Take off today" aria-label="Take “${esc(name)}” off today">${ICON.x}</button>`}
+        </span></li>`;
+    }
+    const { st } = r, ev = st.ev;
+    const title = ev ? esc(ev.title) : st.live ? 'Break, now' : 'Break', icon = ev ? ICON.calendar : ICON.cup;
+    const act = ev ? `<button class="icon-btn" data-act="evt-hide" data-v="${esc(ev.id)}" title="Hide for today" aria-label="Hide “${esc(ev.title)}” for today">${ICON.x}</button>`
+      : st.item ? `<button class="icon-btn" data-act="plan-remove" data-item="${esc(st.item.id)}" title="Remove break" aria-label="Remove this break">${ICON.x}</button>` : '';
+    return `<li class="prow fixed ${ev ? 'event' : 'break'}${st.live ? ' live' : ''}">
+      <span class="prow-time">${st.live ? 'Now' : clockAt(r.s)}</span>
+      <div class="prow-body"><span class="prow-title">${icon}${title}</span><span class="prow-meta">${fmtMin(r.e - r.s)}${ev ? ' · from your calendar' : ''}</span></div>
+      <span class="prow-acts">${act}</span></li>`;
+  }).join('');
+}
+function planMenuHTML(lay) {
+  const gaps = lay.lateMin >= 1 && lay.planMin <= lay.freeMin && lay.blocks.some(b => b.item.at != null);
+  const item = (act, icon, label) => `<button class="fmenu-item" role="menuitem" data-act="${act}">${icon}<span>${label}</span></button>`;
+  return `<div class="fmenu plan-menu" role="menu" aria-label="Plan options">
+    ${item('open-hours', ICON.clock, 'Work hours')}
+    ${gaps ? item('plan-tidy', ICON.up, 'Move tasks earlier') : ''}
+    ${item('open-schedules', ICON.list, 'Schedules')}
+    ${Google.available() ? item('cal-open', ICON.calendar, calConnected() ? 'Update Google Calendar' : 'Show Google Calendar') : ''}
+    ${item('plan-reset', ICON.trash, 'Clear today')}
+  </div>`;
+}
 function todayHTML() {
   const list = activeTasks().filter(isTimed), lay = layoutDay(), on = new Set(lay.blocks.map(b => b.task.id));
   const rest = list.filter(t => !on.has(t.id) && stepsLeft(t).length);
-  if (!list.length) return `<h1 class="vh">Today</h1><section class="empty"><h2>Nothing to plan yet</h2><p>Only timed tasks go on the timeline. Give a task minutes, like “essay 45m”, or open it and press Time this task.</p>
-    <div class="row"><button class="btn tonal" data-act="show-home">Go to My tasks</button></div></section>`;
-  return `<h1 class="vh">Today</h1>
-  <h2 class="section-head">Add to today</h2>
-  <p class="help" style="margin:4px 0 8px">${rest.length ? 'Drag onto the timeline, or press +.' : 'Everything on your list is planned for today.'}</p>
-  ${rest.length ? `<ul class="tasks plan-list">${rest.map(t => {
+  const rows = planRowsHTML(lay);
+  return `${isWide() ? '<h1 class="page-title">Today</h1>' : '<h1 class="vh">Today</h1>'}
+  <div class="plan-head">
+    <div><h2 class="section-head">Today’s plan</h2><p class="plan-sum">${esc(dayWords(lay))}</p></div>
+    <span class="plan-tools">
+      <button class="btn text" data-act="plan-break" title="Add a break after your next task">${ICON.cup}Add a break</button>
+      <span class="list-more"><button class="icon-btn" data-act="plan-menu" title="Plan options" aria-label="Plan options" aria-haspopup="menu" aria-expanded="${!!state.planMenu}">${ICON.more}</button>${state.planMenu ? planMenuHTML(lay) : ''}</span>
+    </span>
+  </div>
+  ${rows ? `<ul class="tasks plan-rows drag-list" aria-label="Today’s plan. Drag a task to change the order.">${rows}</ul>`
+    : `<p class="empty-line">${list.length ? 'Nothing planned yet. Press + on a task below to add it.' : 'Only timed tasks go on your plan. Give a task minutes, like “essay 45m”, or open it and press Time this task.'}</p>`}
+  ${rest.length ? `<h2 class="section-head">Add to today</h2>
+  <ul class="tasks plan-list">${rest.map(t => {
     const parts = taskLine(t, null);
     if (userLists().length) parts.unshift(`<span class="list-tag">${ICON.list}${esc(listName(listOf(t)))}</span>`);
-    return `<li class="task can-plan" data-drag="task" data-id="${t.id}" title="Drag onto the timeline">
-      <span class="grip-cell" aria-hidden="true">${ICON.grip}</span>
+    return `<li class="task" data-id="${t.id}">
+      <span class="grip-cell" aria-hidden="true"></span>
       <button class="task-body" data-act="open-task" data-id="${t.id}"><span class="task-title">${esc(t.title)}</span><span class="task-meta">${parts.join('')}</span></button>
       <div class="task-acts"><button class="icon-btn plan-add" data-act="plan-today" data-id="${t.id}" title="Add to today" aria-label="Add “${esc(t.title)}” to today">${ICON.plus}</button></div>
     </li>`;
-  }).join('')}</ul>` : ''}
-  `;
+  }).join('')}</ul>` : ''}`;
+}
+// Moving a task in today's plan: the tasks keep their new order and flow from now, around breaks and your calendar.
+function movePlanTo(itemId, to) {
+  const p = dayPlan(), before = clone(p), order = listRows().map(r => r.dataset.id).filter(x => x !== itemId);
+  order.splice(clamp(to, 0, order.length), 0, itemId);
+  const rank = new Map(order.map((id, i) => [id, i]));
+  const tasks = p.items.filter(i => rank.has(i.id)).sort((a, b) => rank.get(a.id) - rank.get(b.id)).map(i => i.id === itemId ? { ...i, at: null } : i);
+  let k = 0;
+  savePlan({ ...p, items: p.items.map(i => rank.has(i.id) ? tasks[k++] : i) });
+  render();
+  toast('Plan changed', 'Undo', () => { savePlan(before); render(); });
 }
 
 // Finds out which way of working gets you through steps fastest, once there's enough to go on. Picking one here starts using it.
@@ -3618,7 +3823,7 @@ function perfHTML(W) {
     : Math.abs(cur.pace - 100) < 5 ? ['About right', 'Steps took about as long as you guessed']
     : cur.pace < 100 ? [`+${Math.round(10000 / cur.pace - 100)}%`, 'Steps took longer than you guessed']
     : [`−${Math.round(100 - 10000 / cur.pace)}%`, 'Steps took less time than you guessed'];
-  const tiles = [[fmtMin(cur.sec / 60), 'Time focused'], [String(done), done === 1 ? 'Task done' : 'Tasks done'], [guess[0], guess[1]]];
+  const tiles = [[cur.sec < 60 ? '0 min' : fmtMin(cur.sec / 60), 'Time focused'], [String(done), done === 1 ? 'Task done' : 'Tasks done'], [guess[0], guess[1]]];
   return `<div class="perf-head">
       <h2 class="section-head" aria-live="polite">${esc(periodName(p))}</h2>
       <div class="perf-nav">
@@ -3661,7 +3866,7 @@ function historyPageHTML() {
   const notes = [...state.notes.values()].filter(n => n.text.trim()).sort((a, b) => b.createdAt - a.createdAt);
   const days = new Map();
   for (const r of list) { const k = dateKey(new Date(r.startedAt)); days.set(k, [...(days.get(k) || []), r]); }
-  return `<h1 class="vh">History</h1>
+  return `${isWide() ? '<h1 class="page-title">History</h1>' : '<h1 class="vh">History</h1>'}
     <section class="perf" id="perf"></section>
     <h2 class="section-head">Past sessions</h2>
     ${list.length ? [...days].map(([k, rs]) => `<h3 class="session-day">${esc(fmtDayShort(k))}</h3><ul class="sessions">${rs.map(sessionRowHTML).join('')}</ul>`).join('') : '<p class="help">Each time you stop working, the session shows up here.</p>'}
@@ -5753,40 +5958,57 @@ document.addEventListener('click', e => { if (skipClick) { e.stopPropagation(); 
 
 /* ---------- reordering My tasks: drag a row, or Alt+↑/↓, like Google Tasks ---------- */
 let rowDrag = null;
-const listRows = () => [...document.querySelectorAll('#main ul.my-tasks > li.task[data-id]')];
+// Tasks in your list, or the tasks in today's plan (breaks, events and what's running stay put).
+const listRows = () => [...document.querySelectorAll(state.view === 'today' ? '#main ul.plan-rows > li.prow[data-id]:not(.fixed)' : '#main ul.my-tasks > li.task[data-id]')];
 document.addEventListener('pointerdown', e => {
-  if (e.button || rowDrag || state.view !== 'home' || state.layer || state.focusOpen || state.editing || state.sel || e.shiftKey) return;
-  const row = e.target.closest('#main ul.my-tasks > li.task[data-id]');
-  if (!row || e.target.closest('.check, .play, .task-acts, .task-ask, .task-steps')) return;
-  rowDrag = { id: row.dataset.id, pid: e.pointerId, x: e.clientX, y: e.clientY, row, touch: e.pointerType === 'touch', live: false };
+  if (e.button || rowDrag || !['home', 'today'].includes(state.view) || state.layer || state.focusOpen || state.editing || state.sel || e.shiftKey) return;
+  const row = e.target.closest(state.view === 'today' ? '#main ul.plan-rows > li.prow[data-id]:not(.fixed)' : '#main ul.my-tasks > li.task[data-id]');
+  if (!row || e.target.closest('.check, .play, .task-acts, .prow-acts, .task-ask, .task-steps')) return;
+  rowDrag = { id: row.dataset.id, pid: e.pointerId, x: e.clientX, y: e.clientY, scroll0: scrollY, row, touch: e.pointerType === 'touch', live: false };
   if (rowDrag.touch) rowDrag.timer = setTimeout(() => { if (rowDrag && !rowDrag.live) liftRow(); }, LONG_PRESS_MS);
 });
+// Picking a task up shrinks it to its name, so it never covers the list. The other tasks stay put, and a blue line
+// shows where it will land. Near the top or bottom of the window the page scrolls along.
 function liftRow() {
   const d = rowDrag, rows = listRows();
   if (rows.length < 2 && !userLists().length) { rowDrag = null; return; } // nowhere to move it
-  d.live = true; d.rows = rows; d.from = rows.indexOf(d.row); d.to = d.from;
-  d.mids = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
-  d.h = d.row.getBoundingClientRect().height;
+  d.live = true; d.from = rows.indexOf(d.row); d.to = d.from;
   d.row.classList.add('lifted');
   document.body.classList.add('reordering');
+  const sy = scrollY, box = d.row.getBoundingClientRect();
+  d.top0 = box.top + sy; d.left0 = box.left;
+  d.slots = rows.filter(r => r !== d.row).map(r => { const b = r.getBoundingClientRect(); return { top: b.top + sy, bottom: b.bottom + sy }; });
+  d.list = d.row.parentElement;
+  d.line = document.createElement('div');
+  d.line.className = 'drop-line';
+  d.list.appendChild(d.line);
   try { document.body.setPointerCapture(d.pid); } catch (e) {}
   if (d.touch) { try { navigator.vibrate && navigator.vibrate(10); } catch (e) {} }
+  requestAnimationFrame(edgeRow);
 }
 function moveRow(x, y) {
-  const d = rowDrag, dy = y - d.y;
-  d.row.style.transform = `translateY(${dy}px)`;
-  // Over another list's chip, dropping moves the task into that list, so the rows stay where they are.
-  const chip = document.elementFromPoint(x, y)?.closest('#main .list-chip:not(.on)');
-  document.querySelectorAll('#main .list-chip.drop').forEach(c => { if (c !== chip) c.classList.remove('drop'); });
+  const d = rowDrag, py = y + scrollY;
+  d.x = x; d.cy = y;
+  d.row.style.transform = `translate(${x - d.left0 + 14}px, ${py - d.top0 + 10}px)`; // beside the pointer, so the line stays in view
+  // Over another list's chip, dropping moves the task into that list instead.
+  const chip = document.elementFromPoint(x, y)?.closest('.list-chip:not(.on)');
+  document.querySelectorAll('.list-chip.drop').forEach(c => { if (c !== chip) c.classList.remove('drop'); });
   chip?.classList.add('drop');
   d.chip = chip ? chip.dataset.v || '' : null;
-  const at = d.mids[d.from] + dy;
-  d.to = d.chip != null ? d.from : d.mids.filter((m, i) => i !== d.from && m < at).length;
-  d.rows.forEach((r, i) => {
-    if (i === d.from) return;
-    const shift = d.from < i && i <= d.to ? -d.h : d.to <= i && i < d.from ? d.h : 0;
-    r.style.transform = shift ? `translateY(${shift}px)` : '';
-  });
+  d.to = d.slots.filter(sl => (sl.top + sl.bottom) / 2 < py).length;
+  const at = !d.slots.length ? null : d.to < d.slots.length ? d.slots[d.to].top : d.slots[d.slots.length - 1].bottom;
+  d.line.hidden = d.chip != null || at == null || d.to === d.from;
+  if (at != null) d.line.style.top = `${at - (d.list.getBoundingClientRect().top + scrollY)}px`;
+}
+// Holding a task near the top or bottom of the window scrolls the page, so long lists can be crossed.
+function edgeRow() {
+  const d = rowDrag;
+  if (!d?.live) return;
+  if (d.cy != null) {
+    const zone = 70, v = d.cy < zone ? -(zone - d.cy) / 4 : d.cy > innerHeight - zone ? (d.cy - innerHeight + zone) / 4 : 0;
+    if (v) { scrollBy(0, Math.round(v)); moveRow(d.x, d.cy); }
+  }
+  requestAnimationFrame(edgeRow);
 }
 function dropRow(cancel) {
   const d = rowDrag;
@@ -5795,13 +6017,14 @@ function dropRow(cancel) {
   clearTimeout(d.timer);
   if (!d.live) return;
   document.body.classList.remove('reordering');
-  d.rows.forEach(r => { r.style.transform = ''; r.classList.remove('lifted'); });
-  document.querySelectorAll('#main .list-chip.drop').forEach(c => c.classList.remove('drop'));
+  d.row.style.transform = ''; d.row.classList.remove('lifted');
+  d.line?.remove();
+  document.querySelectorAll('.list-chip.drop').forEach(c => c.classList.remove('drop'));
   skipClick = true;
   setTimeout(() => { skipClick = false; }, 60);
   if (cancel) return;
   if (d.chip != null) moveToList(d.id, d.chip || null);
-  else if (d.to !== d.from) moveTask(d.id, d.to);
+  else if (d.to !== d.from) { if (state.view === 'today') movePlanTo(d.id, d.to); else moveTask(d.id, d.to); }
 }
 // Dropping a task on a list's chip moves it there, to the top of that list, with Undo.
 function moveToList(id, listId) {
@@ -5844,6 +6067,7 @@ document.addEventListener('click', e => {
     && !(b?.dataset.act === 'open-task' || b?.dataset.act === 'add-steps')) closeEditor();
   if (state.editing && ['focus-task', 'next-start', 'start-quick'].includes(b?.dataset.act)) closeEditor(true);
   if (state.fMenu && !b && !e.target.closest('.fmenu')) { state.fMenu = false; renderFocus(); }
+  if (e.target.closest('.sub-add') && !e.target.closest('input, button, label')) { e.target.closest('.sub-add').querySelector('.text-input')?.focus(); return; }
   if (state.listEdit && !e.target.closest('#list-form')) { saveListName($('#list-name')?.value); return; }
   if (e.shiftKey && !state.sel && state.view === 'home' && !state.layer) {
     const row = e.target.closest('#main ul.my-tasks > li.task[data-id]:not(.editing)');
@@ -5851,6 +6075,7 @@ document.addEventListener('click', e => {
   }
   if (state.selMenu && !e.target.closest('.sel-pop')) { state.selMenu = null; renderSelbar(); if (!b) return; }
   if (state.listMenu && b?.dataset.act !== 'list-menu' && !e.target.closest('.list-menu')) { state.listMenu = false; if (!b) { render(); return; } }
+  if (state.planMenu && b?.dataset.act !== 'plan-menu') { state.planMenu = false; if (!b) { render(); return; } }
   if (!b || b.disabled) return;
   // Finish any edit in progress first (this saves it), so the screen can redraw after the action.
   const ae = document.activeElement;
@@ -5912,6 +6137,14 @@ document.addEventListener('click', e => {
     case 'open-record': state.layer = { type: 'record', id }; renderLayer(true); break;
     case 'open-task': openDetail(id); break;
     case 'close-edit': closeEditor(); break;
+    case 'plan-menu': state.planMenu = !state.planMenu; render(); $(state.planMenu ? '#main .plan-menu .fmenu-item' : '#main [data-act="plan-menu"]')?.focus(); break;
+    case 'evt-hide': hideEvent(v); break;
+    case 'plan-remove': {
+      const p = dayPlan(), before = clone(p), item = p.items.find(i => i.id === b.dataset.item); if (!item) break;
+      savePlan({ ...p, items: p.items.filter(i => i !== item) }); render();
+      toast(item.brk ? 'Break removed' : 'Taken off today', 'Undo', () => { savePlan(before); render(); });
+      break;
+    }
     case 'select-start': if (state.sel) selEnd(); else selStart(); break;
     case 'msel-toggle': if (state.sel.has(id)) state.sel.delete(id); else state.sel.add(id); render(); $(`#main [data-act="msel-toggle"][data-id="${id}"]`)?.focus(); break;
     case 'msel-cancel': selEnd(); $('#main [data-act="select-start"]')?.focus(); break;
@@ -5920,8 +6153,8 @@ document.addEventListener('click', e => {
     case 'msel-move': selApply(n => `Moved ${n} to ${listName(v || null)}`, ids => ids.forEach(x => { const t = state.tasks.get(x); t.listId = v || null; saveTask(t); })); break;
     case 'msel-done': selApply(n => `${n} completed`, ids => ids.forEach(completeTask)); break;
     case 'msel-del': selApply(n => `${n} deleted`, ids => ids.forEach(deleteTask)); break;
-    case 'list-pick': setList(v); $(`#main [data-act="list-pick"][data-v="${v}"]`)?.focus(); break;
-    case 'list-new': state.listEdit = { id: null }; state.listMenu = false; render(); $('#list-name')?.focus(); break;
+    case 'list-pick': if (state.view !== 'home') { closeEditor(true); state.view = 'home'; } setList(v); $(`#main [data-act="list-pick"][data-v="${v}"]`)?.focus(); break;
+    case 'list-new': state.listEdit = { id: null }; state.listMenu = false; if (state.view !== 'home') { state.view = 'home'; } render(); $('#list-name')?.focus(); break;
     case 'list-rename': state.listEdit = { id: state.listId }; state.listMenu = false; render(); $('#list-name')?.select(); break;
     case 'list-menu': state.listMenu = !state.listMenu; render(); $(state.listMenu ? '#main .list-menu .fmenu-item' : '#main [data-act="list-menu"]')?.focus(); break;
     case 'list-delete': if (state.listId) deleteList(state.listId); break;
@@ -6393,6 +6626,7 @@ document.addEventListener('keydown', e => {
     if (state.sel) { selEnd(); $('#main [data-act="select-start"]')?.focus(); return; }
     if (state.listEdit) { state.listEdit = null; render(); $('#main [data-act="list-new"], #main [data-act="list-menu"]')?.focus(); return; }
     if (state.listMenu) { state.listMenu = false; render(); $('#main [data-act="list-menu"]')?.focus(); return; }
+    if (state.planMenu) { state.planMenu = false; render(); $('#main [data-act="plan-menu"]')?.focus(); return; }
     if (daySel) { daySel = null; renderDay('quiet'); return; }
     if ((state.layer || state.editing) && state.duePick) { const q = state.duePick.plan ? '#plan-toggle' : '#due-toggle'; state.duePick = null; renderDue(q); return; }
     if (state.layer) closeLayer();

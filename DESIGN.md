@@ -233,6 +233,9 @@ My tasks: Add a task row, the list, then **Templates (n)** and **Completed (n)**
 
 Sheets rise from the bottom on phones and float centered from 700px. The running bar is fixed at the bottom. The timer screen takes the whole screen in a 560px column.
 
+### Computer screens
+From 1000px wide, a fixed 256px navigation sidebar sits on the left (logo, Tasks / Today / History, Lists with counts, New list, Settings at the bottom), with rows 40px tall and pill-shaped, the chosen one in accent-soft. The content column beside it is 760px (880px from 1500px), centered in the space left. The top header and list chips are hidden there; each page gets a 28px title instead. The running bar, select bar and toast center under the content. The owner asked for this on 2026-11-30 because the empty space either side of the narrow column felt wrong. It's navigation only, still one content column.
+
 ## Elevation & Depth
 
 The page is flat. The task being edited is a sheet-coloured card with the soft shadow, and so is the Next up card. Sheets, menus (the timeline's and the timer's ⋯), the running bar and drag ghosts float above.
@@ -266,8 +269,8 @@ A sheet-coloured floating bar at the bottom (16px corners, hairline and lift) wi
 ### Completed and Templates
 Fold buttons with a chevron at the end of the list. Completed rows have a filled check (press to put back) and a struck-through name; opening one shows Save as template, Put back and Delete for good.
 
-### Timeline
-Hour labels in 11px muted; a 2px accent now line. Planned tasks are accent-soft blocks with a 3px accent edge; the running one is filled accent; guesses are paler; late plans are amber. Breaks are green, calendar events and past time are shade.
+### Today's plan
+Replaced the horizontal timeline on 2026-11-30, which the owner found confusing and out of place. It's a card of rows like the task list: a 72px start-time column (tabular, muted; "Now" in accent on the running row, which gets an accent-soft fill), the name with a muted length line, then ▶ and ×. Breaks are green with a cup icon, calendar events grey with a calendar icon; neither can be dragged. Tasks reorder by drag with the same compact tag and blue drop line as the task list. Header: "Today's plan", a muted summary, an outlined Add a break button and a ⋯ menu.
 
 ### Settings
 Four groups (Appearance, Timer, Tasks, Account), each a list of rows: a label and one short muted line on the left, the control on the right (segmented control, swatches, switch, select or a tonal button).
