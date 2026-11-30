@@ -1,50 +1,62 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script src="firebase-config.js"></script>
-<script>window.PACED_BUILT = '2026-11-20 19:04 UTC';</script>
+<script>window.PACED_BUILT = '2026-11-20 23:25 UTC';</script>
 <meta charset="utf-8">
 <title>Paced</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Figtree:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: one centered 600px column, with the day's timeline as a card above the task list; sheets rise from the bottom on phones and float centered on wide screens; the working screen takes the whole screen */
+/* World: a ruled notebook page at night. Plans are pencil outlines, time you really spent is highlighter, and yellow belongs only to what is running now.
+   Layout: one centered 600px column, with the day's timeline above the task list; sheets rise from the bottom on phones and float centered on wide screens; the working screen takes the whole screen */
 :root {
-  --bg: #F2F3EF;
+  /* Light: white paper with blue rules and a pink margin */
+  --bg: #F7F7F3;
   --surface: #FFFFFF;
-  --surface-2: #E8EAE5;
-  --ink: #191C1F;
-  --muted: #5D645F;
-  --line: #D9DDD6;
-  --accent: #2E43C2;
+  --surface-2: #ECEDE8;
+  --ink: #1A1D24;
+  --muted: #5B606C;
+  --line: #D5DDE8;
+  --pencil: #8A8F99;
+  --margin: #E7A9BC;
+  --accent: #1A1D24;
   --accent-ink: #FFFFFF;
-  --accent-soft: #E3E7FA;
+  --accent-soft: #ECEDE8;
+  --now: #F6DF3F;
+  --hl-1: #F28DB1; --hl-2: #7FD69A; --hl-3: #7DBEF0; --hl-4: #B49CF0; --hl-5: #F5AE6B;
+  --hl-a: .45;
+  --warn-on-ink: #E9AC4F; /* amber that reads on the inverted running bar */
   --zone: #1D7650;
   --zone-soft: #D8EFE3;
-  --warn: #935700;
+  --warn: #8A5300;
   --warn-soft: #FAEDD5;
   --stop: #B53A27;
   --stop-soft: #F8E1DB;
-  --scrim: rgba(20, 24, 28, .4);
-  --shadow: 0 1px 2px rgba(20, 24, 28, .06), 0 6px 20px rgba(20, 24, 28, .07);
-  --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Azeret Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --r: 14px;
+  --scrim: rgba(20, 24, 32, .4);
+  --shadow: 0 1px 2px rgba(20, 24, 32, .06), 0 8px 24px rgba(20, 24, 32, .08);
+  --font-display: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r: 12px;
+  /* A highlighter stroke: soft, slightly uneven ends */
+  --stroke: 4px 12px 5px 14px / 9px 5px 12px 6px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111315; --surface: #1A1D20; --surface-2: #25292D; --ink: #E8EBE9; --muted: #9BA29D; --line: #30353A;
-    --accent: #8E9DFF; --accent-ink: #0E1333; --accent-soft: #222949;
-    --zone: #5DCB98; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
-    --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+    --bg: #15181F; --surface: #1B1F28; --surface-2: #262B36; --ink: #E7E4DA; --muted: #9A9DA6; --line: #282E3A; --pencil: #7F8490; --margin: #5A3343;
+    --accent: #E7E4DA; --accent-ink: #15181F; --accent-soft: #262B36; --now: #F1DF63;
+    --hl-1: #EE9CB9; --hl-2: #93DDA9; --hl-3: #8CC8F2; --hl-4: #B9A6F2; --hl-5: #F2B27A; --hl-a: .38; --warn-on-ink: #8A5300;
+    --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
+    --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111315; --surface: #1A1D20; --surface-2: #25292D; --ink: #E8EBE9; --muted: #9BA29D; --line: #30353A;
-  --accent: #8E9DFF; --accent-ink: #0E1333; --accent-soft: #222949;
-  --zone: #5DCB98; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
-  --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+  --bg: #15181F; --surface: #1B1F28; --surface-2: #262B36; --ink: #E7E4DA; --muted: #9A9DA6; --line: #282E3A; --pencil: #7F8490; --margin: #5A3343;
+  --accent: #E7E4DA; --accent-ink: #15181F; --accent-soft: #262B36; --now: #F1DF63;
+  --hl-1: #EE9CB9; --hl-2: #93DDA9; --hl-3: #8CC8F2; --hl-4: #B9A6F2; --hl-5: #F2B27A; --hl-a: .38; --warn-on-ink: #8A5300;
+  --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
+  --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
   color-scheme: dark;
 }
 
@@ -62,6 +74,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .45; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--now) 70%, transparent); color: var(--ink); }
+input, textarea { caret-color: var(--ink); }
+html { scrollbar-color: var(--pencil) transparent; }
 .muted { color: var(--muted); }
 
 .app { max-width: 632px; margin: 0 auto; padding: 22px var(--side-r) 96px var(--side-l); }
@@ -69,8 +84,10 @@ button:disabled { cursor: default; opacity: .45; }
 .topbar:empty { display: none; }
 .topbar:not(:empty) ~ .app { padding-top: 6px; }
 .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
-.brand { display: flex; align-items: center; gap: 7px; font: 700 16px/1 var(--font-display); color: var(--accent); }
-h1 { font: 800 clamp(32px, 8vw, 42px)/1.05 var(--font-display); letter-spacing: -.02em; margin: 18px 0 6px; text-wrap: balance; }
+.brand { display: flex; align-items: center; gap: 7px; font: 700 19px/1 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
+.brand svg { display: none; }
+.brand::after { content: ""; width: 24px; height: 9px; margin-left: 3px; border-radius: var(--stroke); background: var(--now); }
+h1 { font: 700 clamp(28px, 7vw, 34px)/1.1 var(--font-display); letter-spacing: -.015em; margin: 18px 0 6px; text-wrap: balance; }
 .sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .saved { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
 
@@ -78,36 +95,52 @@ h1 { font: 800 clamp(32px, 8vw, 42px)/1.05 var(--font-display); letter-spacing: 
 .btn:hover:not(:disabled) { box-shadow: inset 0 0 0 999px rgba(127, 127, 127, .1); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
 .btn.soft { background: var(--accent-soft); color: var(--accent); }
-.btn.ghost { background: transparent; border-color: var(--line); }
+.btn.plain { background: transparent; color: var(--ink); padding-inline: 10px; }
+.btn.plain:hover:not(:disabled) { box-shadow: none; background: var(--surface-2); }
+.btn.ghost { background: transparent; border-color: color-mix(in srgb, var(--pencil) 55%, transparent); }
 .btn.danger { background: transparent; border-color: var(--line); color: var(--stop); }
 .btn.big { padding: 15px 26px; font-size: 17px; }
 .btn.small { padding: 8px 14px; font-size: 14px; }
 .count { font: 600 12px/1 var(--font-mono); background: var(--surface-2); border-radius: 999px; padding: 4px 7px; }
 .icon-btn { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; border: none; background: transparent; color: var(--muted); padding: 0; }
 .icon-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
-.link { background: none; border: none; color: var(--accent); font-weight: 600; padding: 4px 0; text-align: left; }
+.link { background: none; border: none; color: var(--accent); font-weight: 600; padding: 4px 0; text-align: left; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pencil) 70%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link:hover { text-decoration-color: currentColor; }
 .link.small { font-size: 14px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .row-actions { display: flex; align-items: center; gap: 2px; }
 .due { font-weight: 600; }
-.due.soon { color: var(--warn); }
+.due.soon { color: var(--ink); font-weight: 700; }
 .due.late { color: var(--stop); }
 
 /* Task list */
-.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.task { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; background: var(--surface); border-radius: var(--r); padding: 6px 12px 6px 6px; box-shadow: var(--shadow); }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.task { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; padding: 2px 4px 2px 0; border-bottom: 1px solid var(--line); }
 .check { width: 42px; height: 42px; flex: none; border: none; background: transparent; padding: 0; display: grid; place-items: center; color: transparent; }
-.check > span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; transition: border-color .15s, background .15s; }
+.check > span { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--pencil); display: grid; place-items: center; transition: border-color .15s, background .15s; }
 button.check:hover > span { border-color: var(--zone); color: var(--zone); }
 .check.on { color: var(--surface); }
 .check.on > span { background: var(--zone); border-color: var(--zone); }
 .check.sm { width: 38px; height: 38px; }
-.check.sm > span { width: 22px; height: 22px; }
-.task-body { min-width: 0; text-align: left; background: none; border: none; padding: 12px 6px; display: grid; gap: 4px; }
-.task-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 600; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.check.sm > span { width: 19px; height: 19px; }
+.task-body { min-width: 0; text-align: left; background: none; border: none; padding: 11px 6px; display: grid; gap: 3px; }
+.task-title { justify-self: start; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 500; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
 .task-meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.task-len { font-family: var(--font-mono); font-size: 13px; }
+.task-len:not(:empty) + .task-when:not(:empty)::before { content: " · "; font-family: var(--font-body); }
+/* A task on today's timeline carries its highlighter colour; the one running now is the yellow one */
+.task-title.hl { padding: 0 4px; margin-left: -4px; border-radius: var(--stroke); background: color-mix(in srgb, var(--hl) calc(var(--hl-a) * 100%), transparent); }
+.task-title.hl.now { background: var(--now); color: #16181D; }
+/* On a wide screen the grey line becomes fixed columns: name, length, when */
+@media (min-width: 700px) {
+  .task-body { grid-template-columns: minmax(0, 1fr) 104px minmax(150px, 32%); align-items: baseline; column-gap: 14px; }
+  .task-meta { display: contents; }
+  .task-len { text-align: right; }
+  .task-len:not(:empty) + .task-when:not(:empty)::before { content: none; }
+  .task-when { min-width: 0; overflow-wrap: anywhere; }
+}
 .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--accent); }
-.badge .dot, .mini-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; animation: pulse 1.6s ease-in-out infinite; }
+.badge .dot, .mini-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
 .bar { display: block; height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; margin-top: 4px; }
 .bar i { display: block; height: 100%; background: var(--zone); border-radius: 2px; transition: width .3s; }
 .bar i.over { background: var(--warn); }
@@ -116,18 +149,21 @@ button.check:hover > span { border-color: var(--zone); color: var(--zone); }
 .grip { width: 22px; align-self: stretch; display: grid; place-items: center; color: var(--muted); opacity: .55; touch-action: none; }
 .task.can-plan .task-body { cursor: inherit; }
 .task-acts { display: flex; align-items: center; gap: 2px; }
-.play { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border: none; border-radius: 50%; background: var(--accent-soft); color: var(--accent); padding: 0; }
+.play { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1.5px solid color-mix(in srgb, var(--pencil) 70%, transparent); border-radius: 50%; background: transparent; color: var(--ink); padding: 0; }
 .play svg { width: 14px; height: 14px; margin-left: 2px; }
-.play:hover { background: var(--accent); color: var(--accent-ink, var(--surface)); }
-.play.live .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
-.live-word { color: var(--accent); font-weight: 600; }
-.task.can-plan { grid-template-columns: auto minmax(0, 1fr) auto; padding-left: 6px; }
-.done-row { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; padding: 14px 16px; border: none; border-radius: var(--r); background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; text-align: left; }
-.done-row:hover { background: var(--surface); color: var(--ink); }
+.play:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.play.live { border-color: var(--ink); }
+.play.wait { border-color: color-mix(in srgb, var(--pencil) 70%, transparent); }
+.play.live.wait .dot { background: var(--pencil); }
+.play.live .dot { width: 16px; height: 7px; border-radius: var(--stroke); background: var(--now); }
+.live-word { color: var(--ink); font-weight: 600; }
+.task.can-plan { grid-template-columns: auto minmax(0, 1fr) auto; padding-left: 0; }
+.done-row { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 4px; padding: 14px 4px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; text-align: left; }
+.done-row:hover { color: var(--ink); }
 .done-row svg { transform: rotate(180deg); }
 #day.folded { padding: 0; }
-.day-fold { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; width: 100%; padding: 14px 16px; border: none; border-radius: var(--r); background: transparent; color: var(--ink); text-align: left; }
-.day-fold-name { font: 700 18px/1.2 var(--font-display); }
+.day-fold { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; width: 100%; padding: 14px 4px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); text-align: left; }
+.day-fold-name { font: 700 20px/1.2 var(--font-display); }
 .day-fold-sum { min-width: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .day-fold-sum b { color: var(--stop); font-weight: 600; }
 .day-fold-chev { color: var(--muted); display: grid; }
@@ -147,11 +183,11 @@ button.check:hover > span { border-color: var(--zone); color: var(--zone); }
 .task-slot.late { background: var(--stop-soft); color: var(--stop); }
 .task-slot.moved { animation: slot-moved 1.4s ease-out; }
 @keyframes slot-moved { 0%, 40% { box-shadow: inset 0 0 0 2px currentColor; } 100% { box-shadow: inset 0 0 0 2px transparent; } }
-.empty { background: var(--surface); border-radius: var(--r); padding: 26px 24px; box-shadow: var(--shadow); display: grid; gap: 12px; justify-items: start; }
-.empty h2 { font: 700 22px/1.2 var(--font-display); margin: 0; }
+.empty { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 4px; display: grid; gap: 12px; justify-items: start; }
+.empty h2 { font: 700 21px/1.2 var(--font-display); margin: 0; }
 .empty p { margin: 0; color: var(--muted); max-width: 52ch; }
 .how-list { margin: 0 0 6px; padding-left: 22px; display: grid; gap: 6px; max-width: 52ch; }
-.how-list li::marker { font-weight: 700; color: var(--accent); }
+.how-list li::marker { font-weight: 700; color: var(--pencil); font-family: var(--font-mono); }
 .loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 48px 0; }
 .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; flex: none; }
 @keyframes pulse { 50% { opacity: .3; transform: scale(.7); } }
@@ -162,6 +198,7 @@ button.check:hover > span { border-color: var(--zone); color: var(--zone); }
 body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .day-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 40px; }
 .day-head h2 { font: 700 22px/1.2 var(--font-display); letter-spacing: -.01em; margin: 0; }
+.day-head h2 .day-fold-btn { font: inherit; }
 .day-sum { order: 3; flex: 0 0 100%; min-width: 0; margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .day-sum b { color: var(--stop); font-weight: 600; }
 .day-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -171,32 +208,38 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .day-kinds button { flex: 1; border: 1px solid var(--line); background: none; padding: 5px 9px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .day-kinds button:first-child { border-radius: 999px 0 0 999px; }
 .day-kinds button:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
-.day-kinds button.on { position: relative; background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.day-kinds button.on { position: relative; background: var(--accent-soft); color: var(--ink); border-color: var(--ink); }
 .day-grip { position: absolute; bottom: 0; left: 50%; z-index: 6; width: 72px; height: 12px; margin-left: -36px; padding: 0; border: none; background: none; cursor: ns-resize; touch-action: none; }
-.day-grip::after { content: ""; position: absolute; top: 4px; left: 18px; right: 18px; height: 4px; border-radius: 2px; background: var(--line); transition: background .15s; }
+.day-grip::after { content: ""; position: absolute; top: 4px; left: 18px; right: 18px; height: 4px; border-radius: 2px; background: transparent; transition: background .15s; }
+.day:hover .day-grip::after { background: var(--line); }
 .day-grip:hover::after, .day-grip:focus-visible::after { background: var(--accent); }
-.rail-wrap { position: relative; margin-top: 10px; overflow: hidden; border-radius: var(--r); background: color-mix(in srgb, var(--surface) 50%, var(--bg)); box-shadow: var(--shadow); }
-#day-now { position: absolute; right: 10px; bottom: 8px; z-index: 5; padding: 4px 10px; font-size: 13px; background: var(--surface); }
-.rail-scroll { height: min(var(--rail-h, 76px), calc(100vh - 220px)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; touch-action: pan-x; }
+/* The day is a ruled strip on the page, not a card: an hour ruler, then one lane */
+.rail-wrap { position: relative; margin-top: 8px; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; }
+#day-now { position: absolute; right: 6px; bottom: 6px; z-index: 5; padding: 4px 10px; font-size: 13px; background: var(--bg); }
+.rail-scroll { height: min(var(--rail-h, 76px), calc(100vh - 220px)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; }
+.rail-scroll::-webkit-scrollbar { display: none; }
 .rail { --lane: 20px; position: relative; isolation: isolate; height: 100%; overflow: hidden; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--lane) - 1px); z-index: 1; border-top: 1px solid var(--line); pointer-events: none; }
-.rail { background: linear-gradient(var(--surface) 0 var(--lane), transparent 0); }
-.tick { position: absolute; top: 0; bottom: 0; z-index: 1; border-left: 1px solid var(--line); pointer-events: none; }
-.tick span { position: absolute; left: 5px; top: 4px; font-size: 11px; font-weight: 500; line-height: 1; color: var(--muted); white-space: nowrap; }
-.win { position: absolute; top: var(--lane); bottom: 0; background: var(--surface); }
+.tick { position: absolute; top: 0; height: var(--lane); z-index: 1; border-left: 1px solid var(--line); pointer-events: none; }
+.tick span { position: absolute; left: 5px; top: 4px; font: 500 11px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
+/* Your work hours are the written part of the page; outside them the paper is shaded */
+.rail { background: transparent; }
+.rail::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--lane); background: var(--bg); z-index: 0; }
+.win { position: absolute; top: var(--lane); bottom: 0; background: var(--bg); }
 .win-name { position: absolute; left: 12px; top: 5px; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; pointer-events: none; }
 .win-edge { position: absolute; top: 0; bottom: 0; width: 14px; padding: 0; border: none; background: none; cursor: ew-resize; touch-action: none; z-index: 4; }
 .win-edge.opens { left: -7px; }
 .win-edge.closes { right: -7px; }
-.win-edge::after { content: ""; position: absolute; top: 50%; left: 5px; width: 4px; height: 24px; margin-top: -12px; border-radius: 2px; background: var(--muted); opacity: .45; transition: opacity .15s; }
+.win-edge::after { content: ""; position: absolute; top: 50%; left: 5px; width: 4px; height: 24px; margin-top: -12px; border-radius: 2px; background: var(--muted); opacity: 0; transition: opacity .15s; }
+.rail:hover .win-edge::after { opacity: .45; }
 .win-edge:hover::after, .win-edge:focus-visible::after { opacity: 1; }
-.spent { position: absolute; left: 0; top: var(--lane); bottom: 0; background: var(--bg); opacity: .45; z-index: 1; pointer-events: none; }
-.now-line { position: absolute; top: calc(var(--lane) - 5px); bottom: 0; border-left: 2px solid var(--stop); z-index: 3; pointer-events: none; }
-.now-line::before { content: ""; position: absolute; left: -6px; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--stop); }
-.now-line span { position: absolute; left: -1px; top: -13px; transform: translateX(-50%); padding: 0 3px; background: var(--surface); color: var(--stop); font-size: 11px; font-weight: 700; line-height: 12px; font-variant-numeric: tabular-nums; }
+.spent { display: none; }
+/* Now is a pencil mark, in ink */
+.now-line { position: absolute; top: calc(var(--lane) - 3px); bottom: 0; border-left: 2px solid var(--ink); z-index: 3; pointer-events: none; }
+.now-line span { position: absolute; left: -1px; top: -15px; transform: translateX(-50%); padding: 0 3px; background: var(--bg); color: var(--ink); font: 600 11px/12px var(--font-mono); }
 .rail-hint { position: absolute; top: var(--lane); bottom: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; font-weight: 600; pointer-events: none; z-index: 2; }
-.tblock { position: absolute; top: calc(var(--lane) + 4px); bottom: 5px; display: flex; background: var(--surface-2); color: var(--ink); border-radius: 7px; overflow: hidden; cursor: grab; z-index: 2; touch-action: none; transition: box-shadow .12s; }
-.tblock:hover { box-shadow: 0 3px 10px rgba(20, 24, 28, .3); }
+.tblock { position: absolute; top: calc(var(--lane) + 6px); bottom: 7px; display: flex; background: var(--surface-2); color: var(--ink); border-radius: 4px; overflow: hidden; cursor: grab; z-index: 2; touch-action: none; transition: box-shadow .12s, background-color .12s; }
+.tblock:hover { box-shadow: 0 0 0 1.5px var(--ink); }
 .tblock.cont { border-top-left-radius: 2px; border-bottom-left-radius: 2px; }
 .tblock.cut { border-top-right-radius: 2px; border-bottom-right-radius: 2px; }
 .tb-open { flex: 1; min-width: 0; display: grid; align-content: center; padding: 0 7px; border: none; background: none; color: inherit; text-align: left; font-size: 12px; line-height: 1.25; cursor: inherit; overflow: hidden; }
@@ -206,19 +249,22 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .tb-edge { position: absolute; top: 0; bottom: 0; right: 0; width: min(10px, 40%); padding: 0; border: none; background: none; cursor: ew-resize; touch-action: none; }
 .tb-edge::after { content: ""; position: absolute; top: 50%; right: 2px; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: currentColor; opacity: 0; transition: opacity .15s; }
 .tblock:hover .tb-edge::after, .tb-edge:focus-visible::after, .tblock.lifted .tb-edge::after { opacity: .7; }
-@media (pointer: coarse) { .tb-edge { width: min(18px, 40%); } .tb-edge::after { opacity: .7; } }
-/* Like a calendar with one color: your tasks in your color, meetings gray, breaks green */
-.tblock.job { background: var(--accent); color: var(--accent-ink); }
-.tblock.job.guess { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.tblock.job.late { background: var(--stop-soft); color: var(--stop); box-shadow: inset 0 0 0 1px var(--stop); }
-.tblock.brk { background: var(--zone-soft); color: var(--zone); }
-.tblock.evt { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+@media (pointer: coarse) { .tb-edge { width: min(18px, 40%); } .tb-edge::after { opacity: .35; } }
+/* Plans are pencil: a dashed outline drawn to scale. Time you really spent is highlighter, in the task's colour.
+   What's running now is the only yellow stroke. Meetings are graphite, breaks a dotted pencil line. */
+.tblock.job { background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); border: 1.5px dashed var(--pencil); }
+.tblock.job.guess { border-style: dotted; color: var(--muted); }
+.tblock.job.late { border-color: var(--warn); color: var(--warn); }
+.tblock.job.live { border-style: dashed; border-color: var(--ink); }
+.tblock.brk { background: transparent; color: var(--zone); border: 1.5px dotted color-mix(in srgb, var(--zone) 70%, transparent); }
+.tblock.brk.live { background: color-mix(in srgb, var(--zone) 25%, transparent); border-style: solid; }
+.tblock.evt { background: var(--surface-2); color: var(--ink); cursor: pointer; }
 .tblock.evt.done { opacity: .5; }
-.tblock.ago { background: var(--surface-2); color: var(--muted); cursor: crosshair; }
+.tblock.ago { background: color-mix(in srgb, var(--hl, var(--pencil)) calc(var(--hl-a) * 100%), transparent); color: var(--ink); border-radius: var(--stroke); cursor: crosshair; }
 .tblock.ago:hover { box-shadow: none; }
-.tblock.live:not(.cont) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.tblock.ago.now { background: var(--now); color: #16181D; }
 .tblock.lifted, .tblock.picked { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 3; }
-.marquee { position: absolute; top: var(--lane); bottom: 0; background: color-mix(in srgb, var(--accent) 16%, transparent); border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); z-index: 3; pointer-events: none; }
+.marquee { position: absolute; top: var(--lane); bottom: 0; background: color-mix(in srgb, var(--now) 22%, transparent); border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); z-index: 3; pointer-events: none; }
 .day-menu { position: absolute; top: calc(100% - 4px); z-index: 7; width: 300px; max-width: 100%; max-height: calc(100vh - 170px); overflow-y: auto; padding: 12px 14px; display: grid; gap: 8px; background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 10px 32px rgba(20, 24, 28, .24); }
 .day-menu.opts { top: 52px; left: auto; right: var(--side-r); }
 .dm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -236,7 +282,7 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .dm-list button:hover:not(:disabled) { border-color: var(--accent); }
 .dm-list span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dm-list small { flex: none; font-size: 12px; font-weight: 500; color: var(--muted); }
-.drag-ghost { position: fixed; left: 0; top: 0; z-index: 70; max-width: 240px; padding: 8px 12px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); pointer-events: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 70; max-width: 240px; padding: 8px 12px; border-radius: 4px; background: var(--bg); color: var(--ink); border: 1.5px dashed var(--pencil); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); pointer-events: none; }
 body.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbing; }
 .hours-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; flex-wrap: wrap; }
@@ -244,8 +290,9 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 @media (max-width: 560px) {
   .day-menu { left: 8px !important; right: 8px; width: auto; }
 }
+/* On touch screens the handles stay, drawn faint like the page's rules */
 @media (hover: none) {
-  .win-edge::after { opacity: 1; }
+  .win-edge::after { opacity: 1; background: var(--line); }
 }
 /* A fingertip needs about 40px, so on touch screens the small handles reach further than they look.
    The ends of your hours reach mostly outward, so they don't cover the start of a task. */
@@ -266,21 +313,24 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 
 /* Bar at the bottom while you're working or on a break */
 .mini { position: fixed; left: 0; right: 0; bottom: 0; z-index: 19; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.mini-in { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--bg); border-radius: 18px; padding: 10px 10px 10px 16px; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); }
+.mini-in { max-width: 600px; margin: 0 auto; display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--bg); border-radius: 14px; padding: 9px 9px 9px 16px; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); }
 /* One column, with today's timeline above your list. On a big screen it gets a little wider, so the timeline
    shows more of the day, but it stays a single centered column: rows stretched wider are harder to read. */
 /* The one thing to do next, above everything else. When yesterday left work unfinished, it asks about that first. */
 .next { max-width: 632px; margin: 0 auto; padding: 6px var(--side-r) 4px var(--side-l); }
-.next-card { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 14px 14px 14px 18px; border-radius: var(--r); background: var(--accent-soft); }
+.next-card { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 14px 14px 14px 18px; border-radius: var(--r); background: var(--surface); }
 .next-card.carry { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .next-text { flex: 1 1 240px; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
-.next-kicker { font-size: 13px; font-weight: 700; color: var(--accent); }
 .next-text b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font: 700 19px/1.25 var(--font-display); }
 .next-text span:last-child { font-size: 14px; color: var(--muted); }
 .next-card .row-actions { gap: 8px; margin-left: auto; }
 /* Quick add: one line, read as you type */
 .quick-add { display: flex; gap: 8px; margin: 0 0 6px; }
-.quick-add .text-input { flex: 1; min-width: 0; }
+/* The add line is a line to write on */
+.quick-add { align-items: center; }
+.quick-add .text-input { flex: 1; min-width: 0; border: none; border-bottom: 1.5px solid var(--pencil); border-radius: 0; background: transparent; padding: 11px 2px; font-size: 16px; }
+.quick-add .text-input:focus { box-shadow: none; border-bottom-color: var(--ink); }
+.quick-add .text-input::placeholder, .text-input::placeholder { color: var(--muted); opacity: 1; }
 .quick-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin: 0 0 12px 4px; }
 .quick-hint:empty { min-height: 0; }
 .quick-foot .link { font-size: 14px; padding: 0; }
@@ -320,23 +370,24 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
   .app, .topbar, .day, .next { max-width: 792px; }
   .mini-in { max-width: 760px; }
 }
-.mini-dot { color: var(--zone); }
-.mini-dot.still { animation: none; color: var(--warn); }
+/* The notebook's margin rule, beside the column on a wide screen */
+@media (min-width: 900px) {
+  body::before { content: ""; position: fixed; top: 0; bottom: 0; left: calc(50% - 316px - 14px); width: 1px; background: var(--margin); pointer-events: none; z-index: 0; }
+}
+@media (min-width: 1400px) { body::before { left: calc(50% - 396px - 14px); } }
+.mini-dot { width: 22px; height: 9px; border-radius: var(--stroke); color: var(--now); animation: none; }
+.mini-dot.still { color: var(--pencil); }
 .mini-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 14px; }
 .mini-time { font: 500 14px var(--font-mono); font-variant-numeric: tabular-nums; }
 .mini .btn { background: var(--bg); color: var(--ink); }
-.mini.over .mini-in { background: var(--warn); color: var(--surface); }
-.mini.late .mini-in { background: var(--stop); }
-.mini.over .mini-dot { color: var(--surface); }
+.mini.over .mini-dot { color: var(--warn-on-ink); }
+@media (max-width: 480px) { .mini-in { gap: 8px; padding-left: 12px; } .mini .btn.small { padding: 8px 11px; } .mini-time { font-size: 13px; } }
 .pip { margin: 0; height: 100vh; box-sizing: border-box; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden; background: var(--surface); color: var(--ink); }
 .pip-top, .pip-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .pip-time { flex: 1; font: 500 24px var(--font-mono); font-variant-numeric: tabular-nums; }
 .pip-acts { display: flex; gap: 6px; }
 .pip .btn.small { padding: 6px 12px; }
-.pip.over { background: var(--warn); color: var(--surface); }
-.pip.late { background: var(--stop); }
-.pip.over .mini-dot { color: var(--surface); }
-.pip.over .btn { background: var(--surface); color: var(--ink); }
+.pip.over .mini-dot { color: var(--warn); }
 
 /* Sheets */
 .layer { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
@@ -498,9 +549,8 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .timer { font: 500 clamp(64px, 19vw, 100px)/1 var(--font-mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin-top: 14px; }
 .timer .colon { display: inline-block; margin: 0 -.16em; transform: translateY(-.05em); }
 .timer.paused { color: var(--muted); }
-.timer.over { color: var(--warn); }
-.timer.late { color: var(--stop); }
 .est-line { color: var(--muted); font-size: 15px; }
+.est-line.over { color: var(--warn); }
 .hero .bar { width: 100%; max-width: 360px; height: 6px; margin-top: 10px; }
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
 .hero-more { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
@@ -840,7 +890,7 @@ const targetSec = (a, st) => a.target ?? (!a.list && st && st.est ? (planOf(st) 
 const realF = (st, f) => st.real ? 1 : f;
 // The time you said yes to at a break, in minutes. Changing the guess afterwards goes back to the guess.
 const planOf = st => st?.plan && st.plan.est === st.est ? st.plan.min : null;
-// Past the end the clock turns amber, and red only well past it: a quarter of the plan, at least 5 minutes.
+// Well past the end: a quarter of the plan, at least 5 minutes. The clock never turns red; this only tunes the words.
 const calmSec = target => Math.max(300, target * 0.25);
 // Reminders past the end grow with the step: one at the end and one more, then the timer stops itself.
 const overAlerts = target => [0, Math.max(5, Math.round(target / 60 * 0.15))];
@@ -951,6 +1001,7 @@ function methodStats() {
 
 /* Look and feel: accent color and light/dark, saved with your account. [light accent, text on it, soft tint] / same for dark. */
 const COLORS = {
+  ink: { name: 'Ink', light: ['#1A1D24', '#FFFFFF', '#ECEDE8'], dark: ['#E7E4DA', '#15181F', '#262B36'] },
   blue: { name: 'Blue', light: ['#2E43C2', '#FFFFFF', '#E3E7FA'], dark: ['#8E9DFF', '#0E1333', '#222949'] },
   teal: { name: 'Teal', light: ['#0D7373', '#FFFFFF', '#D8EFEE'], dark: ['#5FD0CC', '#052625', '#133433'] },
   purple: { name: 'Purple', light: ['#6B3FC4', '#FFFFFF', '#ECE4FA'], dark: ['#B79CFF', '#1E1035', '#2B2147'] },
@@ -960,7 +1011,7 @@ const COLORS = {
 };
 let themeSetByApp = false;
 function applyLook() {
-  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS.blue;
+  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS.ink;
   let el = document.getElementById('look-vars');
   if (!el) { el = document.createElement('style'); el.id = 'look-vars'; document.body.appendChild(el); } // after the page's own styles, so it wins
   const v = ([a, ink, soft]) => `--accent:${a};--accent-ink:${ink};--accent-soft:${soft};`;
@@ -2016,9 +2067,9 @@ function connectedHTML() {
 // The places you can go sit together on the right. Completed tasks are at the end of your list, where you finish them.
 function topbarHTML() {
   return `<div class="brand-row"><div class="brand">${ICON.mark}<span class="brand-name">Paced</span></div>
-    <div class="row-actions"><button class="btn ghost small" data-act="open-notes" title="Jot down a thought (press N)" aria-label="Notes${noteCount() ? `, ${noteCount()}` : ''}">${ICON.notes}<span class="notes-word">Notes</span>${noteCount() ? `<span class="count">${noteCount()}</span>` : ''}</button>
-    <button class="btn ghost small" data-act="show-history">History</button>
-    <button class="icon-btn" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}</button></div></div>`;
+    <div class="row-actions"><button class="btn plain small" data-act="open-notes" title="Jot down a thought (press N)" aria-label="Notes${noteCount() ? `, ${noteCount()}` : ''}">${ICON.notes}<span class="notes-word">Notes</span>${noteCount() ? `<span class="count">${noteCount()}</span>` : ''}</button>
+    <button class="btn plain small" data-act="show-history">History</button>
+    <button class="btn plain small" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}<span class="notes-word">Settings</span></button></div></div>`;
 }
 
 /* ----- Next up: the one thing to start, so opening Paced never begins with a choice ----- */
@@ -2051,16 +2102,16 @@ function nextHTML() {
   if (c) {
     const names = [...new Set(c.items.map(i => state.tasks.get(i.taskId).title))], n = names.length;
     const day = c.date === addDays(dateKey(), -1) ? 'yesterday' : fmtDayShort(c.date);
-    return `<div class="next-card carry"><div class="next-text"><span class="next-kicker">From ${esc(day)}</span>
-        <b>${n === 1 ? 'One task' : `${n} tasks`} didn’t get done</b>
+    return `<div class="next-card carry"><div class="next-text">
+        <b>${n === 1 ? 'One task' : `${n} tasks`} didn’t get done ${esc(day)}</b>
         <span>${esc(names.slice(0, 3).join(', '))}${n > 3 ? ` and ${n - 3} more` : ''}</span></div>
       <div class="row-actions"><button class="btn ghost" data-act="carry-no">Not now</button><button class="btn primary" data-act="carry-yes">Put on today</button></div></div>`;
   }
   const x = nextUp();
   if (!x || !x.st) return '';
   const step = x.t.steps.length > 1 ? `${x.st.title} · ` : '';
-  return `<div class="next-card"><div class="next-text"><span class="next-kicker">Next up</span><b>${esc(x.t.title)}</b>
-      <span>${esc(step)}${x.st.est ? stepMinWords(x.st) : 'Counts up'} · ${esc(x.why)}</span></div>
+  return `<div class="next-card"><div class="next-text"><b>${esc(x.t.title)}</b>
+      <span>Next up · ${esc(step)}${x.st.est ? stepMinWords(x.st) : 'Counts up'} · ${esc(x.why)}</span></div>
     <button class="btn primary" data-act="next-start" data-id="${x.t.id}" data-step="${x.st.id}">${ICON.play}Start</button></div>`;
 }
 function renderNext() {
@@ -2255,13 +2306,21 @@ function dayView() {
 }
 
 // Scrolling replaces nothing on screen, so a redraw has to put the timeline back where it was.
+// Drawn while the page behind the timer screen is still hidden, it has no width and can't scroll, so it draws again once it shows.
+let railRetry = false;
 function placeRail(v) {
   const s = $('.rail-scroll');
+  if (!s.clientWidth) {
+    railPx = s.scrollLeft; // so the redraw doesn't read this as you scrolling to midnight
+    if (!railRetry) { railRetry = true; requestAnimationFrame(() => { railRetry = false; if ($('.rail-scroll')?.clientWidth) renderDay('quiet'); }); }
+    return;
+  }
   s.scrollLeft = ((railAt ?? v.home) - v.start) * v.pxPerMin;
   railPx = s.scrollLeft;
 }
 function railScrolled(s) {
   if (!railView || Math.abs(s.scrollLeft - railPx) < 1) return; // that was us putting it back
+  if (!s.clientWidth || !s.isConnected) return; // hidden behind the timer screen, the browser drops the scroll to 0; that isn't you scrolling
   railPx = s.scrollLeft;
   railAt = railView.start + railPx / railView.pxPerMin;
   if (Math.abs(railAt - railView.home) < 1) railAt = null; // scrolled back to where it opens
@@ -2276,12 +2335,12 @@ function pastWork(now) {
   const minOf = ms => { const d = new Date(ms); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
   const events = [...[...state.records.values()].flatMap(r => r.events), ...(m.run?.events || [])]
     .filter(e => ['done', 'aside', 'break'].includes(e.type) && dateKey(new Date(e.at)) === today);
-  if (a) events.push({ type: 'done', at: a.startedAt, end: Date.now(), task: state.tasks.get(a.taskId)?.title });
+  if (a) events.push({ type: 'done', at: a.startedAt, end: Date.now(), task: state.tasks.get(a.taskId)?.title, live: !a.pausedAt && !a.autoStopped }); // a paused or stopped timer isn't the yellow one
   if (m.brk) events.push({ type: 'break', at: m.brk.startedAt, end: Date.now() });
   const out = [];
   for (const e of events.sort((x, y) => x.at - y.at)) {
     const title = e.type === 'break' ? 'Break' : e.task, last = out[out.length - 1], s = minOf(e.at), end = Math.min(minOf(e.end), now);
-    if (last && last.title === title && s - last.e <= 3) last.e = Math.max(last.e, end); else out.push({ title, s, e: end });
+    if (last && last.title === title && s - last.e <= 3) { last.e = Math.max(last.e, end); last.live ||= !!e.live; } else out.push({ title, s, e: end, live: !!e.live, brk: e.type === 'break' });
   }
   return out.filter(x => x.e - x.s >= 1);
 }
@@ -2343,7 +2402,7 @@ function pickEvent(id) {
 // The numbers beside the Today heading. Free means time with nothing planned in it.
 function dayWords(lay) {
   const spare = lay.freeMin - lay.planMin;
-  if (lay.lateMin >= 1) return `${fmtMin(lay.planMin)} planned · <b>${fmtMin(lay.lateMin)} over</b>`;
+  if (lay.lateMin >= 1) return `${fmtMin(lay.planMin)} planned · ${fmtMin(lay.lateMin)} past your work hours`;
   if (lay.freeMin < 1) return 'No free time left today';
   if (lay.planMin < 1) return `${fmtMin(lay.freeMin)} free`;
   return `${fmtMin(lay.planMin)} planned · ${spare >= 1 ? `${fmtMin(spare)} free` : 'no free time left'}`;
@@ -2356,8 +2415,8 @@ function dayHeadHTML(lay, gaps) {
       <div class="day-tools">
         ${gaps ? '<button class="link small" data-act="plan-tidy" title="Everything fits if tasks start sooner">Move tasks earlier</button>' : ''}
         ${Google.available() && calStale() ? '<button class="link small" data-act="cal-open">Update calendar</button>' : ''}
-        <button class="btn ghost small" data-drag="brk" data-act="plan-break" title="Drag onto the timeline, or click to add one after your next task">${ICON.cup}Add break</button>
-        <button class="btn ghost small" data-act="day-opts" aria-expanded="${daySel?.kind === 'opts'}">Options</button>
+        <button class="btn plain small" data-drag="brk" data-act="plan-break" title="Drag onto the timeline, or click to add one after your next task">${ICON.cup}Add break</button>
+        <button class="btn plain small" data-act="day-opts" aria-expanded="${daySel?.kind === 'opts'}">Options</button>
       </div>
     </div>`;
 }
@@ -2380,7 +2439,7 @@ function dayHTML() {
     <div class="rail-wrap"><div class="rail-scroll"><div class="rail" id="rail" style="width:${Math.round((v.end - v.start) * v.pxPerMin)}px">
       ${ticks.join('')}${wins}
       <div class="spent" style="width:${atPct(v, now)}%"></div>
-      ${v.past.map(b => `<div class="tblock ago" style="${spanStyle(v, b.s, b.e)}" title="${esc(b.title)}, done"><div class="tb-open">${(b.e - b.s) * v.pxPerMin >= 36 ? `<b>${esc(b.title)}</b>` : ''}</div></div>`).join('')}
+      ${v.past.map(b => `<div class="tblock ago${b.live ? ' now' : ''}" style="${spanStyle(v, b.s, b.e)};--hl:${b.brk ? 'var(--zone)' : hlOf(b.title)}" title="${esc(b.title)}, done"><div class="tb-open">${(b.e - b.s) * v.pxPerMin >= 36 ? `<b>${esc(b.title)}</b>` : ''}</div></div>`).join('')}
       ${lay.blocks.flatMap(b => b.pieces.map((x, i) => pieceHTML(b, x, i, v))).join('')}
       ${lay.stops.map(b => b.ev ? eventBlockHTML(b, v) : breakBlockHTML(b, v)).join('')}
       ${lay.blocks.length ? '' : `<div class="rail-hint" style="${spanStyle(v, hintFrom, hintTo)}">Drag a task or step here</div>`}
@@ -2534,10 +2593,11 @@ function setDayOpen(open) {
 }
 function dayFoldHTML() {
   const lay = layoutDay(), next = lay.blocks.find(b => !b.item.front && stepsLeft(b.task).length), now = minuteNow();
-  const nextWords = next ? `Next: ${esc(blockName(next))}${next.start > now + 1 ? ` at ${clockAt(next.start)}` : ''}` : 'Nothing planned yet';
+  const cur = lay.blocks.find(b => b.item.front && b.item.live);
+  const nextWords = next ? `Next: ${esc(blockName(next))}${next.start > now + 1 ? ` at ${clockAt(next.start)}` : ''}` : cur ? `Now: ${esc(blockName(cur))}` : 'Nothing planned yet';
   // Folded, it says what's planned (or over), not every number the open timeline shows.
-  const planned = lay.lateMin >= 1 ? `${fmtMin(lay.planMin)} planned, <b>${fmtMin(lay.lateMin)} over</b>` : lay.planMin >= 1 ? `${fmtMin(lay.planMin)} planned` : `${fmtMin(Math.max(0, lay.freeMin))} free`;
-  return `<button class="day-fold" data-act="day-unfold" aria-expanded="false" aria-label="Today: show the timeline">
+  const planned = lay.lateMin >= 1 ? `${fmtMin(lay.planMin)} planned, ${fmtMin(lay.lateMin)} past your work hours` : lay.planMin >= 1 ? `${fmtMin(lay.planMin)} planned` : `${fmtMin(Math.max(0, lay.freeMin))} free`;
+  return `<button class="day-fold" data-act="day-unfold" aria-expanded="false" title="Show the timeline">
       <span class="day-fold-name">Today</span>
       <span class="day-fold-sum">${planned} · ${nextWords}</span>
       <span class="day-fold-chev" aria-hidden="true">${ICON.down}</span>
@@ -2683,37 +2743,53 @@ function taskMeta(t) {
 }
 // While a step runs, the minutes left on its task count down in the list too.
 function showMinLeft() {
-  const a = state.meta.session?.active, t = a && state.tasks.get(a.taskId), row = t && $(`#main [data-left="${t.id}"]`);
-  if (!row) return;
-  row.textContent = minWords(t);
+  const a = state.meta.session?.active;
+  if (!a) return;
+  for (const t of a.batch ? listTasks(a) : [state.tasks.get(a.taskId)].filter(Boolean)) {
+    const row = $(`#main [data-left="${t.id}"]`), words = minWords(t);
+    if (row && /^\D/.test(words)) { renderMain(); return; } // past the plan the words move out of the length column
+    if (row && row.textContent !== words) row.textContent = words;
+  }
   const sub = $('#main [data-left="all"]');
   if (sub) sub.textContent = homeSub(activeTasks());
 }
 // The one grey line under a task: time left, steps, and when. Its minutes count down while the task runs.
-const minWords = t => { const a = state.meta.session?.active, left = minLeft(t); return left ? fmtMin(left) + (stepsLeft(t).some(stepBegun) || (a?.list && a.taskId === t.id) ? ' left' : '') : ''; };
+const minWords = t => {
+  const a = state.meta.session?.active, c = a && (a.taskId === t.id || inList(a, t.id)) ? liveClock() : null;
+  // Past the plan the timer shows time spent, so the row only counts what's still to come after the running part.
+  if (c?.spent && !(a.batch && listOwner(a, a.stepId)?.id !== t.id)) { const rest = a.list ? 0 : stepsLeft(t).filter(x => x.id !== a.stepId).reduce((n, x) => n + stepMinLeft(x), 0); return rest ? fmtMin(rest) + ' left' : fmtMin(Math.max(1, Math.floor(c.left / 60))); } // the time spent so far
+  const left = minLeft(t);
+  return left ? fmtMin(left) + (stepsLeft(t).some(stepBegun) || (a?.list && a.taskId === t.id) ? ' left' : '') : '';
+};
+// Each task keeps one highlighter colour everywhere, picked from its name so past work on the timeline matches too.
+function hlOf(name) { let h = 0; for (const c of String(name || '')) h = (h * 31 + c.codePointAt(0)) >>> 0; return `var(--hl-${h % 5 + 1})`; }
 function taskLine(t, lay) {
   const total = t.steps.length, todo = stepsLeft(t).length, when = plannedOf(t.id), due = dueInfo(t), parts = [], min = minWords(t);
-  if (min) parts.push(`<span data-left="${t.id}">${esc(min)}</span>`);
   if (total > 1) parts.push(todo < total ? `${total - todo} of ${total} steps` : `${total} steps`);
   else if (!total) parts.push('No steps yet');
   const b = lay && when?.date === dateKey() ? lay.blocks.find(x => x.task.id === t.id && !x.step) : null;
-  if (b) parts.push(b.start > minuteNow() + 1 ? `Today at ${clockAt(b.start)}` : 'Today');
+  if (b) parts.push(b.start > minuteNow() + 1 ? clockAt(b.start) : 'Today'); // the timeline above already says it's today
   else if (when && when.date > dateKey()) parts.push(esc(planWords(when)));
   if (t.due && !due?.past) parts.push(dueHTML(t));
-  return parts.join(' · ');
+  // Past the plan there's no length to show, so the words go with the rest of the line.
+  if (min && /^\D/.test(min)) return { len: '', rest: [esc(min), ...parts].join(' · ') };
+  return { len: min ? `<span data-left="${t.id}">${esc(min)}</span>` : '', rest: parts.join(' · ') };
 }
 function taskHTML(t, lay) {
   const total = t.steps.length, left = minLeft(t), live = state.meta.session?.active?.taskId === t.id || inList(state.meta.session?.active, t.id), due = dueInfo(t);
+  const line = taskLine(t, lay), onToday = !!lay?.blocks.some(b => b.task.id === t.id), a = state.meta.session?.active;
+  // In a batch of quick tasks only the one up now is highlighted; the others are waiting their turn.
+  const current = live && (!a?.batch || listOwner(a, a.stepId)?.id === t.id);
   // With nothing left to do there's nothing to start, so the button is for adding more.
   const action = !total || (!left && !stepsLeft(t).length && !live)
     ? `<button class="btn ghost small" data-act="add-steps" data-id="${t.id}">${total ? 'Add a step' : 'Add steps'}</button>`
-    : `<button class="play${live ? ' live' : ''} start" data-act="focus-task" data-id="${t.id}" title="${live ? 'Open the timer' : 'Start'}" aria-label="${live ? 'Open the timer for' : 'Start'} “${esc(t.title)}”">${live ? '<span class="dot"></span>' : ICON.play}</button>`;
+    : `<button class="play${live ? ' live' : ''}${live && (!current || a.autoStopped || a.pausedAt) ? ' wait' : ''} start" data-act="focus-task" data-id="${t.id}" title="${live ? 'Open the timer' : 'Start'}" aria-label="${live ? 'Open the timer for' : 'Start'} “${esc(t.title)}”">${live ? '<span class="dot"></span>' : ICON.play}</button>`;
   // Like a to-do list: a circle, the name, one grey line, and Start. Steps are inside, when you open it.
   return `<li class="task can-plan" data-drag="task" data-id="${t.id}" title="Drag onto Today to plan it">
     <button class="check" data-act="complete-task" data-id="${t.id}" title="Mark the whole task as done" aria-label="Mark “${esc(t.title)}” as done"><span>${ICON.check}</span></button>
     <button class="task-body" data-act="open-task" data-id="${t.id}">
-      <span class="task-title">${esc(t.title)}</span>
-      <span class="task-meta">${live ? '<span class="live-word">Working on this now</span> · ' : ''}${taskLine(t, lay)}</span>
+      <span class="task-title${current && !a.autoStopped && !a.pausedAt ? ' hl now' : onToday && !live ? ' hl' : ''}"${onToday && !live ? ` style="--hl:${hlOf(t.title)}"` : ''}>${esc(t.title)}</span>
+      <span class="task-meta"><span class="task-len">${line.len}</span><span class="task-when">${live ? `<span class="live-word">${current ? 'Working on this now' : 'Next in Quick tasks'}</span>${line.rest ? ' · ' : ''}` : ''}${line.rest}</span></span>
     </button>
     <div class="task-acts">${action}</div>
     ${due?.past ? `<div class="task-ask"><span>${esc(due.text)}</span><button class="link" data-act="due-today" data-id="${t.id}">Move to today</button></div>` : ''}
@@ -2915,7 +2991,6 @@ function renderMini() {
   el.hidden = false;
   const c = liveClock();
   el.classList.toggle('over', !!(c && c.over));
-  el.classList.toggle('late', !!(c && c.late));
   const dot = `<span class="mini-dot${m.brk || (c && c.paused) ? ' still' : ''}"></span>`;
   const title = c ? esc(c.label) + (c.paused ? ' (paused)' : '') : 'Ready for your next step';
   const time = c ? `<span class="mini-time" data-tick="mini">${fmtClock(c.left)}</span>` : '';
@@ -2929,23 +3004,25 @@ function renderMini() {
 }
 
 // The one clock that matters right now, for the tab title and the bar at the bottom. A negative "left" is time past the end.
-// "over" is past the end, which shows calmly; "late" is well past it.
+// "over" is past the end, which shows calmly: a soft amber hint, never red. "spent" means "left" holds the time spent instead.
 function liveClock(now = Date.now()) {
   const m = state.meta, s = m.session;
   if (m.brk) {
     const left = (m.brk.until - now) / 1000;
-    return { label: left > 0 ? 'On a break' : 'Break’s over', left, over: left < 0, late: left < -300 };
+    return { label: left > 0 ? 'On a break' : 'Break’s over', left, over: left < 0 };
   }
   if (!s) return null;
   if (s.active) {
     const a = s.active, st = findStep(a.taskId, a.stepId), el = elapsedSec(a, now), target = targetSec(a, st);
-    return { label: a.batch ? 'Quick tasks' : a.list ? state.tasks.get(a.taskId)?.title || 'Working' : st ? st.title : 'Working', left: target == null ? el : target - el, over: target != null && el > target, late: target != null && el > target + calmSec(target), paused: !!a.pausedAt && !a.autoStopped };
+    const over = target != null && el > target;
+    // Past the plan the clock shows the time spent, not how far over it is.
+    return { label: a.batch ? 'Quick tasks' : a.list ? state.tasks.get(a.taskId)?.title || 'Working' : st ? st.title : 'Working', left: target == null || over ? el : target - el, spent: over, over, paused: !!a.pausedAt && !a.autoStopped };
   }
   if (!s.gap) return null;
   const plan = gapPlan(s), left = (s.gap.until - now) / 1000;
   if (plan.type === 'none') return null;
   const label = left < 0 ? 'Nothing is running' : plan.type === 'step' ? 'Next: ' + plan.next.title : plan.type === 'break' ? 'Break coming up' : 'Pick what’s next';
-  return { label, left, over: left < 0, late: left < -300 };
+  return { label, left, over: left < 0 };
 }
 
 /* ---------- sheets ---------- */
@@ -3156,7 +3233,7 @@ function checkInHTML() {
 }
 
 function lookHTML(enter) {
-  const look = state.meta.look || {}, theme = look.theme || 'auto', color = COLORS[look.color] ? look.color : 'blue';
+  const look = state.meta.look || {}, theme = look.theme || 'auto', color = COLORS[look.color] ? look.color : 'ink';
   const themeBtn = (v, label) => `<button class="seg-btn${theme === v ? ' on' : ''}" data-act="look-theme" data-v="${v}" aria-pressed="${theme === v}">${label}</button>`;
   return `${sheetOpen(enter, 'Settings')}${sheetHead('Settings')}
     ${alertsHTML()}
@@ -3538,7 +3615,7 @@ function historyPageHTML() {
   const days = new Map();
   for (const r of list) { const k = dateKey(new Date(r.startedAt)); days.set(k, [...(days.get(k) || []), r]); }
   return `${head}<p class="sub">${list.length ? 'When you work best, and what you’ve done' : 'Nothing here yet'}</p>
-    <h2 class="section-head perf-title">Your performance</h2><section class="perf" id="perf"></section><h2 class="section-head">Over the last 60 days</h2>
+    <h2 class="section-head perf-title">Your performance</h2><section class="perf" id="perf"></section><h2 class="section-head">Lately</h2>
     ${insightsHTML()}
     <h2 class="section-head">Past sessions</h2>
     ${list.length ? [...days].map(([k, rs]) => `<h3 class="session-day">${esc(fmtDayShort(k))}</h3><ul class="sessions">${rs.map(sessionRowHTML).join('')}</ul>`).join('') : '<p class="help" style="margin-top:8px">Each session you finish will show up here.</p>'}
@@ -3741,8 +3818,8 @@ function estimateHTML() {
   const t = state.tasks.get(state.ask.taskId), st = findStep(state.ask.taskId, state.ask.stepId);
   if (!t || !st) { state.ask = null; return betweenHTML(); }
   return `<section class="ask-card">
-    <div class="eyebrow">Step ${t.steps.indexOf(st) + 1} of ${t.steps.length}</div>
     <h2>How many minutes do you think “${esc(st.title)}” will take?</h2>
+    <div class="eyebrow">Step ${t.steps.indexOf(st) + 1} of ${t.steps.length}</div>
     <p>A guess is fine. Paced compares it with the real time to see if you’re slowing down.${extraPct() ? ` Heads up: your steps usually take about ${extraPct()}% longer than you guess.` : ''}</p>
     <div class="chips">${[5, 10, 15, 20, 30, 45, 60].map(n => `<button class="chip" data-act="est-pick" data-min="${n}">${fmtMin(n)}</button>`).join('')}</div>
     <form class="est-custom" id="est-form">
@@ -3760,8 +3837,11 @@ function planLine(a, st, el = elapsedSec(a)) {
   const what = a.list ? ' for the whole list' : '';
   if (el > target) {
     const past = el - target, share = Math.max(1, Math.round(past / target * 100));
+    if (a.extended && a.extraMin) return `${fmtMin(Math.max(1, Math.floor(past / 60)))} past your ${fmtMin(a.extraMin)} more`;
     return `${fmtMin(Math.max(1, Math.floor(past / 60)))} past the ${fmtMin(target / 60)} plan${target >= 3600 && past <= calmSec(target) ? `, about ${share}%. That’s normal` : ''}`;
   }
+  // After "5 min more" the plan is the time so far plus those minutes, so it says what you asked for instead.
+  if (a.extended && a.extraMin) return `${fmtMin(a.extraMin)} more${what}${a.pausedAt ? '' : ` · done by ${fmtTime(Date.now() + (target - el) * 1000)}`}`;
   const real = planOf(st) ? `. You planned this at your break` : st.real && a.target == null ? '. From your template: what it really took' : a.target == null && (a.f || 1) > 1 ? `. You guessed ${fmtMin(st.est)}, and your steps usually take ${Math.round((a.f - 1) * 100)}% longer` : '';
   return `Planned: ${fmtMin(target / 60)}${what}${a.pausedAt ? '' : ` · done by ${fmtTime(Date.now() + (target - el) * 1000)}`}${real}`;
 }
@@ -3914,7 +3994,7 @@ function planCostHTML() {
   const lay = layoutDay(), next = lay.blocks.find(b => !b.item.front);
   if (!next) return '';
   const spare = Math.max(0, Math.floor(lay.freeMin - lay.planMin));
-  const room = lay.lateMin >= 1 ? `Today’s plan is ${fmtMin(lay.lateMin)} over your hours.` : `You have ${spare ? fmtMin(spare) : 'no time'} to spare today.`;
+  const room = lay.lateMin >= 1 ? `Today’s plan runs ${fmtMin(lay.lateMin)} past your work hours.` : `You have ${spare ? fmtMin(spare) : 'no time'} to spare today.`;
   return `<p>Next up is “${esc(blockName(next))}” at ${clockAt(next.start)}. ${room}</p>`;
 }
 
@@ -3931,25 +4011,21 @@ function timeUpHTML(s, st, canSkip, target) {
       <div class="ask-links"><button class="link small" data-act="timeup-back">Back</button></div>
     </section>`;
   const why = a.autoStopped ? `Paced didn’t hear from you for ${fmtMin(stopAfterMin(target))} after the plan ended, so it stopped the timer there.`
-    : a.extended ? 'Your extra time is up.' : `You planned ${fmtMin(target / 60)} for this ${a.list ? 'list' : 'step'}.`;
-  const more = `<div class="chips">${(target >= 3600 ? [15, 30, 60] : [5, 10, 15]).map(n => `<button class="chip" data-act="extend" data-min="${n}">${fmtMin(n)} more</button>`).join('')}</div>`;
+    : a.extended ? 'Your extra time is up.' : `Your ${fmtMin(target / 60)} for this ${a.list ? 'list' : 'step'} is up.`;
+  // One question, one answer that ends it, and the rest as quiet links. The other amounts of extra time wait behind "Other amount".
+  const amounts = target >= 3600 ? [15, 30, 60] : [5, 10, 15];
+  const more = (state.ask.more ? amounts : amounts.slice(0, 1)).map(n => `<button class="chip" data-act="extend" data-min="${n}">${fmtMin(n)} more</button>`).join('');
   // Paced doesn't check in while you work in other apps, so this is where a forgotten timer gets put right.
-  const unseen = unseenMuch(a) ? `<p>Paced couldn’t see you for ${fmtDur(a.unseen)} of this, while you were in other apps. If you stopped working before now, say how long you really worked.</p>
-      <div class="chips"><button class="chip" data-act="timeup-forgot">I stopped earlier</button></div>` : '';
-  const left = a.list ? listStepsLeft(a).length : 0;
+  const unseen = unseenMuch(a) ? ` Paced couldn’t see you for ${fmtDur(a.unseen)} of it.` : '';
   return `<section class="ask-card warn">
-      <div class="eyebrow">Time’s up</div>
       <h2>${a.autoStopped ? 'Paced stopped your timer' : a.list ? 'Did you finish the list?' : 'Did you finish?'}</h2>
-      <p>${esc(why)}</p>
-      ${unseen}
+      <p>${esc(why + unseen)}</p>
       ${planCostHTML()}
-      ${a.list ? `<p>${left} still to tick off.</p>` : ''}
-      <div class="row"><button class="btn primary" data-act="${a.list ? 'list-all' : 'step-done'}">${ICON.check}${a.list ? 'Yes, all done' : 'Yes, it’s done'}</button></div>
-      <h3 class="label">Not yet?</h3>
-      ${more}
+      <div class="row"><button class="btn primary" data-act="${a.list ? 'list-all' : 'step-done'}">${ICON.check}${a.list ? 'Yes, all done' : 'Yes, it’s done'}</button>
+        ${more}${state.ask.more ? '' : '<button class="link small" data-act="timeup-more">Other amount</button>'}</div>
       <div class="ask-links">
+        <button class="link small" data-act="timeup-forgot">I stopped working earlier</button>
         <button class="link small" data-act="timeup-stuck">I’m stuck</button>
-        <button class="link small" data-act="timeup-forgot">I forgot the timer</button>
       </div>
     </section>`;
 }
@@ -3998,6 +4074,9 @@ function idleAskHTML(a, st) {
     </section>`;
 }
 
+// The big clock counts down to the plan, then shows the time spent; it never shows how far over you are.
+const timerLabel = (target, over) => target == null || over ? 'Time spent on this step' : 'Time left on this step';
+
 function runningHTML() {
   const m = state.meta, s = m.session, a = s.active;
   const t = state.tasks.get(a.taskId), st = findStep(a.taskId, a.stepId);
@@ -4006,15 +4085,15 @@ function runningHTML() {
   const as = assess(m);
   const target = targetSec(a, st);
   const pct = target ? Math.min(100, el / target * 100) : 0;
-  const over = target != null && el > target, late = over && el > target + calmSec(target);
+  const over = target != null && el > target;
   const canSkip = !a.list && !!nextStep(t, s, st.id);
   const bt = listTasks(a);
   const where = a.batch ? `Quick tasks · ${bt.filter(x => !stepsLeft(x).length).length} of ${bt.length} done`
     : a.list ? `Checklist · ${t.steps.filter(x => x.done).length} of ${t.steps.length} done` : `Step ${idx} of ${t.steps.length}`;
-  const hero = `<div class="eyebrow">${where}${paused ? (a.idlePaused ? ' · Paused while you’re idle' : ' · Paused') : ''}</div>
-    <h2 class="step-name">${esc(st.title)}</h2>
-    <div class="timer${paused ? ' paused' : ''}${over ? ' over' : ''}${late ? ' late' : ''}" data-tick="timer" role="timer" aria-label="Time left on this step">${clockHTML(target == null ? el : target - el)}</div>
-    <div class="est-line" data-tick="estline">${planLine(a, st, el)}</div>
+  const hero = `<h2 class="step-name">${esc(st.title)}</h2>
+    <div class="eyebrow">${where}${paused ? (a.idlePaused ? ' · Paused while you’re idle' : ' · Paused') : ''}</div>
+    <div class="timer${paused ? ' paused' : ''}${over ? ' over' : ''}" data-tick="timer" role="timer" aria-label="${timerLabel(target, over)}">${clockHTML(target == null || over ? el : target - el)}</div>
+    <div class="est-line${over ? ' over' : ''}" data-tick="estline">${planLine(a, st, el)}</div>
     ${target ? `<span class="bar" aria-hidden="true"><i data-tick="prog" class="${over ? 'over' : ''}" style="width:${pct.toFixed(1)}%"></i></span>` : ''}`;
   const type = state.ask?.type;
   if (type === 'timeup') return `<div class="hero">${hero}</div>${timeUpHTML(s, st, canSkip, target)}${idleAskHTML(a, st)}${a.list ? listPanelHTML(t, a) : ''}`;
@@ -4110,8 +4189,8 @@ function betweenHTML() {
   const next = t && !t.archived ? nextStep(t, s) : null;
   if (next) {
     html += `<section class="panel">
-      <div class="eyebrow">Next step · ${t.steps.indexOf(next) + 1} of ${t.steps.length}</div>
       <h2 class="step-name">${esc(next.title)}</h2>
+      <div class="eyebrow">Next step · ${t.steps.indexOf(next) + 1} of ${t.steps.length}</div>
       <p class="muted" style="margin:0">${next.est ? `Planned: ${fmtMin(next.est)}` : 'No minutes planned, so it counts up.'}</p>
       ${next.spent ? `<p class="muted" style="margin:0">You already spent ${fmtDur(next.spent)} on this earlier.</p>` : ''}
       <div class="row" style="margin-top:6px"><button class="btn ${bp ? 'ghost' : 'primary'} big" data-act="start-step" data-id="${t.id}" data-step="${next.id}">${ICON.play}${last ? 'Start next step' : 'Start'}</button></div>
@@ -4119,8 +4198,8 @@ function betweenHTML() {
   } else {
     const plan = gapPlan(s);
     if (plan.type === 'step') html += `<section class="panel">
-      <div class="eyebrow">Up next on your timeline</div>
       <h2 class="step-name">${esc(plan.t.title)}</h2>
+      <div class="eyebrow">Up next on your timeline</div>
       <p class="muted" style="margin:0">First step: ${esc(plan.next.title)}${plan.next.est ? ` · ${fmtMin(plan.next.est)}` : ''}</p>
       <div class="row" style="margin-top:6px"><button class="btn ${bp ? 'ghost' : 'primary'} big" data-act="start-step" data-id="${plan.t.id}" data-step="${plan.next.id}">${ICON.play}Start</button></div>
     </section>`;
@@ -4319,7 +4398,6 @@ function showPip() {
   if (!pip) return;
   const m = state.meta, a = m.session?.active, c = liveClock(), d = pip.document;
   d.body.classList.toggle('over', !!(c && c.over));
-  d.body.classList.toggle('late', !!(c && c.late));
   d.querySelector('.mini-dot').classList.toggle('still', !c || !!m.brk || !!c.paused);
   d.querySelector('.mini-title').textContent = !c ? 'Nothing running' : c.label + (c.paused ? ' (paused)' : '');
   d.querySelector('.pip-time').textContent = c ? fmtClock(c.left) : '';
@@ -5078,6 +5156,7 @@ function extendStep(min) {
   resumeStep(a);
   a.target = elapsedSec(a) + min * 60;
   a.extended = (a.extended || 0) + 1;
+  a.extraMin = min;
   a.alerts = 0;
   a.estLow = true; // the plan changed mid-step, so this one doesn't count toward your speed
   state.ask = null;
@@ -5714,6 +5793,7 @@ document.addEventListener('click', e => {
     case 'timeup-stuck': state.ask = { type: 'timeup', view: 'stuck' }; renderFocus(); break;
     case 'timeup-forgot': state.ask = { type: 'forgot' }; renderFocus(); break;
     case 'timeup-back': state.ask = { type: 'timeup' }; renderFocus(); break;
+    case 'timeup-more': state.ask = { ...state.ask, more: true }; renderFocus(); $('#focus [data-act="extend"]:last-of-type')?.focus(); break;
     case 'forgot-go': correctTime(parseMin($('#forgot-min').value), true); break;
     case 'away-keep': if (s && s.active) { s.active.pausedAt = null; s.active.okSec = elapsedSec(s.active); } state.ask = null; saveMeta(); render(); break;
     case 'idle-keep': idleKeep(); break;
@@ -6169,19 +6249,17 @@ function showClocks() {
   const m = state.meta, s = m.session, a = s && s.active, c = liveClock();
   if (c) document.querySelectorAll('[data-tick="mini"]').forEach(n => { n.textContent = fmtClock(c.left); });
   $('#mini').classList.toggle('over', !!(c && c.over));
-  $('#mini').classList.toggle('late', !!(c && c.late));
-  const title = !c ? BASE_TITLE : c.paused ? `Paused · ${c.label}` : `${fmtClock(c.left)} ${c.label}`;
+  const title = !c ? BASE_TITLE : c.paused ? `Paused · ${c.label}` : c.spent ? `${c.label} · ${fmtClock(c.left)} so far` : `${fmtClock(c.left)} ${c.label}`;
   if (document.title !== title) document.title = title;
   if (a) {
     const st = findStep(a.taskId, a.stepId), el = elapsedSec(a), target = targetSec(a, st);
-    const v = target == null ? el : target - el;
+    const over = target != null && el > target, v = target == null || over ? el : target - el;
     document.querySelectorAll('[data-tick="timer"]').forEach(n => {
       if (n.textContent !== fmtClock(v)) n.innerHTML = clockHTML(v);
-      n.classList.toggle('over', target != null && el > target);
-      n.classList.toggle('late', target != null && el > target + calmSec(target));
+      if (n.classList.contains('over') !== over) { n.classList.toggle('over', over); n.setAttribute('aria-label', timerLabel(target, over)); }
     });
     const line = $('[data-tick="estline"]');
-    if (line) line.textContent = planLine(a, st, el);
+    if (line) { line.textContent = planLine(a, st, el); line.classList.toggle('over', over); }
     const bar = $('[data-tick="prog"]');
     if (bar && target) { bar.style.width = Math.min(100, el / target * 100).toFixed(1) + '%'; bar.classList.toggle('over', el > target); }
   }
