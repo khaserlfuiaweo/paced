@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script src="firebase-config.js"></script>
-<script>window.PACED_BUILT = '2026-11-20 23:25 UTC';</script>
+<script>window.PACED_BUILT = '2026-11-30 18:52 UTC';</script>
 <meta charset="utf-8">
 <title>Paced</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -7,10 +7,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
 <style>
-/* World: a ruled notebook page at night. Plans are pencil outlines, time you really spent is highlighter, and yellow belongs only to what is running now.
-   Layout: one centered 600px column, with the day's timeline above the task list; sheets rise from the bottom on phones and float centered on wide screens; the working screen takes the whole screen */
+/* World: a calm to-do list, laid out like Google Tasks. My tasks is only the list; Today holds the timeline and Next up.
+   Layout: one centered column with two tabs; sheets rise from the bottom on phones and float centered on wide screens; the working screen takes the whole screen */
 :root {
-  /* Light: white paper with blue rules and a pink margin */
   --bg: #F7F7F3;
   --surface: #FFFFFF;
   --surface-2: #ECEDE8;
@@ -19,9 +18,9 @@
   --line: #D5DDE8;
   --pencil: #8A8F99;
   --margin: #E7A9BC;
-  --accent: #1A1D24;
+  --accent: #2E43C2;
   --accent-ink: #FFFFFF;
-  --accent-soft: #ECEDE8;
+  --accent-soft: #E3E7FA;
   --now: #F6DF3F;
   --hl-1: #F28DB1; --hl-2: #7FD69A; --hl-3: #7DBEF0; --hl-4: #B49CF0; --hl-5: #F5AE6B;
   --hl-a: .45;
@@ -44,7 +43,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #15181F; --surface: #1B1F28; --surface-2: #262B36; --ink: #E7E4DA; --muted: #9A9DA6; --line: #282E3A; --pencil: #7F8490; --margin: #5A3343;
-    --accent: #E7E4DA; --accent-ink: #15181F; --accent-soft: #262B36; --now: #F1DF63;
+    --accent: #8E9DFF; --accent-ink: #0E1333; --accent-soft: #222949; --now: #F1DF63;
     --hl-1: #EE9CB9; --hl-2: #93DDA9; --hl-3: #8CC8F2; --hl-4: #B9A6F2; --hl-5: #F2B27A; --hl-a: .38; --warn-on-ink: #8A5300;
     --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
     --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
@@ -53,7 +52,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #15181F; --surface: #1B1F28; --surface-2: #262B36; --ink: #E7E4DA; --muted: #9A9DA6; --line: #282E3A; --pencil: #7F8490; --margin: #5A3343;
-  --accent: #E7E4DA; --accent-ink: #15181F; --accent-soft: #262B36; --now: #F1DF63;
+  --accent: #8E9DFF; --accent-ink: #0E1333; --accent-soft: #222949; --now: #F1DF63;
   --hl-1: #EE9CB9; --hl-2: #93DDA9; --hl-3: #8CC8F2; --hl-4: #B9A6F2; --hl-5: #F2B27A; --hl-a: .38; --warn-on-ink: #8A5300;
   --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
   --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
@@ -74,7 +73,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .45; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-::selection { background: color-mix(in srgb, var(--now) 70%, transparent); color: var(--ink); }
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--ink); }
 input, textarea { caret-color: var(--ink); }
 html { scrollbar-color: var(--pencil) transparent; }
 .muted { color: var(--muted); }
@@ -85,8 +84,15 @@ html { scrollbar-color: var(--pencil) transparent; }
 .topbar:not(:empty) ~ .app { padding-top: 6px; }
 .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
 .brand { display: flex; align-items: center; gap: 7px; font: 700 19px/1 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
-.brand svg { display: none; }
-.brand::after { content: ""; width: 24px; height: 9px; margin-left: 3px; border-radius: var(--stroke); background: var(--now); }
+.brand svg { color: var(--accent); width: 18px; height: 18px; }
+/* My tasks | Today: two tabs under the name, like Google Tasks' lists */
+.tabs { display: flex; gap: 4px; margin-top: 6px; border-bottom: 1px solid var(--line); }
+.tab { position: relative; display: inline-flex; align-items: center; gap: 6px; border: none; background: none; padding: 11px 14px; font-weight: 600; font-size: 15px; color: var(--muted); border-radius: 8px 8px 0 0; }
+.tab:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.tab[aria-selected="true"] { color: var(--accent); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
+.tab-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 h1 { font: 700 clamp(28px, 7vw, 34px)/1.1 var(--font-display); letter-spacing: -.015em; margin: 18px 0 6px; text-wrap: balance; }
 .sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .saved { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
@@ -97,15 +103,17 @@ h1 { font: 700 clamp(28px, 7vw, 34px)/1.1 var(--font-display); letter-spacing: -
 .btn.soft { background: var(--accent-soft); color: var(--accent); }
 .btn.plain { background: transparent; color: var(--ink); padding-inline: 10px; }
 .btn.plain:hover:not(:disabled) { box-shadow: none; background: var(--surface-2); }
-.btn.ghost { background: transparent; border-color: color-mix(in srgb, var(--pencil) 55%, transparent); }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--accent); }
 .btn.danger { background: transparent; border-color: var(--line); color: var(--stop); }
 .btn.big { padding: 15px 26px; font-size: 17px; }
 .btn.small { padding: 8px 14px; font-size: 14px; }
-.count { font: 600 12px/1 var(--font-mono); background: var(--surface-2); border-radius: 999px; padding: 4px 7px; }
+.count { font: 600 12px/1 var(--font-body); background: var(--surface-2); border-radius: 999px; padding: 4px 7px; font-variant-numeric: tabular-nums; }
+.icon-btn .count { position: absolute; top: 2px; right: 0; padding: 2px 5px; background: var(--accent); color: var(--accent-ink); font-size: 11px; }
+.icon-btn { position: relative; }
 .icon-btn { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; border: none; background: transparent; color: var(--muted); padding: 0; }
 .icon-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
-.link { background: none; border: none; color: var(--accent); font-weight: 600; padding: 4px 0; text-align: left; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--pencil) 70%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.link:hover { text-decoration-color: currentColor; }
+.link { background: none; border: none; color: var(--accent); font-weight: 600; padding: 4px 0; text-align: left; text-decoration: none; text-underline-offset: 3px; }
+.link:hover { text-decoration: underline; }
 .link.small { font-size: 14px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .row-actions { display: flex; align-items: center; gap: 2px; }
@@ -113,81 +121,92 @@ h1 { font: 700 clamp(28px, 7vw, 34px)/1.1 var(--font-display); letter-spacing: -
 .due.soon { color: var(--ink); font-weight: 700; }
 .due.late { color: var(--stop); }
 
-/* Task list */
-.tasks { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-.task { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px; padding: 2px 4px 2px 0; border-bottom: 1px solid var(--line); }
-.check { width: 42px; height: 42px; flex: none; border: none; background: transparent; padding: 0; display: grid; place-items: center; color: transparent; }
-.check > span { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--pencil); display: grid; place-items: center; transition: border-color .15s, background .15s; }
-button.check:hover > span { border-color: var(--zone); color: var(--zone); }
-.check.on { color: var(--surface); }
-.check.on > span { background: var(--zone); border-color: var(--zone); }
-.check.sm { width: 38px; height: 38px; }
-.check.sm > span { width: 19px; height: 19px; }
-.task-body { min-width: 0; text-align: left; background: none; border: none; padding: 11px 6px; display: grid; gap: 3px; }
-.task-title { justify-self: start; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 500; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
-.task-meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.task-len { font-family: var(--font-mono); font-size: 13px; }
-.task-len:not(:empty) + .task-when:not(:empty)::before { content: " · "; font-family: var(--font-body); }
-/* A task on today's timeline carries its highlighter colour; the one running now is the yellow one */
-.task-title.hl { padding: 0 4px; margin-left: -4px; border-radius: var(--stroke); background: color-mix(in srgb, var(--hl) calc(var(--hl-a) * 100%), transparent); }
-.task-title.hl.now { background: var(--now); color: #16181D; }
-/* On a wide screen the grey line becomes fixed columns: name, length, when */
-@media (min-width: 700px) {
-  .task-body { grid-template-columns: minmax(0, 1fr) 104px minmax(150px, 32%); align-items: baseline; column-gap: 14px; }
-  .task-meta { display: contents; }
-  .task-len { text-align: right; }
-  .task-len:not(:empty) + .task-when:not(:empty)::before { content: none; }
-  .task-when { min-width: 0; overflow-wrap: anywhere; }
-}
+/* Task list: like Google Tasks. A circle, the name, one small grey line, and Start. */
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; }
+.task { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; column-gap: 2px; padding: 0 4px 0 0; border-radius: 10px; }
+.task + .task::before { content: ""; position: absolute; left: 44px; right: 8px; top: 0; border-top: 1px solid var(--line); pointer-events: none; }
+.task:hover:not(.editing) { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.task:hover + .task::before, .task:hover::before, .task.editing::before, .task.editing + .task::before { border-color: transparent; }
+.check { width: 44px; height: 46px; flex: none; border: none; background: transparent; padding: 0; display: grid; place-items: center; }
+.check > span { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--pencil); display: grid; place-items: center; color: transparent; transition: border-color .15s, background .15s, color .15s; }
+button.check:hover > span { border-color: var(--accent); color: var(--accent); }
+.check.on > span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
+.check.sm { width: 36px; height: 36px; }
+.check.sm > span { width: 18px; height: 18px; }
+.task-body { min-width: 0; text-align: left; background: none; border: none; padding: 12px 6px 11px; display: grid; gap: 3px; cursor: pointer; }
+.task-title { justify-self: start; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 500; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.task-meta:empty { display: none; }
+.task-date { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.task-date svg { width: 13px; height: 13px; color: var(--muted); }
+.task-date .due { font-weight: 600; }
 .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--accent); }
 .badge .dot, .mini-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
 .bar { display: block; height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; margin-top: 4px; }
-.bar i { display: block; height: 100%; background: var(--zone); border-radius: 2px; transition: width .3s; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 2px; transition: width .3s; }
 .bar i.over { background: var(--warn); }
-.start { padding-left: 12px; }
-.task.can-plan { grid-template-columns: auto auto minmax(0, 1fr) auto; padding-left: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
-.grip { width: 22px; align-self: stretch; display: grid; place-items: center; color: var(--muted); opacity: .55; touch-action: none; }
+.task.can-plan { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
 .task.can-plan .task-body { cursor: inherit; }
-.task-acts { display: flex; align-items: center; gap: 2px; }
-.play { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border: 1.5px solid color-mix(in srgb, var(--pencil) 70%, transparent); border-radius: 50%; background: transparent; color: var(--ink); padding: 0; }
+.task-acts { display: flex; align-items: center; gap: 2px; min-height: 46px; }
+.play { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: none; border-radius: 50%; background: transparent; color: var(--muted); padding: 0; }
 .play svg { width: 14px; height: 14px; margin-left: 2px; }
-.play:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.play.live { border-color: var(--ink); }
-.play.wait { border-color: color-mix(in srgb, var(--pencil) 70%, transparent); }
+.play:hover, .task:hover .play { color: var(--accent); }
+.play:hover { background: var(--accent-soft); }
+.play.live .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .play.live.wait .dot { background: var(--pencil); }
-.play.live .dot { width: 16px; height: 7px; border-radius: var(--stroke); background: var(--now); }
-.live-word { color: var(--ink); font-weight: 600; }
-.task.can-plan { grid-template-columns: auto minmax(0, 1fr) auto; padding-left: 0; }
-.done-row { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 4px; padding: 14px 4px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--muted); font-weight: 600; font-size: 15px; text-align: left; }
-.done-row:hover { color: var(--ink); }
-.done-row svg { transform: rotate(180deg); }
-#day.folded { padding: 0; }
-.day-fold { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; width: 100%; padding: 14px 4px; border: none; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); text-align: left; }
-.day-fold-name { font: 700 20px/1.2 var(--font-display); }
-.day-fold-sum { min-width: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.day-fold-sum b { color: var(--stop); font-weight: 600; }
-.day-fold-chev { color: var(--muted); display: grid; }
-.day-fold-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: none; background: none; color: inherit; font: inherit; cursor: pointer; }
-.day-fold-btn svg { color: var(--muted); transform: rotate(180deg); }
-.task-toggle { width: 32px; height: 32px; }
+.live-word { color: var(--accent); font-weight: 600; }
+.task-toggle { width: 32px; height: 32px; color: var(--muted); }
 .task-toggle svg { transition: transform .15s; }
 .task-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-.task-steps { grid-column: 1 / -1; list-style: none; margin: 2px 0 4px; padding: 0; display: grid; gap: 2px; }
-.tstep { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 5px 8px 5px 0; border-radius: 8px; background: var(--bg); font-size: 14px; cursor: grab; }
+/* A task's steps, shown under it as subtasks */
+.task-steps { grid-column: 2 / -1; list-style: none; margin: -6px 0 6px; padding: 0; display: grid; }
+.tstep { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px; padding-right: 10px; font-size: 14px; }
 .tstep > span { min-width: 0; overflow-wrap: anywhere; }
+.tstep.done > span { color: var(--muted); text-decoration: line-through; }
 .tstep small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.task-slot { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 2px -12px -6px 0; padding: 6px 14px; border-radius: 0 0 var(--r) var(--r); background: var(--zone-soft); color: var(--zone); font-size: 13px; font-variant-numeric: tabular-nums; }
-.task-slot b { font-weight: 700; }
-.task-slot.live { background: var(--accent-soft); color: var(--accent); }
-.task-slot.guess { background: var(--warn-soft); color: var(--warn); }
-.task-slot.late { background: var(--stop-soft); color: var(--stop); }
-.task-slot.moved { animation: slot-moved 1.4s ease-out; }
-@keyframes slot-moved { 0%, 40% { box-shadow: inset 0 0 0 2px currentColor; } 100% { box-shadow: inset 0 0 0 2px transparent; } }
+/* Completed and Templates fold away at the bottom of the list */
+.fold-btn { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; padding: 12px 8px; border: none; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); font-weight: 600; font-size: 15px; text-align: left; }
+.fold-btn:hover { color: var(--accent); }
+.fold-btn svg { color: var(--muted); transition: transform .15s; }
+.fold-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.done-list .task-title { color: var(--muted); text-decoration: line-through; }
+.done-acts { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 10px 6px; }
+.grip-cell { width: 44px; height: 46px; display: grid; place-items: center; color: var(--pencil); }
+.plan-add { color: var(--accent); }
+.plan-add:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
+/* Editing a task right in the list */
+.task.editing { margin: 6px 0; padding: 0 12px 12px 0; background: var(--surface); box-shadow: var(--shadow); cursor: default; }
+.edit-body { grid-column: 2 / -1; min-width: 0; display: grid; gap: 10px; padding-top: 8px; }
+.edit-title { font: 600 18px/1.3 var(--font-body) !important; padding: 4px 6px !important; margin-left: -6px; }
+.edit-sum { margin: -6px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.edit-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.edit-chips .due-row { gap: 2px; }
+.edit-chips .due-btn { padding: 6px 12px; border-radius: 999px; font-size: 14px; background: transparent; }
+.edit-chips .field-x { width: 30px; height: 30px; }
+.edit-body #date-cal:empty { display: none; }
+.edit-body .cal { margin-top: 0; }
+.steps.subs { margin: 0; }
+.steps.subs .step { grid-template-columns: auto minmax(0, 1fr) auto auto; border-bottom: none; padding: 0; gap: 2px; }
+.steps.subs .step-title { padding: 6px; font-size: 15px; }
+.min-field.quiet { border-color: transparent; background: transparent; }
+.min-field.quiet:hover { border-color: var(--line); }
+.min-field.quiet input { font-family: var(--font-body); font-size: 14px; width: 2.6em; padding: 6px 2px; }
+.steps.subs .icon-btn { width: 34px; height: 34px; }
+.sub-add { display: flex; align-items: center; gap: 2px; margin: 0; flex-wrap: nowrap; }
+.sub-add .add-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; color: var(--accent); }
+.sub-add > .text-input { flex: 1; border-color: transparent; background: transparent; padding: 8px 6px; }
+.sub-add > .text-input:focus { border-color: var(--accent); background: var(--bg); }
+.sub-add:not(:focus-within) .min-field, .sub-add:not(:focus-within) .btn { display: none; }
+.edit-body .list-switch { margin: 0; }
+.edit-foot { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.edit-foot .spacer { flex: 1; }
+.edit-foot .icon-btn:hover { color: var(--stop); }
 .empty { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 4px; display: grid; gap: 12px; justify-items: start; }
 .empty h2 { font: 700 21px/1.2 var(--font-display); margin: 0; }
 .empty p { margin: 0; color: var(--muted); max-width: 52ch; }
 .how-list { margin: 0 0 6px; padding-left: 22px; display: grid; gap: 6px; max-width: 52ch; }
-.how-list li::marker { font-weight: 700; color: var(--pencil); font-family: var(--font-mono); }
+.how-list li::marker { font-weight: 700; color: var(--accent); }
 .loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 48px 0; }
 .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; flex: none; }
 @keyframes pulse { 50% { opacity: .3; transform: scale(.7); } }
@@ -198,7 +217,6 @@ button.check:hover > span { border-color: var(--zone); color: var(--zone); }
 body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .day-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; min-height: 40px; }
 .day-head h2 { font: 700 22px/1.2 var(--font-display); letter-spacing: -.01em; margin: 0; }
-.day-head h2 .day-fold-btn { font: inherit; }
 .day-sum { order: 3; flex: 0 0 100%; min-width: 0; margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .day-sum b { color: var(--stop); font-weight: 600; }
 .day-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -221,7 +239,7 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .rail { --lane: 20px; position: relative; isolation: isolate; height: 100%; overflow: hidden; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .rail::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--lane) - 1px); z-index: 1; border-top: 1px solid var(--line); pointer-events: none; }
 .tick { position: absolute; top: 0; height: var(--lane); z-index: 1; border-left: 1px solid var(--line); pointer-events: none; }
-.tick span { position: absolute; left: 5px; top: 4px; font: 500 11px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
+.tick span { position: absolute; left: 5px; top: 4px; font: 500 11px/1 var(--font-body); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Your work hours are the written part of the page; outside them the paper is shaded */
 .rail { background: transparent; }
 .rail::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--lane); background: var(--bg); z-index: 0; }
@@ -235,8 +253,8 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .win-edge:hover::after, .win-edge:focus-visible::after { opacity: 1; }
 .spent { display: none; }
 /* Now is a pencil mark, in ink */
-.now-line { position: absolute; top: calc(var(--lane) - 3px); bottom: 0; border-left: 2px solid var(--ink); z-index: 3; pointer-events: none; }
-.now-line span { position: absolute; left: -1px; top: -15px; transform: translateX(-50%); padding: 0 3px; background: var(--bg); color: var(--ink); font: 600 11px/12px var(--font-mono); }
+.now-line { position: absolute; top: calc(var(--lane) - 3px); bottom: 0; border-left: 2px solid var(--accent); z-index: 3; pointer-events: none; }
+.now-line span { position: absolute; left: -1px; top: -15px; transform: translateX(-50%); padding: 0 3px; background: var(--bg); color: var(--accent); font: 700 11px/12px var(--font-body); font-variant-numeric: tabular-nums; }
 .rail-hint { position: absolute; top: var(--lane); bottom: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; font-weight: 600; pointer-events: none; z-index: 2; }
 .tblock { position: absolute; top: calc(var(--lane) + 6px); bottom: 7px; display: flex; background: var(--surface-2); color: var(--ink); border-radius: 4px; overflow: hidden; cursor: grab; z-index: 2; touch-action: none; transition: box-shadow .12s, background-color .12s; }
 .tblock:hover { box-shadow: 0 0 0 1.5px var(--ink); }
@@ -250,21 +268,21 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .tb-edge::after { content: ""; position: absolute; top: 50%; right: 2px; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: currentColor; opacity: 0; transition: opacity .15s; }
 .tblock:hover .tb-edge::after, .tb-edge:focus-visible::after, .tblock.lifted .tb-edge::after { opacity: .7; }
 @media (pointer: coarse) { .tb-edge { width: min(18px, 40%); } .tb-edge::after { opacity: .35; } }
-/* Plans are pencil: a dashed outline drawn to scale. Time you really spent is highlighter, in the task's colour.
-   What's running now is the only yellow stroke. Meetings are graphite, breaks a dotted pencil line. */
-.tblock.job { background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); border: 1.5px dashed var(--pencil); }
-.tblock.job.guess { border-style: dotted; color: var(--muted); }
-.tblock.job.late { border-color: var(--warn); color: var(--warn); }
-.tblock.job.live { border-style: dashed; border-color: var(--ink); }
-.tblock.brk { background: transparent; color: var(--zone); border: 1.5px dotted color-mix(in srgb, var(--zone) 70%, transparent); }
-.tblock.brk.live { background: color-mix(in srgb, var(--zone) 25%, transparent); border-style: solid; }
+/* Planned tasks are soft blocks in your color, like a calendar. What's running is filled in.
+   Time you really spent is a grey band, meetings are grey, breaks are green. */
+.tblock.job { background: var(--accent-soft); color: var(--ink); border-left: 3px solid var(--accent); }
+.tblock.job.guess { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); color: var(--muted); }
+.tblock.job.late { background: var(--warn-soft); border-left-color: var(--warn); color: var(--warn); }
+.tblock.job.live { background: var(--accent); color: var(--accent-ink); }
+.tblock.brk { background: var(--zone-soft); color: var(--zone); border-left: 3px solid var(--zone); }
+.tblock.brk.live { background: color-mix(in srgb, var(--zone) 35%, var(--zone-soft)); }
 .tblock.evt { background: var(--surface-2); color: var(--ink); cursor: pointer; }
 .tblock.evt.done { opacity: .5; }
-.tblock.ago { background: color-mix(in srgb, var(--hl, var(--pencil)) calc(var(--hl-a) * 100%), transparent); color: var(--ink); border-radius: var(--stroke); cursor: crosshair; }
+.tblock.ago { background: var(--surface-2); color: var(--muted); cursor: crosshair; }
 .tblock.ago:hover { box-shadow: none; }
-.tblock.ago.now { background: var(--now); color: #16181D; }
+.tblock.ago.now { background: color-mix(in srgb, var(--accent) 30%, var(--surface-2)); color: var(--ink); }
 .tblock.lifted, .tblock.picked { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 3; }
-.marquee { position: absolute; top: var(--lane); bottom: 0; background: color-mix(in srgb, var(--now) 22%, transparent); border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); z-index: 3; pointer-events: none; }
+.marquee { position: absolute; top: var(--lane); bottom: 0; background: color-mix(in srgb, var(--accent) 14%, transparent); border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); z-index: 3; pointer-events: none; }
 .day-menu { position: absolute; top: calc(100% - 4px); z-index: 7; width: 300px; max-width: 100%; max-height: calc(100vh - 170px); overflow-y: auto; padding: 12px 14px; display: grid; gap: 8px; background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 10px 32px rgba(20, 24, 28, .24); }
 .day-menu.opts { top: 52px; left: auto; right: var(--side-r); }
 .dm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -282,7 +300,7 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .dm-list button:hover:not(:disabled) { border-color: var(--accent); }
 .dm-list span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dm-list small { flex: none; font-size: 12px; font-weight: 500; color: var(--muted); }
-.drag-ghost { position: fixed; left: 0; top: 0; z-index: 70; max-width: 240px; padding: 8px 12px; border-radius: 4px; background: var(--bg); color: var(--ink); border: 1.5px dashed var(--pencil); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); pointer-events: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 70; max-width: 240px; padding: 8px 12px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); border-left: 3px solid var(--accent); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); pointer-events: none; }
 body.dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbing; }
 .hours-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; flex-wrap: wrap; }
@@ -317,21 +335,24 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 /* One column, with today's timeline above your list. On a big screen it gets a little wider, so the timeline
    shows more of the day, but it stays a single centered column: rows stretched wider are harder to read. */
 /* The one thing to do next, above everything else. When yesterday left work unfinished, it asks about that first. */
-.next { max-width: 632px; margin: 0 auto; padding: 6px var(--side-r) 4px var(--side-l); }
-.next-card { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 14px 14px 14px 18px; border-radius: var(--r); background: var(--surface); }
+.next { max-width: 632px; margin: 0 auto; padding: 14px var(--side-r) 4px var(--side-l); }
+.next-card { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 14px 14px 14px 18px; border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
 .next-card.carry { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .next-text { flex: 1 1 240px; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
 .next-text b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font: 700 19px/1.25 var(--font-display); }
 .next-text span:last-child { font-size: 14px; color: var(--muted); }
 .next-card .row-actions { gap: 8px; margin-left: auto; }
-/* Quick add: one line, read as you type */
-.quick-add { display: flex; gap: 8px; margin: 0 0 6px; }
-/* The add line is a line to write on */
-.quick-add { align-items: center; }
-.quick-add .text-input { flex: 1; min-width: 0; border: none; border-bottom: 1.5px solid var(--pencil); border-radius: 0; background: transparent; padding: 11px 2px; font-size: 16px; }
-.quick-add .text-input:focus { box-shadow: none; border-bottom-color: var(--ink); }
+/* Add a task: a row at the top of the list with a plus, like Google Tasks. Enter adds it. */
+.quick-add { display: flex; align-items: center; gap: 2px; margin: 10px 0 2px; padding-right: 6px; border-radius: 10px; }
+.quick-add:focus-within { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.quick-add .add-icon { width: 44px; height: 46px; flex: none; display: grid; place-items: center; color: var(--accent); }
+.quick-add .add-icon svg { width: 22px; height: 22px; }
+.quick-add .text-input { flex: 1; min-width: 0; border: none; border-radius: 0; background: transparent; padding: 12px 6px; font-size: 16px; }
+.quick-add .text-input:focus { box-shadow: none; }
+.quick-add .text-input::placeholder { color: var(--accent); font-weight: 600; }
+.quick-add:has(.text-input:placeholder-shown) .btn { display: none; }
 .quick-add .text-input::placeholder, .text-input::placeholder { color: var(--muted); opacity: 1; }
-.quick-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin: 0 0 12px 4px; }
+.quick-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin: 0 0 8px 50px; }
 .quick-hint:empty { min-height: 0; }
 .quick-foot .link { font-size: 14px; padding: 0; }
 .quick-hint { margin: 0; min-height: 19px; font-size: 13px; color: var(--muted); }
@@ -339,7 +360,7 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .tpl-chips { margin-bottom: 6px; }
 .tpl-chips .chip { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-.templates .task { grid-template-columns: minmax(0, 1fr); padding-left: 12px; }
+.templates .task { grid-template-columns: minmax(0, 1fr); padding-left: 8px; }
 .templates .row-actions { flex-wrap: wrap; justify-content: flex-start; padding-bottom: 6px; }
 @media (min-width: 640px) {
   .templates .task { grid-template-columns: minmax(0, 1fr) auto; }
@@ -370,12 +391,7 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
   .app, .topbar, .day, .next { max-width: 792px; }
   .mini-in { max-width: 760px; }
 }
-/* The notebook's margin rule, beside the column on a wide screen */
-@media (min-width: 900px) {
-  body::before { content: ""; position: fixed; top: 0; bottom: 0; left: calc(50% - 316px - 14px); width: 1px; background: var(--margin); pointer-events: none; z-index: 0; }
-}
-@media (min-width: 1400px) { body::before { left: calc(50% - 396px - 14px); } }
-.mini-dot { width: 22px; height: 9px; border-radius: var(--stroke); color: var(--now); animation: none; }
+.mini-dot { width: 9px; height: 9px; border-radius: 50%; color: var(--zone); animation: none; }
 .mini-dot.still { color: var(--pencil); }
 .mini-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 14px; }
 .mini-time { font: 500 14px var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -541,7 +557,16 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .focus-in:focus { outline: none; }
 .focus-in { max-width: 560px; margin: 0 auto; padding-block: 14px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .fbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 40px; }
-.fbar-end { display: flex; gap: 8px; }
+.fbar-end { position: relative; display: flex; align-items: center; gap: 2px; }
+.fbar-end .icon-btn[aria-expanded="true"] { background: var(--surface-2); color: var(--ink); }
+.fmenu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 5; min-width: 250px; padding: 6px; display: grid; background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 10px 32px rgba(20, 24, 28, .2); }
+.fmenu-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: none; border-radius: 8px; background: none; color: var(--ink); font-size: 15px; text-align: left; }
+.fmenu-item svg { flex: none; color: var(--muted); }
+.fmenu-item:hover, .fmenu-item:focus-visible { background: var(--surface-2); }
+.fmenu-item[data-act="end-session"] { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; margin-top: 4px; }
+.fstatus { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fstatus .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--zone); }
+.fstatus.soon .dot, .fstatus.now .dot { background: var(--warn); }
 .fbar-title { text-align: center; font-weight: 600; color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--muted); }
 .step-name { font: 700 clamp(24px, 6.5vw, 32px)/1.15 var(--font-display); letter-spacing: -.01em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
@@ -553,8 +578,6 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .est-line.over { color: var(--warn); }
 .hero .bar { width: 100%; max-width: 360px; height: 6px; margin-top: 10px; }
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
-.hero-more { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
-.hero-more .link { display: inline-flex; align-items: center; gap: 6px; }
 .panel { background: var(--surface); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); display: grid; gap: 10px; }
 .status { gap: 8px; }
 .status-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -564,10 +587,10 @@ body.dragging .tblock, body.dragging .task, body.dragging .rail { cursor: grabbi
 .pct small { font: 600 12px/1.6 var(--font-body); letter-spacing: 0; color: var(--muted); }
 .status.go h3, .status.go .pct { color: var(--zone); }
 .status.soon h3, .status.soon .pct { color: var(--warn); }
-.status.now h3, .status.now .pct { color: var(--stop); }
+.status.now h3, .status.now .pct { color: var(--warn); }
 .status.switch h3, .status.switch .pct { color: var(--accent); }
 .status.learning h3 { color: var(--accent); }
-.status.now { background: var(--stop-soft); box-shadow: none; }
+.status.now { background: var(--warn-soft); box-shadow: none; }
 .status.switch { background: var(--accent-soft); box-shadow: none; }
 .why { margin: 0; font-size: 16px; }
 .worked { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
@@ -760,6 +783,7 @@ body.has-mini .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 const ICON = {
   mark: '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6.1 1h3.8a1.2 1.2 0 0 1 1.16.9l3 11.6A1.2 1.2 0 0 1 12.9 15H3.1a1.2 1.2 0 0 1-1.16-1.5l3-11.6A1.2 1.2 0 0 1 6.1 1zM7.2 11.2 9.7 3.4l1.45.45-2.3 7.35z"/></svg>',
   plus: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>',
+  plusCircle: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
   play: '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z" fill="currentColor"/></svg>',
   pause: '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>',
   skip: '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l9-6.5zM17 5.5v13" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>',
@@ -769,6 +793,7 @@ const ICON = {
   back: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
   up: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
   down: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  clock: '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   calendar: '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5h13a2 2 0 012 2v11a2 2 0 01-2 2h-13a2 2 0 01-2-2v-11a2 2 0 012-2zM3.5 10.5h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>',
   chev: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>',
   archive: '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h17v4h-17zM5 8.5V18a2 2 0 002 2h10a2 2 0 002-2V8.5M10 12.5h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>',
@@ -778,6 +803,9 @@ const ICON = {
   swap: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
   grip: '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></g></svg>',
   notes: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg>',
+  history: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>',
+  more: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></g></svg>',
+  popout: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><rect x="11.5" y="11" width="6.5" height="5" rx="1" fill="currentColor" stroke="none"/></svg>',
   gear: '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
 
@@ -1011,7 +1039,7 @@ const COLORS = {
 };
 let themeSetByApp = false;
 function applyLook() {
-  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS.ink;
+  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS.blue;
   let el = document.getElementById('look-vars');
   if (!el) { el = document.createElement('style'); el.id = 'look-vars'; document.body.appendChild(el); } // after the page's own styles, so it wins
   const v = ([a, ink, soft]) => `--accent:${a};--accent-ink:${ink};--accent-soft:${soft};`;
@@ -1217,7 +1245,7 @@ const Account = {
 
   clearScreen() {
     state.tasks = new Map(); state.events = new Map(); state.records = new Map(); state.notes = new Map(); state.meta = defaultMeta(); speedCache = null;
-    state.view = 'home'; state.layer = null; state.focusOpen = false; state.ask = null; state.fEdit = false;
+    state.view = 'home'; state.editing = null; state.layer = null; state.focusOpen = false; state.ask = null; state.fEdit = false;
     state.gt = null; Google.forget(); // the next person on this browser shouldn't get your Google tasks
   },
 
@@ -1628,12 +1656,24 @@ function renderMain() {
   // The working screen covers the list, so it's redrawn when you go back to it. That keeps every tap quick on slow computers.
   if (state.focusOpen && state.ready) return;
   const main = $('#main');
-  $('#topbar').innerHTML = state.ready && Store.mode !== 'signin' && state.view === 'home' ? topbarHTML() : '';
+  $('#topbar').innerHTML = state.ready && Store.mode !== 'signin' && onMainScreen() ? topbarHTML() : '';
   renderNext();
   if (!state.ready) { main.innerHTML = '<div class="loading"><span class="pulse"></span>Loading your tasks…</div>'; return; }
   if (Store.mode === 'signin') { main.innerHTML = authHTML(); return; }
-  main.innerHTML = state.view === 'archive' ? archiveHTML() : state.view === 'history' ? historyPageHTML() : homeHTML();
+  if (state.view === 'archive') state.view = 'home';
+  // Redrawing the list mustn't lose what you're typing into a task you're editing there.
+  const ae = document.activeElement, keep = main.contains(ae) && ae.matches('input, textarea, select') ? { key: focusKey(ae), value: ae.closest('.task.editing') ? ae.value : null, a: ae.selectionStart, b: ae.selectionEnd } : null;
+  const typed = ['#detail-step', '#detail-min'].map(q => [q, $(q)?.value]).filter(x => x[1]);
+  main.innerHTML = state.view === 'history' ? historyPageHTML() : state.view === 'today' ? todayHTML() : homeHTML();
   if (state.view === 'history') renderPerf();
+  autosizeAll(main);
+  typed.forEach(([q, v]) => { const x = $(q); if (x && !x.value) x.value = v; });
+  const again = keep?.key && main.querySelector(keep.key);
+  if (again) {
+    if (keep.value != null && again.value !== keep.value) again.value = keep.value;
+    again.focus({ preventScroll: true });
+    try { if (keep.a != null) again.setSelectionRange(keep.a, keep.b); } catch (e) {}
+  }
 }
 
 function authHTML() {
@@ -2064,12 +2104,17 @@ function connectedHTML() {
     <p class="help" style="margin-top:8px">Paced only reads these, and only when you press a button. To remove its access completely, go to <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">your Google Account</a>.</p>`;
 }
 
-// The places you can go sit together on the right. Completed tasks are at the end of your list, where you finish them.
+// Like Google Tasks: the name, then two tabs. My tasks is only your list; Today is your timeline and what's next.
+// Notes, History and Settings are icons on the right. Completed tasks fold away at the end of your list.
+const onMainScreen = () => state.view === 'home' || state.view === 'today';
 function topbarHTML() {
+  const tab = (v, label, dot) => `<button class="tab" role="tab" data-act="show-${v}" aria-selected="${state.view === v}" aria-controls="main">${label}${dot ? '<span class="tab-dot" title="Yesterday left something unfinished"></span>' : ''}</button>`;
+  const n = noteCount();
   return `<div class="brand-row"><div class="brand">${ICON.mark}<span class="brand-name">Paced</span></div>
-    <div class="row-actions"><button class="btn plain small" data-act="open-notes" title="Jot down a thought (press N)" aria-label="Notes${noteCount() ? `, ${noteCount()}` : ''}">${ICON.notes}<span class="notes-word">Notes</span>${noteCount() ? `<span class="count">${noteCount()}</span>` : ''}</button>
-    <button class="btn plain small" data-act="show-history">History</button>
-    <button class="btn plain small" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}<span class="notes-word">Settings</span></button></div></div>`;
+    <div class="row-actions"><button class="icon-btn" data-act="open-notes" title="Notes (press N)" aria-label="Notes${n ? `, ${n}` : ''}">${ICON.notes}${n ? `<span class="count" aria-hidden="true">${n}</span>` : ''}</button>
+    <button class="icon-btn" data-act="show-history" title="History" aria-label="History">${ICON.history}</button>
+    <button class="icon-btn" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}</button></div></div>
+    <div class="tabs" role="tablist" aria-label="Views">${tab('home', 'My tasks')}${tab('today', 'Today', state.view !== 'today' && !!carryOver())}</div>`;
 }
 
 /* ----- Next up: the one thing to start, so opening Paced never begins with a choice ----- */
@@ -2115,7 +2160,7 @@ function nextHTML() {
     <button class="btn primary" data-act="next-start" data-id="${x.t.id}" data-step="${x.st.id}">${ICON.play}Start</button></div>`;
 }
 function renderNext() {
-  const el = $('#next'), html = state.ready && Store.mode !== 'signin' && state.view === 'home' ? nextHTML() : '';
+  const el = $('#next'), html = state.ready && Store.mode !== 'signin' && state.view === 'today' ? nextHTML() : '';
   el.hidden = !html;
   el.innerHTML = html;
 }
@@ -2243,35 +2288,30 @@ function quickFromTemplate(x, due) {
   toast(`Added “${t.title}” from your template`, 'Undo', () => { removeTask(t.id); state.meta.templates = templates().map(y => y.id === x.id ? { ...y, uses: Math.max(0, (y.uses || 1) - 1) } : y); saveMeta(); render(); });
 }
 const quickHTML = () => `<form class="quick-add" id="quick-add">
+    <span class="add-icon" aria-hidden="true">${ICON.plusCircle}</span>
     <input id="quick-input" class="text-input" autocomplete="off" enterkeyhint="done" value="${esc(state.quick || '')}" placeholder="Add a task" aria-label="Add a task. You can end it with minutes like 40m and a day like fri, and add steps after a colon." aria-describedby="quick-hint">
-    <button type="submit" class="btn primary">${ICON.plus}Add</button>
+    <button type="submit" class="btn primary small">Add</button>
   </form>
   <div class="quick-foot"><p class="quick-hint" id="quick-hint" aria-live="polite">${quickHint(state.quick || '')}</p>
     ${draftHas(state.draft) ? '<button type="button" class="link" data-act="open-add">Finish your draft</button>' : ''}</div>`;
 
-function homeSub(list) {
-  const left = list.reduce((a, t) => a + minLeft(t), 0);
-  return `${list.length} ${list.length === 1 ? 'task' : 'tasks'}${left ? ` · about ${fmtMin(left)} of work` : ''}`;
-}
+// My tasks is only the list, like Google Tasks: Add a task, your tasks, then Completed folded away at the end.
 function homeHTML() {
-  const list = activeTasks(), done = archivedTasks().length, lay = list.length ? layoutDay() : null;
-  const doneLink = done ? `<button class="done-row" data-act="show-archive"><span>Completed (${done})</span>${ICON.back}</button>` : '';
-  return `<div class="title-row"><h1>My tasks</h1></div>
-  ${list.length ? `${quickHTML()}
-  <ul class="tasks">${list.map(t => taskHTML(t, lay)).join('')}</ul>
-  ${doneLink}` : `
-  <p class="sub">Nothing to do yet</p>
+  const list = activeTasks(), lay = list.length ? layoutDay() : null;
+  if (state.editing && !list.some(t => t.id === state.editing)) state.editing = null;
+  return `<h1 class="vh">My tasks</h1>
   ${quickHTML()}
+  ${list.length ? `<ul class="tasks" aria-label="My tasks">${list.map(t => taskHTML(t, lay)).join('')}</ul>` : `
   <section class="empty">
     <h2>Here’s how Paced works</h2>
     <ol class="how-list">
       <li>Type a task in the box above. Minutes are optional, like “essay 40m”.</li>
-      <li>Press <b>Start</b>. Paced times it and tells you when it’s time for a break. Tasks of 15 minutes or less run together on one timer.</li>
-      <li>Add steps in the same line after a colon, like “essay 45m: outline, draft, edit”.</li>
+      <li>Press ▶ to start it. Paced times it and tells you when it’s time for a break. Tasks of 15 minutes or less run together on one timer.</li>
+      <li>Add steps in the same line after a colon, like “essay 45m: outline, draft, edit”. Click a task to change it.</li>
     </ol>
     <div class="row"><button class="btn ghost" data-act="open-import">Import tasks from elsewhere</button></div>
-  </section>
-  ${doneLink}`}
+  </section>`}
+  ${doneHTML()}
   ${savedLine()}`;
 }
 
@@ -2410,7 +2450,7 @@ function dayWords(lay) {
 
 function dayHeadHTML(lay, gaps) {
   return `<div class="day-head">
-      <h2><button class="day-fold-btn" data-act="day-fold" aria-expanded="true" title="Fold the timeline to one line">Today${ICON.down}</button></h2>
+      <h2>Timeline</h2>
       <p class="day-sum">${dayWords(lay)}</p>
       <div class="day-tools">
         ${gaps ? '<button class="link small" data-act="plan-tidy" title="Everything fits if tasks start sooner">Move tasks earlier</button>' : ''}
@@ -2554,67 +2594,15 @@ function dayMenuHTML(v) {
   return `<section class="day-menu" role="dialog" aria-label="Change what you selected" style="left:${menuLeft(v, at)}">${kindsHTML(lay)}${body}</section>`;
 }
 
-/* ----- the colored row on each task: when the timeline says it'll be finished ----- */
-function slotInfo(t, lay) {
-  const mine = lay.blocks.filter(x => x.task.id === t.id), b = mine[mine.length - 1]; // a task's steps can be spread across the day
-  if (!b) return null;
-  const over = b.pieces.reduce((a, x) => a + (x.late ? x.e - x.s : 0), 0), end = clockAt(b.end);
-  if (b.pieces[0].late) return { cls: 'late', text: b.item.at != null ? 'Outside your work hours' : 'Doesn’t fit today', side: `Would finish ${end}` };
-  if (over >= 1) return { cls: 'late', text: `Runs ${fmtMin(over)} past your work hours`, side: `Would finish ${end}` };
-  if (b.item.front) return { cls: 'live', text: `Finish by ${end}`, side: `${fmtMin(b.min)} left` };
-  if (b.guess) return { cls: 'guess', text: `Finish by about ${end}`, side: t.steps.length ? 'Some steps have no minutes' : 'No steps yet' };
-  return { cls: '', text: `Finish by ${end}`, side: `Starts ${clockAt(mine[0].start)}` };
-}
-
-const slotSeen = new Map();
-// The rows follow a drag as it happens, and flash once when a change lands. The clock moving them doesn't count.
-function renderSlots(lay, quiet) {
-  document.querySelectorAll('[data-slot]').forEach(el => {
-    const id = el.dataset.slot, t = state.tasks.get(id), info = t && slotInfo(t, lay), key = info ? info.text : '';
-    el.hidden = !info;
-    el.className = `task-slot ${info ? info.cls : ''}`;
-    el.innerHTML = info ? `<b>${esc(info.text)}</b><span>${esc(info.side)}</span>` : '';
-    if (drag) return;
-    if (!quiet && info && slotSeen.has(id) && slotSeen.get(id) !== key) el.classList.add('moved');
-    slotSeen.set(id, key);
-  });
-}
-
-// Folded, the day is one line: what's planned and what's next. Open, it's the full timeline. Each device remembers which.
-const DAY_OPEN_KEY = 'paced:dayopen';
-let dayOpen = false;
-try { dayOpen = localStorage.getItem(DAY_OPEN_KEY) === '1'; } catch (e) {}
-function setDayOpen(open) {
-  dayOpen = open;
-  try { localStorage.setItem(DAY_OPEN_KEY, open ? '1' : '0'); } catch (e) {}
-  daySel = null;
-  renderDay();
-  $(open ? '#day [data-act="day-fold"]' : '#day [data-act="day-unfold"]')?.focus();
-}
-function dayFoldHTML() {
-  const lay = layoutDay(), next = lay.blocks.find(b => !b.item.front && stepsLeft(b.task).length), now = minuteNow();
-  const cur = lay.blocks.find(b => b.item.front && b.item.live);
-  const nextWords = next ? `Next: ${esc(blockName(next))}${next.start > now + 1 ? ` at ${clockAt(next.start)}` : ''}` : cur ? `Now: ${esc(blockName(cur))}` : 'Nothing planned yet';
-  // Folded, it says what's planned (or over), not every number the open timeline shows.
-  const planned = lay.lateMin >= 1 ? `${fmtMin(lay.planMin)} planned, ${fmtMin(lay.lateMin)} past your work hours` : lay.planMin >= 1 ? `${fmtMin(lay.planMin)} planned` : `${fmtMin(Math.max(0, lay.freeMin))} free`;
-  return `<button class="day-fold" data-act="day-unfold" aria-expanded="false" title="Show the timeline">
-      <span class="day-fold-name">Today</span>
-      <span class="day-fold-sum">${planned} · ${nextWords}</span>
-      <span class="day-fold-chev" aria-hidden="true">${ICON.down}</span>
-    </button>`;
-}
 function renderDay(how) {
-  const el = $('#day'), show = state.ready && Store.mode !== 'signin' && state.view === 'home' && !state.focusOpen && activeTasks().length > 0, wasHidden = el.hidden;
+  const el = $('#day'), show = state.ready && Store.mode !== 'signin' && state.view === 'today' && !state.focusOpen, wasHidden = el.hidden;
   el.hidden = !show;
   if (!show) { daySel = null; return; }
-  el.classList.toggle('folded', !dayOpen);
-  if (!dayOpen) { daySel = null; el.innerHTML = dayFoldHTML(); return; }
   const scroller = $('.rail-scroll');
   if (scroller && !wasHidden) railScrolled(scroller); // the browser may not have told us about the latest scroll yet
   el.style.setProperty('--rail-h', `${railH}px`);
   el.innerHTML = dayHTML();
   placeRail(railView);
-  renderSlots(railView.lay, how === 'quiet');
 }
 window.addEventListener('resize', () => {
   if (drag) return;
@@ -2750,8 +2738,6 @@ function showMinLeft() {
     if (row && /^\D/.test(words)) { renderMain(); return; } // past the plan the words move out of the length column
     if (row && row.textContent !== words) row.textContent = words;
   }
-  const sub = $('#main [data-left="all"]');
-  if (sub) sub.textContent = homeSub(activeTasks());
 }
 // The one grey line under a task: time left, steps, and when. Its minutes count down while the task runs.
 const minWords = t => {
@@ -2763,37 +2749,148 @@ const minWords = t => {
 };
 // Each task keeps one highlighter colour everywhere, picked from its name so past work on the timeline matches too.
 function hlOf(name) { let h = 0; for (const c of String(name || '')) h = (h * 31 + c.codePointAt(0)) >>> 0; return `var(--hl-${h % 5 + 1})`; }
+// A task made in one line has one step with its own name. That isn't a subtask, so it isn't shown as one.
+const isSelf = t => t.steps.length === 1 && t.steps[0].title === t.title;
+const dateChip = html => `<span class="task-date">${ICON.calendar}${html}</span>`;
+// The small grey line under a task: time left, steps, and a chip for when.
 function taskLine(t, lay) {
   const total = t.steps.length, todo = stepsLeft(t).length, when = plannedOf(t.id), due = dueInfo(t), parts = [], min = minWords(t);
+  if (min) parts.push(/^\D/.test(min) ? esc(min) : `<span data-left="${t.id}">${esc(min)}</span>`);
   if (total > 1) parts.push(todo < total ? `${total - todo} of ${total} steps` : `${total} steps`);
-  else if (!total) parts.push('No steps yet');
   const b = lay && when?.date === dateKey() ? lay.blocks.find(x => x.task.id === t.id && !x.step) : null;
-  if (b) parts.push(b.start > minuteNow() + 1 ? clockAt(b.start) : 'Today'); // the timeline above already says it's today
-  else if (when && when.date > dateKey()) parts.push(esc(planWords(when)));
-  if (t.due && !due?.past) parts.push(dueHTML(t));
-  // Past the plan there's no length to show, so the words go with the rest of the line.
-  if (min && /^\D/.test(min)) return { len: '', rest: [esc(min), ...parts].join(' · ') };
-  return { len: min ? `<span data-left="${t.id}">${esc(min)}</span>` : '', rest: parts.join(' · ') };
+  if (b) parts.push(dateChip(b.start > minuteNow() + 1 ? `Today ${clockAt(b.start)}` : 'Today'));
+  else if (when && when.date > dateKey()) parts.push(dateChip(esc(planWords(when))));
+  if (t.due && !due?.past) parts.push(dateChip(dueHTML(t)));
+  // Words are joined with dots; the date chips stand on their own.
+  const words = parts.filter(x => !x.startsWith('<span class="task-date"')), chips = parts.filter(x => x.startsWith('<span class="task-date"'));
+  return [words.length ? `<span>${words.join(' · ')}</span>` : '', ...chips].filter(Boolean);
+}
+function stepsListHTML(t) {
+  return `<ul class="task-steps" aria-label="Steps of ${esc(t.title)}">${t.steps.map(st => {
+    const label = st.done ? 'Mark as not done' : 'Mark as done';
+    return `<li class="tstep${st.done ? ' done' : ''}">
+      <button class="check sm${st.done ? ' on' : ''}" data-act="toggle-step" data-id="${t.id}" data-step="${st.id}" aria-pressed="${st.done}" title="${label}" aria-label="${label}: ${esc(st.title)}"><span>${ICON.check}</span></button>
+      <span>${esc(st.title)}</span><small>${st.est ? fmtMin(st.est) : ''}</small></li>`;
+  }).join('')}</ul>`;
 }
 function taskHTML(t, lay) {
+  if (state.editing === t.id) return editorHTML(t);
   const total = t.steps.length, left = minLeft(t), live = state.meta.session?.active?.taskId === t.id || inList(state.meta.session?.active, t.id), due = dueInfo(t);
-  const line = taskLine(t, lay), onToday = !!lay?.blocks.some(b => b.task.id === t.id), a = state.meta.session?.active;
-  // In a batch of quick tasks only the one up now is highlighted; the others are waiting their turn.
+  const parts = taskLine(t, lay), a = state.meta.session?.active;
+  // In a batch of quick tasks only the one up now is marked; the others are waiting their turn.
   const current = live && (!a?.batch || listOwner(a, a.stepId)?.id === t.id);
+  if (live) parts.unshift(`<span class="live-word">${current ? 'Working on this now' : 'Next in Quick tasks'}</span>`);
+  const multi = total > 1 && !isSelf(t), open = multi && openSteps.has(t.id);
   // With nothing left to do there's nothing to start, so the button is for adding more.
   const action = !total || (!left && !stepsLeft(t).length && !live)
-    ? `<button class="btn ghost small" data-act="add-steps" data-id="${t.id}">${total ? 'Add a step' : 'Add steps'}</button>`
+    ? `<button class="btn plain small" data-act="add-steps" data-id="${t.id}">${total ? 'Add a step' : 'Add steps'}</button>`
     : `<button class="play${live ? ' live' : ''}${live && (!current || a.autoStopped || a.pausedAt) ? ' wait' : ''} start" data-act="focus-task" data-id="${t.id}" title="${live ? 'Open the timer' : 'Start'}" aria-label="${live ? 'Open the timer for' : 'Start'} “${esc(t.title)}”">${live ? '<span class="dot"></span>' : ICON.play}</button>`;
-  // Like a to-do list: a circle, the name, one grey line, and Start. Steps are inside, when you open it.
-  return `<li class="task can-plan" data-drag="task" data-id="${t.id}" title="Drag onto Today to plan it">
-    <button class="check" data-act="complete-task" data-id="${t.id}" title="Mark the whole task as done" aria-label="Mark “${esc(t.title)}” as done"><span>${ICON.check}</span></button>
-    <button class="task-body" data-act="open-task" data-id="${t.id}">
-      <span class="task-title${current && !a.autoStopped && !a.pausedAt ? ' hl now' : onToday && !live ? ' hl' : ''}"${onToday && !live ? ` style="--hl:${hlOf(t.title)}"` : ''}>${esc(t.title)}</span>
-      <span class="task-meta"><span class="task-len">${line.len}</span><span class="task-when">${live ? `<span class="live-word">${current ? 'Working on this now' : 'Next in Quick tasks'}</span>${line.rest ? ' · ' : ''}` : ''}${line.rest}</span></span>
+  return `<li class="task" data-id="${t.id}">
+    <button class="check" data-act="complete-task" data-id="${t.id}" title="Mark as done" aria-label="Mark “${esc(t.title)}” as done"><span>${ICON.check}</span></button>
+    <button class="task-body" data-act="open-task" data-id="${t.id}" aria-label="${esc(t.title)}. Click to change it.">
+      <span class="task-title">${esc(t.title)}</span>
+      <span class="task-meta">${parts.join('')}</span>
     </button>
-    <div class="task-acts">${action}</div>
+    <div class="task-acts">${multi ? `<button class="icon-btn task-toggle" data-act="toggle-steps" data-id="${t.id}" aria-expanded="${open}" title="${open ? 'Hide' : 'Show'} steps" aria-label="${open ? 'Hide' : 'Show'} the steps of “${esc(t.title)}”">${ICON.down}</button>` : ''}${action}</div>
     ${due?.past ? `<div class="task-ask"><span>${esc(due.text)}</span><button class="link" data-act="due-today" data-id="${t.id}">Move to today</button></div>` : ''}
+    ${open ? stepsListHTML(t) : ''}
   </li>`;
+}
+
+/* ----- editing a task right in the list, like Google Tasks ----- */
+function editorHTML(t) {
+  const live = state.meta.session?.active, self = isSelf(t), subs = self ? [] : t.steps;
+  const rows = subs.map(s => {
+    const isLive = live && live.stepId === s.id;
+    let sub = '';
+    if (s.done && s.actual) sub = `<span class="took">Took <label class="min-field"><input type="number" min="1" max="600" inputmode="numeric" data-field="actual" data-step="${s.id}" value="${Math.max(1, Math.round(s.actual / 60))}" aria-label="Minutes ${esc(s.title)} really took"><span>min</span></label>${s.est ? ` (planned ${fmtMin(s.est)})` : ''}</span>`;
+    else if (isLive) sub = '<span class="took live">Timing now</span>';
+    else if (s.spent) sub = `<span class="took">${fmtDur(s.spent)} done so far</span>`;
+    const label = s.done ? 'Mark as not done' : 'Mark as done';
+    return `<li class="step${s.done ? ' done' : ''}${isLive ? ' live' : ''}">
+      <button class="check sm${s.done ? ' on' : ''}" data-act="toggle-step" data-id="${t.id}" data-step="${s.id}" aria-pressed="${s.done}" title="${label}" aria-label="${label}: ${esc(s.title)}"><span>${ICON.check}</span></button>
+      <div class="step-main">
+        <textarea class="step-title" rows="1" id="st-${s.id}" data-field="title" data-step="${s.id}" aria-label="Step name">${esc(s.title)}</textarea>
+        ${sub}
+      </div>
+      <label class="min-field quiet" title="Minutes (optional)"><input type="number" id="sm-${s.id}" min="1" max="600" inputmode="numeric" data-field="est" data-step="${s.id}" value="${s.est ?? ''}" placeholder="–" aria-label="Minutes for ${esc(s.title)} (optional)"><span>min</span></label>
+      <button class="icon-btn" data-act="delete-step" data-id="${t.id}" data-step="${s.id}" title="Delete step" aria-label="Delete step: ${esc(s.title)}">${ICON.x}</button>
+    </li>`;
+  }).join('');
+  const one = self && t.steps[0];
+  return `<li class="task editing" data-id="${t.id}">
+    <button class="check" data-act="complete-task" data-id="${t.id}" title="Mark as done" aria-label="Mark “${esc(t.title)}” as done"><span>${ICON.check}</span></button>
+    <div class="edit-body" role="group" aria-label="Change “${esc(t.title)}”">
+      <textarea id="detail-title" class="step-title edit-title" rows="1" aria-label="Task name">${esc(t.title)}</textarea>
+      ${self ? '' : `<p class="edit-sum" id="detail-sum">${detailSummary(t)}</p>`}
+      <div class="edit-chips">
+        <div id="due-field">${dueFieldHTML()}</div>
+        <div id="plan-field">${planFieldHTML()}</div>
+        ${one ? `<label class="min-field" title="How long it will take (optional)"><input type="number" id="sm-${one.id}" min="1" max="600" inputmode="numeric" data-field="est" data-step="${one.id}" value="${one.est ?? ''}" placeholder="–" aria-label="Minutes it will take (optional)"><span>min</span></label>` : ''}
+      </div>
+      <div id="date-cal">${dateCalHTML()}</div>
+      ${subs.length ? `<ol class="steps subs" aria-label="Steps">${rows}</ol>` : ''}
+      <form class="sub-add" id="detail-add">
+        <span class="add-icon" aria-hidden="true">${ICON.plus}</span>
+        <input id="detail-step" class="text-input" placeholder="Add a step" autocomplete="off" aria-label="Add a step">
+        <label class="min-field quiet"><input id="detail-min" type="number" min="1" max="600" inputmode="numeric" placeholder="–" aria-label="Minutes for the new step (optional)"><span>min</span></label>
+        <button type="submit" class="btn plain small">Add</button>
+      </form>
+      ${subs.length >= 2 ? `<label class="list-switch"><input type="checkbox" id="list-mode" data-id="${t.id}"${isList(t) ? ' checked' : ''}><span><b>One timer for the whole list</b><small>Tick steps off as you go, with no stop after each one.</small></span></label>` : ''}
+      <div class="edit-foot">
+        <button class="icon-btn" data-act="delete-task" data-id="${t.id}" title="Delete task" aria-label="Delete “${esc(t.title)}”">${ICON.trash}</button>
+        <span class="spacer"></span>
+        <button class="btn plain small" data-act="close-edit">Done</button>
+        ${stepsLeft(t).length ? `<button class="btn primary small" data-act="focus-task" data-id="${t.id}">${ICON.play}Start</button>` : ''}
+      </div>
+    </div>
+  </li>`;
+}
+
+/* ----- Completed, and your templates, folded away at the end of the list ----- */
+function doneHTML() {
+  const list = archivedTasks(), tpls = templates();
+  let html = '';
+  if (tpls.length) html += `<button class="fold-btn" data-act="show-tpls" aria-expanded="${!!state.showTpls}">Templates (${tpls.length})${ICON.down}</button>
+    ${state.showTpls ? templatesHTML() : ''}`;
+  if (!list.length) return html;
+  html += `<button class="fold-btn" data-act="show-done" aria-expanded="${!!state.showDone}">Completed (${list.length})${ICON.down}</button>`;
+  if (!state.showDone) return html;
+  return html + `<ul class="tasks done-list" aria-label="Completed">${list.map(t => {
+    const took = t.steps.reduce((a, s) => a + (s.actual || 0), 0), open = state.doneOpen === t.id;
+    const meta = [t.completedAt ? `Finished ${fmtMonthDay(dateKey(new Date(t.completedAt)))}` : 'Finished'];
+    if (took >= 60) meta.push(`${fmtDur(took)} of work`);
+    return `<li class="task">
+      <button class="check on" data-act="restore" data-id="${t.id}" title="Put back on your list" aria-label="Mark “${esc(t.title)}” as not done"><span>${ICON.check}</span></button>
+      <button class="task-body" data-act="done-open" data-id="${t.id}" aria-expanded="${open}"><span class="task-title">${esc(t.title)}</span><span class="task-meta">${meta.join(' · ')}</span></button>
+      <span></span>
+      ${open ? `<div class="done-acts">
+        <button class="btn ghost small" data-act="tpl-save" data-id="${t.id}" title="Keep this task, with its real times, to add again">${t.template && templates().some(x => x.id === t.template) ? 'Update template' : 'Save as template'}</button>
+        <button class="btn ghost small" data-act="restore" data-id="${t.id}">Put back</button>
+        <button class="btn danger small" data-act="purge" data-id="${t.id}">${ICON.trash}Delete for good</button>
+      </div>` : ''}
+    </li>`;
+  }).join('')}</ul>`;
+}
+
+/* ----- Today: what's next, the timeline, and what isn't on it yet ----- */
+function todayHTML() {
+  const list = activeTasks(), lay = layoutDay(), on = new Set(lay.blocks.map(b => b.task.id));
+  const rest = list.filter(t => !on.has(t.id) && stepsLeft(t).length);
+  if (!list.length) return `<h1 class="vh">Today</h1><section class="empty"><h2>Nothing to plan yet</h2><p>Add tasks under My tasks, then come here to put them on today’s timeline.</p>
+    <div class="row"><button class="btn ghost" data-act="show-home">Go to My tasks</button></div></section>${savedLine()}`;
+  return `<h1 class="vh">Today</h1>
+  <h2 class="section-head">Not on today yet</h2>
+  <p class="help" style="margin:4px 0 8px">${rest.length ? 'Drag a task onto the timeline, or press + to add it after what’s planned.' : 'Everything on your list is on today’s timeline.'}</p>
+  ${rest.length ? `<ul class="tasks plan-list">${rest.map(t => {
+    const parts = taskLine(t, null);
+    return `<li class="task can-plan" data-drag="task" data-id="${t.id}" title="Drag onto the timeline">
+      <span class="grip-cell" aria-hidden="true">${ICON.grip}</span>
+      <button class="task-body" data-act="open-task" data-id="${t.id}"><span class="task-title">${esc(t.title)}</span><span class="task-meta">${parts.join('')}</span></button>
+      <div class="task-acts"><button class="icon-btn plan-add" data-act="plan-today" data-id="${t.id}" title="Add to today" aria-label="Add “${esc(t.title)}” to today">${ICON.plus}</button></div>
+    </li>`;
+  }).join('')}</ul>` : ''}
+  ${savedLine()}`;
 }
 
 // Finds out which way of working gets you through steps fastest, once there's enough to go on. Picking one here starts using it.
@@ -2946,8 +3043,7 @@ function repeatHTML(x) {
 function templatesHTML() {
   const list = [...templates()].sort((a, b) => a.name.localeCompare(b.name));
   if (!list.length) return '';
-  return `<h2 class="section-head">Templates</h2>
-  <p class="help" style="margin:4px 0 10px">Use one to add the task again, with each step’s minutes set to what it really took.</p>
+  return `<p class="help" style="margin:0 0 6px 8px">Use one to add the task again, with each step’s minutes set to what it really took.</p>
   <ul class="tasks templates">${list.map(x => `<li class="task">
       <div class="task-body"><span class="task-title">${esc(x.name)}</span><span class="task-meta">${esc([templateWords(x), repeatWords(x.repeat)].filter(Boolean).join(' · '))}</span></div>
       <div class="row-actions">
@@ -2956,31 +3052,7 @@ function templatesHTML() {
         <button class="icon-btn" data-act="tpl-del" data-id="${x.id}" title="Delete" aria-label="Delete the “${esc(x.name)}” template">${ICON.trash}</button>
       </div>
       ${state.tplRepeat === x.id ? repeatHTML(x) : ''}
-    </li>`).join('')}</ul>
-  <h2 class="section-head done-head">Finished</h2>`;
-}
-
-function archiveHTML() {
-  const list = archivedTasks();
-  return `<div class="brand-row"><button class="btn ghost small" data-act="show-home">${ICON.back}My tasks</button></div>
-  <h1>Completed tasks</h1>
-  <p class="sub">${list.length ? 'Tasks you’ve finished' : 'Nothing here yet'}</p>
-  ${templatesHTML()}
-  ${list.length ? `<ul class="tasks done-list">${list.map(t => {
-    const took = t.steps.reduce((a, s) => a + (s.actual || 0), 0);
-    const meta = [t.completedAt ? `Finished ${fmtMonthDay(dateKey(new Date(t.completedAt)))}` : 'Finished'];
-    if (t.steps.length) meta.push(`${t.steps.length} ${t.steps.length === 1 ? 'step' : 'steps'}`);
-    if (took >= 60) meta.push(`${fmtDur(took)} of work`);
-    return `<li class="task">
-      <span class="check on" aria-hidden="true"><span>${ICON.check}</span></span>
-      <div class="task-body"><span class="task-title">${esc(t.title)}</span><span class="task-meta">${meta.join(' · ')}</span></div>
-      <div class="row-actions">
-        <button class="btn ghost small" data-act="tpl-save" data-id="${t.id}" title="Keep this task, with its real times, to add again">${t.template && templates().some(x => x.id === t.template) ? 'Update template' : 'Save as template'}</button>
-        <button class="btn ghost small" data-act="restore" data-id="${t.id}" title="Put this task back on your list">Put back</button>
-        <button class="icon-btn" data-act="purge" data-id="${t.id}" title="Delete" aria-label="Delete “${esc(t.title)}” for good">${ICON.trash}</button>
-      </div>
-    </li>`;
-  }).join('')}</ul>` : '<section class="empty"><p>When you finish every step of a task, it moves here automatically. You can put it back on your list, or delete it for good.</p></section>'}`;
+    </li>`).join('')}</ul>`;
 }
 
 function renderMini() {
@@ -3064,7 +3136,10 @@ const sheetHead = title => `<div class="sheet-head"><h2>${esc(title)}</h2><butto
 
 /* ----- the due date picker, for a new task or the one that's open ----- */
 // Paced draws this itself because a browser's date box reports half-typed dates, and its calendar closes when the sheet redraws.
-const dueValue = () => state.layer?.type === 'add' ? state.draft?.due : state.tasks.get(state.layer?.id)?.due;
+// What the date pickers and step fields belong to: an open sheet, or else the task you're editing in the list.
+const editL = () => state.layer || (state.editing ? { type: 'detail', id: state.editing } : null);
+const detailId = () => { const L = editL(); return L?.type === 'detail' ? L.id : null; };
+const dueValue = () => editL()?.type === 'add' ? state.draft?.due : state.tasks.get(detailId())?.due;
 const monthKey = (month, n = 0) => { const d = keyDate(month + '-01'); d.setMonth(d.getMonth() + n); return dateKey(d).slice(0, 7); };
 
 function calHTML(due, noPast, top = '', bottom = '') {
@@ -3089,10 +3164,9 @@ function calHTML(due, noPast, top = '', bottom = '') {
 }
 
 function dueFieldHTML() {
-  const due = dueValue(), soon = due && dueInfo({ due })?.cls;
+  const due = dueValue();
   return `<div class="due-row">
-      <button type="button" id="due-toggle" class="text-input due-btn${due ? '' : ' none'}" data-act="due-toggle" aria-expanded="${!!state.duePick && !state.duePick.plan}">${ICON.calendar}${due ? esc(fmtFullDay(due)) : 'Pick a due date'}</button>
-      ${soon ? dueHTML({ due }) : ''}
+      <button type="button" id="due-toggle" class="text-input due-btn${due ? '' : ' none'}" data-act="due-toggle" aria-expanded="${!!state.duePick && !state.duePick.plan}" title="Due date">${ICON.calendar}${due ? esc(`Due ${fmtFullDay(due)}`) : 'Add a due date'}</button>
       ${due ? `<button type="button" class="icon-btn field-x" data-act="due-set" data-v="" title="Remove" aria-label="Remove the due date">${ICON.x}</button>` : ''}
     </div>`; // its calendar opens under both fields, in #date-cal
 }
@@ -3105,7 +3179,7 @@ function plannedOf(taskId) {
   const d = comingUp().find(x => x.items.some(mine));
   return d ? { date: d.date, at: d.items.find(mine).at ?? null } : null;
 }
-const planValue = () => state.layer?.type === 'add' ? state.draft?.plan || null : plannedOf(state.layer?.id);
+const planValue = () => editL()?.type === 'add' ? state.draft?.plan || null : detailId() ? plannedOf(detailId()) : null;
 const dayName = k => k === dateKey() ? 'Today' : k === addDays(dateKey(), 1) ? 'Tomorrow' : fmtFullDay(k);
 const planWords = p => `${dayName(p.date)}, ${p.at != null ? clockAt(p.at) : 'any time'}`;
 // Under the days: a start time once there's a day, and Done. Each choice counts as soon as you make it.
@@ -3122,14 +3196,14 @@ function planTimeHTML(p) {
     </div>`;
 }
 function planFieldHTML() {
-  const p = planValue(), open = !!state.duePick?.plan, t = state.layer?.type === 'detail' && state.tasks.get(state.layer.id);
+  const p = planValue(), open = !!state.duePick?.plan, t = state.tasks.get(detailId());
   // On today's timeline, say where it really landed, since tasks ahead of it can push it later.
   const b = t && p && p.date === dateKey() ? layoutDay().blocks.find(x => x.task.id === t.id && !x.item.stepId) : null;
   const note = b ? (b.pieces[0].late ? '<span class="plan-note late">Doesn’t fit today</span>' : `<span class="plan-note">Starts ${b.start > minuteNow() + 1 ? clockAt(b.start) : 'now'}</span>`) : '';
   return `<div class="due-row">
-      <button type="button" id="plan-toggle" class="text-input due-btn${p ? '' : ' none'}" data-act="plan-toggle" aria-expanded="${open}">${ICON.calendar}${p ? esc(planWords(p)) : 'Pick a day and time'}</button>
-      ${note}
+      <button type="button" id="plan-toggle" class="text-input due-btn${p ? '' : ' none'}" data-act="plan-toggle" aria-expanded="${open}" title="When you'll work on it">${ICON.clock}${p ? esc(planWords(p)) : 'Plan when to work on it'}</button>
       ${p ? `<button type="button" class="icon-btn field-x" data-act="plan-clear" title="Remove" aria-label="Take it off your plan">${ICON.x}</button>` : ''}
+      ${note}
     </div>`;
 }
 // The two fields sit side by side, so whichever calendar is open gets the full width under both.
@@ -3160,7 +3234,7 @@ function setPlan(taskId, date, at) {
 // Picking a day keeps the picker open, so a time can follow. A time already chosen moves with it,
 // unless moving to today puts it in the past: then the day is kept and the time is asked for again.
 function setPlanWhen(date, at) {
-  const L = state.layer, late = timePassed(date, at);
+  const L = editL(), late = timePassed(date, at);
   if (late) { toast(`${clockAt(at)} has already passed today, so pick a later time.`); at = null; }
   if (L.type === 'add') state.draft.plan = { date, at };
   else { setPlan(L.id, date, at); render(); }
@@ -3173,13 +3247,14 @@ function setPlanDay(k) {
 // Only the picker redraws, so the sheet keeps its place and anything half-typed.
 function renderDue(focus) {
   const el = $('#due-field'), plan = $('#plan-field');
-  if (el) el.innerHTML = dueFieldHTML(); else renderLayer(); // the schedules sheet uses this calendar too
+  if (el) el.innerHTML = dueFieldHTML(); else if (state.layer) renderLayer(); // the schedules sheet uses this calendar too
   if (plan) plan.innerHTML = planFieldHTML();
   if ($('#date-cal')) $('#date-cal').innerHTML = dateCalHTML();
   $(focus)?.focus();
 }
 function setDue(k) {
-  const L = state.layer, t = L.type === 'detail' && state.tasks.get(L.id);
+  const L = editL(), t = L?.type === 'detail' && state.tasks.get(L.id);
+  if (!L) return;
   if (L.type === 'schedules') { loadSchedule(state.schedLoad, k); return; }
   if (state.duePick?.plan) { setPlanDay(k); return; }
   if (L.type === 'add') state.draft.due = k;
@@ -3233,7 +3308,7 @@ function checkInHTML() {
 }
 
 function lookHTML(enter) {
-  const look = state.meta.look || {}, theme = look.theme || 'auto', color = COLORS[look.color] ? look.color : 'ink';
+  const look = state.meta.look || {}, theme = look.theme || 'auto', color = COLORS[look.color] ? look.color : 'blue';
   const themeBtn = (v, label) => `<button class="seg-btn${theme === v ? ' on' : ''}" data-act="look-theme" data-v="${v}" aria-pressed="${theme === v}">${label}</button>`;
   return `${sheetOpen(enter, 'Settings')}${sheetHead('Settings')}
     ${alertsHTML()}
@@ -3785,12 +3860,46 @@ function leaveFocus() {
 
 const focusTaskId = () => { const s = state.meta.session; return s ? (s.active ? s.active.taskId : s.taskId) : null; };
 
+// The timer's top bar: back to your list, the task's name, and icons. Everything else you might do is under ⋯.
 function fbar(title, withStop) {
+  const pop = canPopOut() && !pip ? `<button class="icon-btn" data-act="pop-out" title="Pop out timer: a small timer that stays on top of your other apps" aria-label="Pop out timer">${ICON.popout}</button>` : '';
   return `<div class="fbar">
-    <button class="btn ghost small" data-act="focus-min">${ICON.back}My tasks</button>
+    <button class="btn plain small" data-act="focus-min">${ICON.back}My tasks</button>
     <span class="fbar-title">${esc(title || '')}</span>
-    <span class="fbar-end">${popOutButton('ghost')}${withStop ? '<button class="btn ghost small" data-act="end-session">Stop working</button>' : ''}</span>
+    <span class="fbar-end">
+      ${withStop ? `<button class="icon-btn" data-act="jot-toggle" title="Jot down a thought" aria-label="Jot down a thought" aria-expanded="${!!state.jotOpen}">${ICON.notes}</button>` : ''}
+      ${pop}
+      ${withStop ? `<button class="icon-btn" data-act="fmenu" title="More" aria-label="More options" aria-haspopup="menu" aria-expanded="${!!state.fMenu}">${ICON.more}</button>${state.fMenu ? fmenuHTML() : ''}` : ''}
+    </span>
   </div>`;
+}
+function fmenuHTML() {
+  const m = state.meta, s = m.session, a = s?.active, items = [], as = s && assess(m);
+  const t = a && state.tasks.get(a.taskId), st = a && findStep(a.taskId, a.stepId);
+  const item = (act, icon, label, attrs = '') => `<button class="fmenu-item" role="menuitem" data-act="${act}"${attrs}>${icon}<span>${label}</span></button>`;
+  if (t && st && !a.list && state.ask?.type !== 'split') {
+    if (nextStep(t, s, st.id)) items.push(item('skip-step', ICON.skip, 'Skip this step for now'));
+    items.push(item('split-open', ICON.split, 'Split into two steps'));
+  }
+  if (s && !breakPlan(as, s) && state.ask?.type !== 'breakcheck') items.push(item('take-break', ICON.cup, 'Take a break', ` data-min="${as.breakMin}"`));
+  if (s?.firstToday && !s.priorMin && Date.now() - s.startedAt < 15 * 60e3) {
+    items.push(item('prior', ICON.clock, 'I worked about 30 min before this', ' data-min="30"'));
+    items.push(item('prior', ICON.clock, 'I worked an hour or more before this', ' data-min="60"'));
+  }
+  if (s) items.push(item('method-open', ICON.swap, `Way of working: ${esc(methodOf(s).name)}`));
+  if (s) items.push(item('end-session', ICON.x, 'Stop working'));
+  return `<div class="fmenu" role="menu" aria-label="More options">${items.join('')}</div>`;
+}
+// One quiet line under the timer about breaks. It says nothing while Paced is still learning your speed;
+// a card only appears when a break is really due.
+function quietStatusHTML(as, s) {
+  const method = methodOf(s);
+  let words;
+  if (!breakPlan(as, s) && breakPlan(as, s, true)) words = `Break pushed back · Paced will remind you in ${fmtMin(Math.ceil((s.snoozeUntil - Date.now()) / 60e3))}`;
+  else if (method.work) words = `${method.id === 'rotate' ? 'Switch tasks' : 'Break'} in about ${fmtMin(Math.max(1, Math.ceil(method.work - sinceMark(as, s))))}`;
+  else if (as.kind === 'learning') return '';
+  else words = as.title;
+  return `<p class="fstatus ${as.kind}"><span class="dot" aria-hidden="true"></span>${esc(words)} · ${fmtMin(as.workMin)} since your last break</p>`;
 }
 
 function focusBody() {
@@ -3905,8 +4014,6 @@ function statusHTML(as, s) {
     <p class="why">${esc(why)}</p>
     ${buttons ? `<div class="row">${buttons}</div>` : ''}
     <p class="worked">Worked since your last break: <b>${fmtMin(as.workMin)}</b></p>
-    ${s.firstToday && !s.priorMin && Date.now() - s.startedAt < 15 * 60e3 ? `<p class="worked">Already working before this? <button class="link small" data-act="prior" data-min="30">About 30 min</button> · <button class="link small" data-act="prior" data-min="60">An hour or more</button></p>` : ''}
-    <p class="worked">Way of working: <b>${esc(method.name)}</b> · <button class="link small" data-act="method-open">Change</button></p>
     <details class="how"${state.howOpen ? ' open' : ''}>
       <summary>How does Paced decide?</summary>
       <p>Paced compares how long each step really takes with the minutes you planned. Your first two steps after a break set your starting speed. With “Break when you slow down”, if you drop below 90% of that speed, or work for 90 minutes straight, Paced suggests a break of about a fifth of the time you’ve worked (5 to 20 minutes). When something is due today or tomorrow, it suggests switching to that task instead, since a change of task can refresh you without losing time. If you’re already on it, it suggests a short break. The other methods use fixed times instead.</p>
@@ -4089,9 +4196,9 @@ function runningHTML() {
   const canSkip = !a.list && !!nextStep(t, s, st.id);
   const bt = listTasks(a);
   const where = a.batch ? `Quick tasks · ${bt.filter(x => !stepsLeft(x).length).length} of ${bt.length} done`
-    : a.list ? `Checklist · ${t.steps.filter(x => x.done).length} of ${t.steps.length} done` : `Step ${idx} of ${t.steps.length}`;
+    : a.list ? `Checklist · ${t.steps.filter(x => x.done).length} of ${t.steps.length} done` : t.steps.length > 1 ? `Step ${idx} of ${t.steps.length}` : '';
   const hero = `<h2 class="step-name">${esc(st.title)}</h2>
-    <div class="eyebrow">${where}${paused ? (a.idlePaused ? ' · Paused while you’re idle' : ' · Paused') : ''}</div>
+    <div class="eyebrow">${[where, paused ? (a.idlePaused ? 'Paused while you’re idle' : 'Paused') : ''].filter(Boolean).join(' · ')}</div>
     <div class="timer${paused ? ' paused' : ''}${over ? ' over' : ''}" data-tick="timer" role="timer" aria-label="${timerLabel(target, over)}">${clockHTML(target == null || over ? el : target - el)}</div>
     <div class="est-line${over ? ' over' : ''}" data-tick="estline">${planLine(a, st, el)}</div>
     ${target ? `<span class="bar" aria-hidden="true"><i data-tick="prog" class="${over ? 'over' : ''}" style="width:${pct.toFixed(1)}%"></i></span>` : ''}`;
@@ -4104,17 +4211,13 @@ function runningHTML() {
       <button class="btn primary big" data-act="step-done">${ICON.check}${a.list ? 'Done with this one' : 'Done with this step'}</button>
       <button class="btn ghost big" data-act="step-pause">${paused ? ICON.play + 'Resume' : ICON.pause + 'Pause'}</button>
     </div>
-    ${type === 'split' || a.list ? '' : `<div class="hero-more">
-      ${canSkip ? `<button class="link" data-act="skip-step">${ICON.skip}Skip for now</button>` : ''}
-      <button class="link" data-act="split-open">${ICON.split}Split into two steps</button>
-    </div>`}
+    ${breakPlan(as, s) ? '' : quietStatusHTML(as, s)}
   </div>
   ${idleAskHTML(a, st)}
-  ${a.list ? listPanelHTML(t, a) : ''}
-  ${type === 'split' ? splitHTML(st, el) : jotHTML()}
-  ${statusHTML(as, s)}
-  ${breakArea(as, s)}
-  ${a.list ? '' : stepsPanelHTML(t, s)}`;
+  ${type === 'split' ? splitHTML(st, el) : state.jotOpen ? jotHTML() : ''}
+  ${breakPlan(as, s) ? statusHTML(as, s) : ''}
+  ${type === 'breakcheck' ? breakArea(as, s) : ''}
+  ${a.list ? listPanelHTML(t, a) : stepsPanelHTML(t, s)}`;
 }
 
 // A checklist's steps, each ticked off with one press, in any order.
@@ -4184,7 +4287,7 @@ function betweenHTML() {
       </div>
     </section>`;
   html += gapHTML(s);
-  html += jotHTML();
+  if (state.jotOpen) html += jotHTML();
   if (bp) html += statusHTML(as, s);
   const next = t && !t.archived ? nextStep(t, s) : null;
   if (next) {
@@ -4541,15 +4644,36 @@ function openAdd(from) {
   renderLayer(true);
   $('#new-title').focus();
 }
+// A task opens right where it is in your list, like Google Tasks. Over the timer, where the list is hidden, it opens as a sheet.
 function openDetail(id, focusAdd) {
-  state.duePick = null;
-  state.layer = { type: 'detail', id };
-  renderLayer(true);
-  if (focusAdd) $('#detail-step').focus();
+  if (state.focusOpen || state.tasks.get(id)?.archived) {
+    state.duePick = null;
+    state.layer = { type: 'detail', id };
+    renderLayer(true);
+    if (focusAdd) $('#detail-step').focus();
+    return;
+  }
+  if (state.editing !== id) closeEditor(true);
+  state.view = 'home'; state.editing = id; state.duePick = null;
+  render();
+  const row = $(`#main .task.editing`);
+  row?.scrollIntoView({ block: 'nearest' });
+  $(focusAdd ? '#detail-step' : '#detail-title')?.focus({ preventScroll: true });
+}
+// Closing saves what you were typing, a half-typed step too, and puts the keyboard back on the task.
+function closeEditor(quiet) {
+  const id = state.editing;
+  if (!id) return;
+  if ($('#main .task.editing')?.contains(document.activeElement)) document.activeElement.blur();
+  addTypedStep();
+  state.editing = null; state.duePick = null;
+  if (quiet) return;
+  render();
+  $(`#main [data-act="open-task"][data-id="${id}"]`)?.focus({ preventScroll: true });
 }
 // A step typed into New task or a task's details but never added is still one you meant, so leaving the sheet keeps it.
 function addTypedStep() {
-  const L = state.layer;
+  const L = editL();
   if (L?.type === 'add') {
     const name = $('#draft-step'), title = name?.value.trim();
     if (title && state.draft) { state.draft.steps.push({ title, est: parseMin($('#draft-min').value) }); name.value = ''; }
@@ -4557,9 +4681,15 @@ function addTypedStep() {
   }
   const t = L?.type === 'detail' && state.tasks.get(L.id), name = $('#detail-step'), title = name?.value.trim();
   if (!t || !title) return;
-  t.steps.push({ id: newId('s'), title, est: parseMin($('#detail-min').value), done: false, actual: null, doneAt: null });
+  addSubStep(t, title, parseMin($('#detail-min').value));
   name.value = '';
   saveTask(t);
+}
+// The first step added to a one-line task replaces the step it was made with, if that was never begun.
+function addSubStep(t, title, est) {
+  const own = isSelf(t) && t.steps[0];
+  if (own && !own.done && !own.spent && !own.actual && state.meta.session?.active?.stepId !== own.id) t.steps = [];
+  t.steps.push({ id: newId('s'), title, est, done: false, actual: null, doneAt: null });
 }
 function closeLayer() {
   // A field you were still editing saves when it loses focus, so let it before the sheet goes.
@@ -4619,7 +4749,7 @@ function screenWords() {
     const ask = { timeup: 'time’s up', forgot: 'how long did you work', away: 'back from away', feel: 'how did it go', estimate: 'how long will it take', split: 'split a step', method: 'way of working', breakcheck: 'break check' }[state.ask?.type];
     return `Timer: ${ask || (a.list ? 'checklist running' : 'step running')}`;
   }
-  return state.view === 'history' ? `History (${perfNow().span})` : state.view === 'archive' ? 'Completed tasks' : 'My tasks';
+  return state.view === 'history' ? `History (${perfNow().span})` : state.view === 'today' ? 'Today' : state.editing ? 'My tasks: editing a task' : 'My tasks';
 }
 function browserWords(ua = navigator.userAgent) {
   const [name, pat] = [['Edge', /Edg\/(\d+)/], ['Firefox', /Firefox\/(\d+)/], ['Chrome', /Chrome\/(\d+)/], ['Safari', /Version\/(\d+).*Safari/]].find(([, re]) => re.test(ua)) || ['Browser', /$^/];
@@ -5541,7 +5671,6 @@ function lift(p, x, y) {
   clearTimeout(p.timer);
   daySel = null;
   const d = p.src.dataset;
-  if (!dayOpen && d.drag) { dayOpen = true; renderDay('quiet'); } // stays open after, until you fold it
   const started = d.grow ? liftGrow(d.grow, p.x) : d.size ? liftSize(p.y) : d.edge ? liftEdge(+d.i, d.edge) : d.drag ? liftItem(p.src) : liftSelect(p.x);
   if (!started) return;
   const { home, end, pxPerMin } = railView;
@@ -5643,7 +5772,7 @@ document.addEventListener('pointerdown', e => {
   if (daySel && (!el.closest('#day') || (daySel.kind === 'opts' && !el.closest('.day-menu, [data-act="day-opts"]')))) { daySel = null; renderDay('quiet'); }
   if (e.button || drag || state.layer || state.focusOpen || day.hidden) return;
   const touch = e.pointerType === 'touch';
-  if (el.closest('.check, .start, .task-toggle, .day-menu')) return;
+  if (el.closest('.check, .start, .task-toggle, .day-menu, .plan-add')) return;
   // Shift-dragging selects, even when it starts on a block.
   const onBlock = el.closest('.tblock'), select = onBlock && e.shiftKey;
   const src = select ? $('#rail') : el.closest('[data-grow], [data-size], [data-drag], [data-edge]') || el.closest('#rail');
@@ -5671,12 +5800,18 @@ document.addEventListener('click', e => {
   if (e.target.closest('.toast-act')) { const f = toastAction; hideToast(); if (f) f(); return; }
   if (e.target.closest('.toast-x')) { const f = toastClose; hideToast(); if (f) f(); return; }
   const b = e.target.closest('[data-act]');
+  // A click anywhere outside the task you're editing closes it, like Google Tasks. Sheets, the toast and the bar don't count.
+  if (state.editing && !state.layer && !e.target.closest('.task.editing, #layer, #toast, #mini, #focus') && e.target.isConnected
+    && !(b?.dataset.act === 'open-task' || b?.dataset.act === 'add-steps')) closeEditor();
+  if (state.editing && ['focus-task', 'next-start'].includes(b?.dataset.act)) closeEditor(true);
+  if (state.fMenu && !b && !e.target.closest('.fmenu')) { state.fMenu = false; renderFocus(); }
   if (!b || b.disabled) return;
   // Finish any edit in progress first (this saves it), so the screen can redraw after the action.
   const ae = document.activeElement;
   if (ae && ae !== b && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) ae.blur();
   const { act, id, step, v } = b.dataset;
   if (daySel?.kind === 'opts' && act !== 'day-opts') { daySel = null; renderDay('quiet'); }
+  if (state.fMenu && act !== 'fmenu') { state.fMenu = false; if (state.focusOpen) renderFocus(); }
   const min = parseInt(b.dataset.min, 10);
   const s = state.meta.session;
   Alert.unlock();
@@ -5715,9 +5850,16 @@ document.addEventListener('click', e => {
     case 'close-layer': closeLayer(); break;
     case 'save-new': saveNew(); break;
     case 'draft-remove': state.draft.steps.splice(+b.dataset.i, 1); renderDraftSteps(); break;
-    case 'show-archive': state.view = 'archive'; render(); window.scrollTo(0, 0); break;
-    case 'show-home': state.view = 'home'; render(); window.scrollTo(0, 0); break;
-    case 'show-history': state.view = 'history'; state.perf = null; render(); window.scrollTo(0, 0); break;
+    case 'show-home': case 'show-today': {
+      const v = act === 'show-home' ? 'home' : 'today';
+      if (state.view !== v) { closeEditor(true); state.view = v; render(); window.scrollTo(0, 0); }
+      $(`#topbar [data-act="${act}"]`)?.focus();
+      break;
+    }
+    case 'show-done': state.showDone = !state.showDone; state.doneOpen = null; render(); $('#main [data-act="show-done"]')?.focus(); break;
+    case 'show-tpls': state.showTpls = !state.showTpls; render(); $('#main [data-act="show-tpls"]')?.focus(); break;
+    case 'done-open': state.doneOpen = state.doneOpen === id ? null : id; render(); $(`#main [data-act="done-open"][data-id="${id}"]`)?.focus(); break;
+    case 'show-history': closeEditor(true); state.view = 'history'; state.perf = null; render(); window.scrollTo(0, 0); break;
     case 'perf-span': case 'perf-prev': case 'perf-next': {
       const p = perfNow(), n = p.span === 'week' ? 7 : 1;
       state.perf = act === 'perf-span' ? { span: v, at: p.at } : { span: p.span, at: act === 'perf-prev' ? addDays(p.at, -n) : addDays(p.at, n) < dateKey() ? addDays(p.at, n) : dateKey() };
@@ -5728,6 +5870,14 @@ document.addEventListener('click', e => {
     }
     case 'open-record': state.layer = { type: 'record', id }; renderLayer(true); break;
     case 'open-task': openDetail(id); break;
+    case 'close-edit': closeEditor(); break;
+    case 'plan-today': {
+      const t = state.tasks.get(id); if (!t) break;
+      setPlan(id, dateKey(), null); render();
+      toast(`Added “${t.title}” to today`, 'Undo', () => { setPlan(id, null); render(); });
+      $('#main .plan-add')?.focus();
+      break;
+    }
     case 'add-steps': openDetail(id, true); break;
     case 'complete-task': completeTask(id); break;
     case 'focus-task': startFocus(id, undefined, true); break;
@@ -5746,8 +5896,8 @@ document.addEventListener('click', e => {
     case 'plan-done': state.duePick = null; renderDue('#plan-toggle'); break;
     case 'plan-clear': {
       state.duePick = null;
-      if (state.layer?.type === 'add') state.draft.plan = null;
-      else { setPlan(state.layer.id, null); render(); toast('Taken off your plan'); }
+      if (editL()?.type === 'add') state.draft.plan = null;
+      else if (detailId()) { setPlan(detailId(), null); render(); toast('Taken off your plan'); }
       renderDue('#plan-toggle'); break;
     }
     case 'due-month': state.duePick.month = monthKey(state.duePick.month, +v); renderDue(`[data-act="due-month"][data-v="${v}"]`); break;
@@ -5763,6 +5913,8 @@ document.addEventListener('click', e => {
       toast('Deleted for good', 'Undo', () => { saveTask(before); render(); }); break;
     }
     case 'focus-min': minimizeFocus(); break;
+    case 'fmenu': state.fMenu = !state.fMenu; renderFocus(); if (state.fMenu) $('#focus .fmenu-item')?.focus(); else $('#focus [data-act="fmenu"]')?.focus(); break;
+    case 'jot-toggle': state.jotOpen = !state.jotOpen; renderFocus(); if (state.jotOpen) $('#jot')?.focus(); else $('#focus [data-act="jot-toggle"]')?.focus(); break;
     case 'focus-open': state.focusOpen = true; render(); break;
     case 'pop-out': popOut(); break;
     case 'end-session': if (!askUnseen()) endSession(); break;
@@ -5835,8 +5987,6 @@ document.addEventListener('click', e => {
     case 'open-notes': openNotes(); break;
     case 'note-task': noteToTask(id); break;
     case 'note-del': deleteNote(id); break;
-    case 'day-unfold': setDayOpen(true); break;
-    case 'day-fold': setDayOpen(false); break;
     case 'tpl-save': saveTemplate(id); break;
     case 'tpl-use': useTemplate(id); break;
     case 'tpl-del': deleteTemplate(id); break;
@@ -5949,7 +6099,7 @@ document.addEventListener('submit', e => {
   else if (f.id === 'debug-form') saveDebugNote();
   else if (f.id === 'jot-form') {
     if (!addNote($('#jot').value)) { $('#jot').focus(); return; }
-    state.jot = ''; $('#jot').value = ''; $('#jot').blur(); // back to the timer, which can't update while you're typing
+    state.jot = ''; $('#jot').value = ''; $('#jot').blur(); state.jotOpen = false; renderFocus(); // back to the timer, which can't update while you're typing
     toast('Saved to Notes', 'Open Notes', openNotes);
   }
   else if (f.id === 'est-form') setEstimateAndStart(parseMin($('#est-input').value));
@@ -5957,14 +6107,15 @@ document.addEventListener('submit', e => {
   else if (f.id === 'forgot-form') correctTime(parseMin($('#forgot-min').value), state.ask?.stop ? 'stop' : false);
   else if (f.id === 'detail-add' || f.id === 'fstep-add') {
     const inFocus = f.id === 'fstep-add';
-    const t = state.tasks.get(inFocus ? focusTaskId() : state.layer && state.layer.id); if (!t) return;
+    const t = state.tasks.get(inFocus ? focusTaskId() : detailId()); if (!t) return;
     const nameEl = $(inFocus ? '#fstep-name' : '#detail-step'), minEl = $(inFocus ? '#fstep-min' : '#detail-min');
     const title = nameEl.value.trim();
     if (!title) { nameEl.focus(); return; }
-    t.steps.push({ id: newId('s'), title, est: parseMin(minEl.value), done: false, actual: null, doneAt: null });
+    if (inFocus) t.steps.push({ id: newId('s'), title, est: parseMin(minEl.value), done: false, actual: null, doneAt: null });
+    else addSubStep(t, title, parseMin(minEl.value));
     saveTask(t);
     if (inFocus) { nameEl.blur(); renderFocus(); $('#fstep-name').focus(); }
-    else { renderLayer(); render(); $('#detail-step').focus(); }
+    else { nameEl.value = ''; minEl.value = ''; if (state.layer) renderLayer(); render(); $('#detail-step').focus(); }
   }
 });
 
@@ -6006,7 +6157,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'list-mode') {
     const t = state.tasks.get(el.dataset.id);
-    if (t) { t.list = el.checked; saveTask(t); renderLayer(); $('#list-mode')?.focus(); }
+    if (t) { t.list = el.checked; saveTask(t); if (state.layer) renderLayer(); else render(); $('#list-mode')?.focus(); }
     return;
   }
   if (el.id === 'plan-time') {
@@ -6038,11 +6189,14 @@ document.addEventListener('change', e => {
     saveTask(t);
     return;
   }
-  const t = state.layer && state.layer.type === 'detail' && state.tasks.get(state.layer.id);
+  const t = state.tasks.get(detailId());
   if (!t) return;
   if (el.id === 'detail-title') {
-    const v = el.value.trim();
-    if (v) { t.title = v; saveTask(t); render(); } else el.value = t.title;
+    const v = el.value.trim().replace(/\s+/g, ' ');
+    if (v && v !== t.title) {
+      if (isSelf(t)) t.steps[0].title = v; // a one-line task's step has its name, so it follows
+      t.title = v; saveTask(t); render();
+    } else el.value = t.title;
     return;
   }
   const st = el.dataset.field && t.steps.find(s => s.id === el.dataset.step);
@@ -6061,8 +6215,8 @@ document.addEventListener('change', e => {
     el.value = st.est ?? '';
   }
   saveTask(t);
-  $('#detail-sum').innerHTML = detailSummary(t);
-  $('#detail-tip').hidden = !missingMinutes(t) || isList(t);
+  if ($('#detail-sum')) $('#detail-sum').innerHTML = detailSummary(t);
+  if ($('#detail-tip')) $('#detail-tip').hidden = !missingMinutes(t) || isList(t);
   render();
 });
 
@@ -6094,6 +6248,7 @@ document.addEventListener('keydown', e => {
     }
     if (el.dataset && el.dataset.draft) { e.preventDefault(); $('#draft-step').focus(); return; }
     if (el.dataset && (el.dataset.field || el.dataset.fedit)) { e.preventDefault(); el.blur(); return; }
+    if (el.id === 'detail-title' && !state.layer) { e.preventDefault(); el.blur(); $('#detail-step')?.focus(); return; }
   }
   const calStep = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
   if (calStep && el.matches?.('.cal-day')) { e.preventDefault(); moveDueFocus(addDays(el.dataset.v, calStep)); return; }
@@ -6134,9 +6289,11 @@ document.addEventListener('keydown', e => {
   }
   if (e.key === 'Escape') {
     if (drag) { endDrag(true); return; }
+    if (state.fMenu) { state.fMenu = false; renderFocus(); $('#focus [data-act="fmenu"]')?.focus(); return; }
     if (daySel) { daySel = null; renderDay('quiet'); return; }
-    if (state.layer && state.duePick) { state.duePick = null; renderDue('#due-toggle'); return; }
+    if ((state.layer || state.editing) && state.duePick) { const q = state.duePick.plan ? '#plan-toggle' : '#due-toggle'; state.duePick = null; renderDue(q); return; }
     if (state.layer) closeLayer();
+    else if (state.editing && !state.focusOpen) closeEditor();
     else if (state.focusOpen) minimizeFocus();
   }
 });

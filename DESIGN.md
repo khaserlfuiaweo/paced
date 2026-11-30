@@ -1,6 +1,6 @@
 ---
 name: Paced
-description: A ruled notebook page where the time you really spend gets highlighted onto your day.
+description: A calm to-do list laid out like Google Tasks, with a Today tab for the timeline.
 colors:
   page: "#F7F7F3"
   page-night: "#15181F"
@@ -120,8 +120,8 @@ components:
     rounded: "{rounded.pill}"
     size: "40px"
   play-button-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.page}"
+    backgroundColor: "{colors.shade}"
+    textColor: "{colors.ink}"
   task-row:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -130,8 +130,8 @@ components:
   add-line:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "0"
-    padding: "11px 2px"
+    rounded: "{rounded.box}"
+    padding: "12px 6px"
   text-input:
     backgroundColor: "{colors.page}"
     textColor: "{colors.ink}"
@@ -170,165 +170,102 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Highlighted Notebook"**
+**Creative North Star: "A calm list, like Google Tasks"**
 
-Your day is a ruled notebook page, and the time you really spend gets highlighted onto it. At night the page is blue-black with faint rules and ink in soft paper white; by day it is white paper with blue rules. Rows sit on ruled lines, not on cards. A pink margin rule runs beside the column on wide screens. Plans are drawn in pencil (dashed graphite outlines drawn to exact scale), time actually worked is laid on in translucent highlighter with soft, uneven ends, and one yellow stroke marks whatever is running now.
+Paced looks and behaves like Google Tasks, with its own font and colour. The owner found the earlier "highlighted notebook" look (yellow highlighter, pink margin, pencil outlines, mono numbers) confusing, and asked for Google Tasks' layout on 2026-11-30.
 
-The page is quiet and dense in the way a well-kept notebook is: one centered column, plain text buttons, figures in a monospace that lines up. Colour carries meaning, never decoration. Each task keeps one highlighter colour everywhere it appears, yellow is held back for the present moment, and running over earns only a soft amber, never red.
-
-The previous floating-card, indigo-accent look was rejected by this world; Paced no longer leads with a coloured accent. The accent defaults to ink, and the person may choose a pen colour in Settings.
+Two tabs sit under the wordmark. **My tasks** is only the list: an Add a task row, the tasks, then Completed and Templates folded at the bottom. **Today** holds Next up, the timeline and the tasks not on it yet. Clicking a task opens it right where it is in the list, so editing never covers the page.
 
 **Key Characteristics:**
-- Ruled rows separated by 1px rules, no row cards.
-- Pencil (dashed) for what is planned, highlighter (translucent, irregular stroke) for what was done.
-- Yellow reserved for what is running now.
-- One highlighter colour per task, the same in the list and on the timeline.
-- Atkinson Hyperlegible Next for words, Atkinson Hyperlegible Mono for figures.
-- One centered 600px column; Today strip above My tasks.
+- Rows with a round checkbox, the name, one small grey line with date chips, and a quiet ▶.
+- Rows separated by hairlines that start after the checkbox, as in Google Tasks; no row cards. Only the task being edited lifts into a card.
+- One accent colour (blue by default, chosen in Settings) for the add row, ticks, the active tab, primary buttons and the now line.
+- Atkinson Hyperlegible Next for everything; mono only for the clocks.
+- One centered column, never side-by-side panes.
 
 ## Colors
 
-A near-monochrome notebook (paper, ink, rules, pencil) with five highlighter colours and one yellow laid over it. Every colour has a light (paper) and night value; night keys end in `-night`.
+Neutral page and ink with one accent. Every colour has a light and night value; night keys end in `-night`.
 
-### Primary
-- **Ink** (`ink` / `ink-night`): text, the now line, primary buttons, and the default pen colour that drives the accent. The accent is ink unless the person picks another pen.
-- **Running Yellow** (`now` / `now-night`): the stroke under whatever is running: the running block on the timeline, the running task's title in the list, the dot in the running bar, the wordmark's stroke, and text selection. Text on yellow is always the fixed near-black `#16181D` in both themes.
+### Accent (user setting)
+Settings offers an accent (`COLORS` map, default **Blue**): Ink, Blue, Teal, Purple, Pink, Orange, Graphite. Each sets `--accent`, `--accent-ink` and `--accent-soft` for light and dark through an injected style after the page's own. It colours the add row's plus and placeholder, ticked checkboxes, the selected tab, links, primary buttons, planned timeline blocks (soft fill with an accent edge) and the now line.
 
-### Secondary
-- **Highlighters** (`hl-pink`, `hl-green`, `hl-blue`, `hl-violet`, `hl-orange`, each with `-night`): worked time and tasks placed on today. A task's colour comes from a hash of its name (`hlOf()`), so a task is always the same colour. Applied at opacity `--hl-a` (0.45 paper, 0.38 night) via `color-mix`, never solid.
-
-### Tertiary (state)
-- **Zone Green** (`zone`, `zone-soft`): done checkmarks, breaks (dotted outline, filled when live), progress bars, the scheduled-slot strip.
-- **Soft Amber** (`warn`, `warn-soft`): running over and guesses. Text and outlines only, or a pale fill. On the inverted running bar it switches to `--warn-on-ink` (`#E9AC4F` paper, `#8A5300` night) so it still reads.
-- **Stop Red** (`stop`, `stop-soft`): errors, overdue due dates, and destructive actions only. Never for running over.
+### State
+- **Zone Green** (`zone`, `zone-soft`): breaks on the timeline, the running bar's dot, the status dot on the timer.
+- **Soft Amber** (`warn`, `warn-soft`): running over, things that don't fit today, and a break that's due. Text, edges or a pale fill only.
+- **Stop Red** (`stop`, `stop-soft`): errors and destructive actions only. Never for running over or breaks.
 
 ### Neutral
-- **Page** (`page` / `page-night`): the body background; also the paper behind the timeline strip.
-- **Sheet** (`sheet` / `sheet-night`): raised surfaces: sheets, menus, panels, the pop-out timer.
-- **Shade** (`shade` / `shade-night`): quiet fills: default button, counts, calendar events on the timeline, hover.
-- **Muted** (`muted` / `muted-night`): meta lines, hour labels, hints.
-- **Rule** (`rule` / `rule-night`): row separators, strip borders, hour ticks. Blue on paper, near-invisible on night.
-- **Pencil** (`pencil` / `pencil-night`): dashed plan outlines, checkbox strokes, the add line, scrollbars, link underlines.
-- **Margin Pink** (`margin` / `margin-night`): the single fixed margin rule beside the column at 900px and up.
+- **Page**: the background. **Sheet**: the task being edited, menus, sheets, panels. **Shade**: hover fills, counts, past time and calendar events on the timeline. **Muted**: grey lines, hints, hour labels. **Rule**: hairlines between rows and around the timeline. **Pencil**: empty checkbox rings, grip dots.
 
-### Pen colours (user setting)
-Settings offers a pen colour (`COLORS` map, default **Ink**): Ink, Blue, Teal, Purple, Pink, Orange, Graphite. Each sets `--accent`, `--accent-ink` and `--accent-soft` for light and dark through an injected style after the page's own. The accent colours focus rings, links, selected chips, primary buttons and the live step; it never replaces yellow, the highlighters, or the state colours.
+The `now`, `hl-*` and `margin` tokens in the front matter are left from the notebook look and aren't used on the main screens.
 
 ### Named Rules
-**The One Yellow Rule.** Yellow means "running now" and nothing else. If nothing is running, nothing on the page is yellow except the wordmark's stroke.
-
-**The One Colour Per Task Rule.** A task's highlighter colour comes from `hlOf(title)` and is the same in every place it appears. Never assign highlighter colours by position or status.
-
-**The Calm Overtime Rule.** Running over is soft amber text, outline or pale fill. Never red, never bold "X over".
+**The Calm Overtime Rule.** Running over is soft amber text, edge or pale fill. Never red, never bold "X over".
 
 ## Typography
 
-**Display Font:** Atkinson Hyperlegible Next (with system-ui)
-**Body Font:** Atkinson Hyperlegible Next (with system-ui)
-**Label/Mono Font:** Atkinson Hyperlegible Mono (with ui-monospace), loaded at 400/500/600
-
-**Character:** One legible humanist family for every word, in bold for headings and medium for task names; its mono sibling for every figure that should line up like a ledger.
+**Font:** Atkinson Hyperlegible Next (with system-ui) for every word. **Mono:** Atkinson Hyperlegible Mono only for the timer, the running bar time and the pop-out timer.
 
 ### Hierarchy
-- **Display** (700, clamp(28px, 7vw, 34px), 1.1): page titles such as History.
-- **Headline** (700, 20 to 24px, 1.2): the Today heading, sheet titles, empty-state titles, section heads.
-- **Title** (500, 17px, 1.3): task names on ruled rows, clamped to three lines.
-- **Body** (400, 16px, 1.45): running text; help copy capped near 52 to 56ch.
-- **Label** (600 to 700, 13 to 15px): field labels, meta lines (14px muted), plain buttons. Sentence case, no tracking.
-- **Figure** (Mono 500, 11 to 14px, tabular): task lengths, hour ruler labels, the now mark, the running bar time.
-- **Timer** (Mono 500, clamp(64px, 19vw, 100px), -0.04em): the working screen's countdown.
-
-### Named Rules
-**The Ledger Figures Rule.** Lengths, clock times and counters are set in Atkinson Hyperlegible Mono or with `tabular-nums`, so columns of numbers align.
+- **Display** (700, clamp(28px, 7vw, 34px)): page titles such as History.
+- **Headline** (700, 20 to 24px): Timeline, Not on today yet, sheet titles, empty states.
+- **Title** (500, 16px, 1.35): task names, clamped to three lines. 600, 18px in the editor.
+- **Body** (400, 16px): running text.
+- **Meta** (13px muted, tabular figures): the grey line under a task. Date chips are 12px 600.
+- **Timer** (Mono 500, clamp(64px, 19vw, 100px)).
 
 ## Layout
 
-One centered column: max-width 632px (600px content plus 16px gutters, honoring safe-area insets). Header row (wordmark plus plain Notes, History, Settings buttons), then the Today strip at full column width, then My tasks. At 1400px and up the column widens slightly so the timeline shows more of the day; it never splits into side-by-side panes.
+One centered column, max-width 632px (792px from 1400px). Header: wordmark on the left, Notes, History and Settings as round icon buttons on the right, then the **My tasks | Today** tabs with an accent underline on the selected one. A visually hidden h1 names each view for screen readers.
 
-Task rows are a three-part grid (checkbox, body, actions). From 700px the body becomes fixed columns: name, length (104px, right-aligned), when (min 150px, 32%). Below 480px the Notes and Settings words hide and their icons remain.
+My tasks: Add a task row, the list, then **Templates (n)** and **Completed (n)** fold buttons. Today: Next up card, the timeline, then **Not on today yet**, whose rows have a grip and a **+** to add them after what's planned.
 
-The Today strip is a ruled band: an hour ruler lane (20px) above one lane of blocks, scrolling horizontally, drawn to exact minute scale. Outside work hours the strip stays plain page; inside, the window is the written part.
-
-Sheets rise from the bottom on phones and float centered from 700px. The running bar is fixed at the bottom, 600px max. The working screen takes the whole screen in a 560px column.
-
-Rhythm: 8px gaps between controls, 11px vertical row padding, 22px under headings and between form groups.
-
-### Named Rules
-**The Ruled Line Rule.** Lists are rows on 1px `rule` lines (a top rule on the list, a bottom rule on each row), not cards with gaps.
-
-**The Margin Rule.** At 900px and up a single 1px `margin` line is fixed 14px left of the column. One line only, never decorated.
+Sheets rise from the bottom on phones and float centered from 700px. The running bar is fixed at the bottom. The timer screen takes the whole screen in a 560px column.
 
 ## Elevation & Depth
 
-The page itself is flat: rows, the Today strip and the add line sit directly on the paper with rules for structure. Depth appears only on things that float above the page: sheets over a scrim, the timeline's popover menu, the running bar, and drag ghosts. Panels on the History and working screens and the jot field still use the soft `--shadow`; that is the extent of shadow use.
-
-### Shadow Vocabulary
-- **Soft lift** (`0 1px 2px rgba(20,24,32,.06), 0 8px 24px rgba(20,24,32,.08)`; night `0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3)`): panels and stats on History and the working screen, chart tooltips.
-- **Menu** (`0 0 0 1px var(--line), 0 10px 32px rgba(20,24,28,.24)`): the Today popover.
-- **Running bar** (`0 8px 28px rgba(0,0,0,.25)`): the fixed bottom bar.
-- **Scrim** (`rgba(20,24,32,.4)`; night `rgba(0,0,0,.55)`): behind sheets.
-
-### Named Rules
-**The Flat Page Rule.** Nothing on the main page casts a shadow. Only layers that float over it (sheets, menus, the running bar) are lifted.
+The page is flat. The task being edited is a sheet-coloured card with the soft shadow, and so is the Next up card. Sheets, menus (the timeline's and the timer's ⋯), the running bar and drag ghosts float above.
 
 ## Shapes
 
-Three marks make the world: the **rule** (straight 1px line), the **pencil outline** (1.5px dashed `pencil`, dotted for guesses and breaks, corners 4px), and the **highlighter stroke**, an irregular elliptical radius (`4px 12px 5px 14px / 9px 5px 12px 6px`) that gives worked time, the running yellow and the wordmark's dash their soft, uneven ends. Controls are round: pill buttons and chips (999px), 40px circular play and icon buttons, 6px-rounded checkboxes. Inputs inside sheets use 10px; sheets 22px (top corners only on phones); floating bars and menus 14px. The add line has no box at all, just a 1.5px pencil underline.
+Round checkboxes (20px ring, 18px for steps), round icon buttons (36 to 40px), pill buttons and chips (999px), 10px rows on hover, 12px cards, 6px timeline blocks with a 3px left edge, 22px sheets.
 
 ## Components
 
-### Buttons
-Plain words first; colour only for the one primary action.
-- **Shape:** pill (999px), 10px 18px, 600 weight, 15px. Small is 8px 14px, 14px.
-- **Primary:** accent fill (ink by default) with accent-ink text.
-- **Plain:** no fill, ink text; hover fills with shade. Used for header Notes, History, Settings.
-- **Ghost:** transparent with a 55% pencil hairline; used for back ("My tasks").
-- **Danger:** transparent, rule border, stop-red text.
-- **Hover / Focus:** a faint inset wash on filled buttons; every control gets a 2px accent outline at 2px offset on `:focus-visible`.
+### Add a task
+A row, not a box: an accent ⊕, then the input with its placeholder in accent. Focus gives it a sheet fill and a hairline. Enter adds; a small Add button appears only once you've typed. The hint under it shows what was understood.
 
-### Links
-Accent text, 600 weight, with a 1px pencil-tinted underline offset 3px that turns solid on hover.
+### Task row (signature)
+- **Checkbox:** 20px pencil ring; hover shows the check in accent; ticked fills with accent and moves the task to Completed.
+- **Body:** a button that opens the editor. Name, then the grey line: time left and steps joined with " · ", then date chips (calendar icon, hairline pill) for the planned day and due date.
+- **Actions:** a chevron for tasks with steps (shows them indented with small round checkboxes), and ▶ in muted grey that turns accent on row hover.
 
-### Task Row (signature)
-- **Structure:** checkbox (20px, 1.5px pencil stroke, 6px corners; fills zone green when done), body, start button.
-- **Name:** title type; when the task is on today it carries its highlighter behind the text with the stroke radius; the running task's name sits on solid yellow.
-- **Meta:** length in mono, then when; fixed columns from 700px.
-- **Start:** 40px circle, 1.5px pencil-tinted outline, play icon; hover inverts to an ink disc. While live it shows a small yellow stroke.
+### Editor (in place)
+The row grows into a card: the name as a textarea, a summary line, chips for **Add a due date** and **Plan when to work on it** (calendar opens under them), minutes for a one-step task, steps as subtasks with quiet minute fields, an **Add a step** row, the checklist switch, then delete, **Done** and **Start**. Escape, Done or a click outside closes it and keeps what was typed.
 
-### Add Line
-A writing line, not a box: borderless input with a 1.5px pencil underline that turns ink on focus, one Add button beside it, a muted hint below.
+### Completed and Templates
+Fold buttons with a chevron at the end of the list. Completed rows have a filled check (press to put back) and a struck-through name; opening one shows Save as template, Put back and Delete for good.
 
-### Today Strip (signature)
-Hour ruler in mono 11px muted with rule ticks; a 2px ink now line with a mono time label. Planned work is a pencil block (dashed outline over 70% page); breaks are dotted zone green; calendar events are shade fills; worked time is a highlighter stroke in the task's colour; the running stretch is solid yellow. Late plans turn their outline soft amber. Lifted or picked blocks get a 2px ink outline.
+### Timeline
+Hour labels in 11px muted; a 2px accent now line. Planned tasks are accent-soft blocks with a 3px accent edge; the running one is filled accent; guesses are paler; late plans are amber. Breaks are green, calendar events and past time are shade.
 
-### Chips
-Pill, rule border, sheet fill, 10px 16px, 600 weight. Hover and selected take the accent border and text; selected adds accent-soft fill.
+### Timer screen
+Top bar: "← My tasks", the task name, then icons for a note, Pop out and **⋯**. The menu holds Skip this step, Split into two steps, Take a break, I worked before this, Way of working and Stop working. The hero is the step name, "Step n of m" when there are several, the clock, one plan line, a thin bar, **Done** and **Pause**, and one quiet status line with a coloured dot. A break card appears only when a break is due.
 
-### Inputs / Fields
-Inside sheets: page fill, 1px rule border, 10px corners, 11px 12px. Focus: accent border plus a 1px accent ring, no glow. Errors are stop-red text below.
-
-### Running Bar
-Fixed at the bottom, inverted: ink fill, page-coloured text, 14px corners. A yellow stroke dot (pencil when paused or on a break), title, mono time, small page-filled buttons. Over time the dot turns `--warn-on-ink` amber.
-
-### Sheets
-Sheet fill, 22px corners, 24px 26px on wide screens; rise 28px with a fade over 0.22s ease-out. A pinned footer keeps Save in reach with a rule above it.
+### Running bar
+Fixed at the bottom, ink fill, a small round dot, title, mono time, Open and Stop.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** separate rows with 1px `rule` lines and keep them flush on the page.
-- **Do** draw planned time as a 1.5px dashed pencil outline at exact minute scale.
-- **Do** lay worked time as a translucent highlighter (`--hl-a` opacity) with the `--stroke` radius, coloured by `hlOf(title)`.
-- **Do** keep yellow (`now`) for the one thing running, with `#16181D` text on it.
-- **Do** set lengths and clock times in Atkinson Hyperlegible Mono or tabular figures.
-- **Do** route every accent use through `--accent`, so the chosen pen colour applies everywhere.
-- **Do** keep header actions as plain text buttons on wide screens; icons alone below 480px.
+- **Do** keep My tasks to the list alone; planning lives on Today.
+- **Do** edit tasks in place; use sheets only for new tasks, settings and over the timer.
+- **Do** route every accent use through `--accent`.
+- **Do** put rarely used timer actions under ⋯ rather than on the screen.
 
 ### Don't:
-- **Don't** put rows or list items in floating cards with gaps between them.
-- **Don't** use yellow for anything that isn't running now.
-- **Don't** show running over in red or as bold "X over"; soft amber only.
-- **Don't** give highlighters solid fills or square corners.
-- **Don't** hard-code an indigo or blue accent; the default pen is ink.
-- **Don't** cast shadows on the main page; lift only sheets, menus and the running bar.
-- **Don't** add a second margin line or decorate the margin rule.
+- **Don't** bring back highlighter strokes, the yellow running mark, pencil outlines or the margin line.
+- **Don't** use mono for anything but clocks.
+- **Don't** show running over or a due break in red.
+- **Don't** split the page into side-by-side panes.
