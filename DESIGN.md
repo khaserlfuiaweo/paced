@@ -174,7 +174,9 @@ components:
 
 Paced looks and behaves like Google Tasks, with its own font and colour. The owner found the earlier "highlighted notebook" look (yellow highlighter, pink margin, pencil outlines, mono numbers) confusing, and asked for Google Tasks' layout on 2026-11-30.
 
-Two tabs sit under the wordmark. **My tasks** is only the list: an Add a task row, the tasks, then Completed and Templates folded at the bottom. **Today** holds Next up, the timeline and the tasks not on it yet. Clicking a task opens it right where it is in the list, so editing never covers the page.
+Three tabs sit under the wordmark: **My tasks** (only the list, in your own order), **Today** (Next up, the timeline, and tasks to add to it) and **History** (one week at a time). Settings is the one icon on the right. Clicking a task opens it right where it is in the list, so editing never covers the page.
+
+On 2026-11-30 the owner said the app had "a lot of small random UI issues" and didn't look professional. The polish pass that followed set the scales below and cut every toast that didn't offer Undo.
 
 **Key Characteristics:**
 - Rows with a round checkbox, the name, one small grey line with date chips, and a quiet ▶.
@@ -182,6 +184,14 @@ Two tabs sit under the wordmark. **My tasks** is only the list: an Add a task ro
 - One accent colour (blue by default, chosen in Settings) for the add row, ticks, the active tab, primary buttons and the now line.
 - Atkinson Hyperlegible Next for everything; mono only for the clocks.
 - One centered column, never side-by-side panes.
+
+## Scales
+
+- **Type:** `--fs-xs` 12, `--fs-sm` 14, `--fs-md` 16, `--fs-lg` 20, `--fs-xl` 28, plus the timer clock. No other sizes.
+- **Corners:** `--r-sm` 6 (blocks, small), `--r-md` 10 (cards, inputs, rows), `--r-lg` 16 (sheets, menus), pill (999px) for buttons, chips and segmented controls, circle for checkboxes and icon buttons.
+- **Buttons:** four kinds only. `primary` (filled accent), `tonal` (accent-soft fill, accent text; the default), `text` (accent text), and round `icon-btn`. Heights 36px, or 48px (`big`) on the timer. `danger` is red text.
+- **Segmented control:** a soft pill track with the chosen option raised in white (Settings' Theme, the timeline's Tasks/Breaks).
+- **Cards** (Next up, stats, panels, the open task) have a 1px hairline, not a shadow. Only floating layers (sheets, menus, the open task's lift while dragging, the running bar) cast shadows.
 
 ## Colors
 
@@ -217,7 +227,7 @@ The `now`, `hl-*` and `margin` tokens in the front matter are left from the note
 
 ## Layout
 
-One centered column, max-width 632px (792px from 1400px). Header: wordmark on the left, Notes, History and Settings as round icon buttons on the right, then the **My tasks | Today** tabs with an accent underline on the selected one. A visually hidden h1 names each view for screen readers.
+One centered column, max-width 632px (792px from 1400px). Header: the logo (an accent circle with a white check, also the tab icon) and wordmark on the left, Settings on the right, then the **My tasks | Today | History** tabs with an accent underline on the selected one. A visually hidden h1 names each view for screen readers.
 
 My tasks: Add a task row, the list, then **Templates (n)** and **Completed (n)** fold buttons. Today: Next up card, the timeline, then **Not on today yet**, whose rows have a grip and a **+** to add them after what's planned.
 
@@ -233,8 +243,8 @@ Round checkboxes (20px ring, 18px for steps), round icon buttons (36 to 40px), p
 
 ## Components
 
-### Add a task
-A row, not a box: an accent ⊕, then the input with its placeholder in accent. Focus gives it a sheet fill and a hairline. Enter adds; a small Add button appears only once you've typed. The hint under it shows what was understood.
+### Add a task (the main element)
+The owner said on 2026-11-30 that Add a task should clearly be the main thing on the screen. It is an outlined box: sheet fill, 1.5px rule border, 10px corners, about 54px tall, with a filled 32px accent **+** button on the left that submits (or focuses the box when empty), and the placeholder "Add a task" in muted text. Hover tints the border, focus turns it accent with a soft ring. It's focused when My tasks opens on a computer. The hint under it shows what was understood. "Do all quick tasks" is a small right-aligned text button below it, so nothing competes with the box.
 
 ### Task row (signature)
 - **Checkbox:** 20px pencil ring; hover shows the check in accent; ticked fills with accent and moves the task to Completed.
@@ -250,8 +260,14 @@ Fold buttons with a chevron at the end of the list. Completed rows have a filled
 ### Timeline
 Hour labels in 11px muted; a 2px accent now line. Planned tasks are accent-soft blocks with a 3px accent edge; the running one is filled accent; guesses are paler; late plans are amber. Breaks are green, calendar events and past time are shade.
 
+### Settings
+Four groups (Appearance, Timer, Tasks, Account), each a list of rows: a label and one short muted line on the left, the control on the right (segmented control, swatches, switch, select or a tonal button).
+
+### History
+A week navigator, three stat cards (time focused, tasks done, how steps compared with guesses), one focus-by-day chart, then past sessions and notes as hairline rows.
+
 ### Timer screen
-Top bar: "← My tasks", the task name, then icons for a note, Pop out and **⋯**. The menu holds Skip this step, Split into two steps, Take a break, I worked before this, Way of working and Stop working. The hero is the step name, "Step n of m" when there are several, the clock, one plan line, a thin bar, **Done** and **Pause**, and one quiet status line with a coloured dot. A break card appears only when a break is due.
+Top bar: "← My tasks", then icons for a note, Pop out and **⋯**. The task's name sits small above the step name when they differ. The menu holds Skip this step, Split into two steps, Take a break, I worked before this, Way of working and Stop working. The hero is the step name, "Step n of m" when there are several, the clock, one plan line, a thin bar, **Done** and **Pause**, and one quiet status line with a coloured dot. A break card appears only when a break is due.
 
 ### Running bar
 Fixed at the bottom, ink fill, a small round dot, title, mono time, Open and Stop.
@@ -269,3 +285,5 @@ Fixed at the bottom, ink fill, a small round dot, title, mono time, Open and Sto
 - **Don't** use mono for anything but clocks.
 - **Don't** show running over or a due break in red.
 - **Don't** split the page into side-by-side panes.
+- **Don't** add a font size, corner radius or button style outside the scales.
+- **Don't** show a toast that only repeats what the screen already shows.
