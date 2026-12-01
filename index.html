@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script src="firebase-config.js"></script>
-<script>window.PACED_BUILT = '2026-12-01 19:24 UTC';</script>
+<script>window.PACED_BUILT = '2026-12-01 19:31 UTC';</script>
 <meta charset="utf-8">
 <title>Paced</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -204,6 +204,7 @@ button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
 .list-new svg { width: 15px; height: 15px; }
 @media (max-width: 480px) { .list-chips .list-new { width: 32px; padding: 0; } .list-new-word { display: none; } }
 .list-form .text-input { width: 136px; min-height: 32px; padding: 5px 12px; border-radius: 999px; font-size: var(--fs-sm); }
+.list-chips .list-form .text-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .list-tools { display: flex; align-items: center; gap: 2px; flex: none; }
 .list-more { position: relative; }
 .list-menu { right: 0; top: calc(100% + 4px); min-width: 190px; }
@@ -239,7 +240,6 @@ button.prow-body { cursor: pointer; }
 .prow-acts .icon-btn { width: 34px; height: 34px; }
 .prow.break .prow-title { color: var(--zone); }
 .prow.break .prow-title svg { color: var(--zone); }
-.prow.event .prow-title { color: var(--muted); }
 .prow.live { background: var(--accent-soft); }
 .prow.lifted { width: min(260px, 70%); }
 .prow.lifted .prow-meta, .prow.lifted .prow-acts { display: none; }
@@ -401,8 +401,6 @@ body.dragging .day { position: sticky; top: env(safe-area-inset-top, 0px); }
 .tblock.job.live { background: var(--accent); color: var(--accent-ink); }
 .tblock.brk { background: var(--zone-soft); color: var(--zone); border-left: 3px solid var(--zone); }
 .tblock.brk.live { background: color-mix(in srgb, var(--zone) 35%, var(--zone-soft)); }
-.tblock.evt { background: var(--surface-2); color: var(--ink); cursor: pointer; }
-.tblock.evt.done { opacity: .5; }
 .tblock.ago { background: var(--surface-2); color: var(--muted); cursor: crosshair; }
 .tblock.ago:hover { box-shadow: none; }
 .tblock.ago.now { background: color-mix(in srgb, var(--accent) 30%, var(--surface-2)); color: var(--ink); }
@@ -570,7 +568,13 @@ body.wide .toast { left: calc(50% + var(--side-w) / 2); }
 .side .tab-dot { background: var(--rail-hi); }
 .side .list-chip.drop { background: var(--rail-hi); color: var(--rail); }
 body.reordering .side .list-chip:not(.on) { box-shadow: inset 0 0 0 1.5px var(--rail-hi); }
-.side .list-form .text-input { background: color-mix(in srgb, var(--rail-ink) 10%, transparent); color: var(--rail-ink); border-color: color-mix(in srgb, var(--rail-ink) 30%, transparent); }
+.side .list-form { padding: 0; }
+.side .list-form .text-input { width: 100%; min-height: 40px; padding: 0 12px; border: none; border-radius: var(--r-md); background: color-mix(in srgb, var(--rail-ink) 12%, transparent); color: var(--rail-ink); font-size: var(--fs-sm); font-weight: 500; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rail-ink) 22%, transparent); }
+.side-item.editing > svg { position: absolute; left: 12px; top: 11px; width: 18px; height: 18px; color: color-mix(in srgb, var(--rail-ink) 60%, transparent); pointer-events: none; z-index: 1; }
+.side .side-item.editing .list-form .text-input { padding-left: 42px; }
+.side .list-form .text-input::placeholder { color: color-mix(in srgb, var(--rail-ink) 55%, transparent); }
+.side .list-form .text-input:focus { box-shadow: inset 0 0 0 1.5px var(--rail-hi); }
+.side .list-form .text-input::selection { background: color-mix(in srgb, var(--rail-hi) 40%, transparent); color: var(--rail-ink); }
 .side .today-ring, .topbar .today-ring { color: var(--rail-ink); }
 .side .today-ring:hover, .topbar .today-ring:hover { background: color-mix(in srgb, var(--rail-ink) 9%, transparent); }
 .side .today-ring b { color: var(--rail-hi); }
@@ -610,7 +614,7 @@ body.wide .next > .page-title { margin-bottom: 16px; }
 .title-btn:hover { background: var(--surface-2); }
 .title-btn:hover svg, .title-btn:focus-visible svg { opacity: 1; color: var(--accent); }
 .title-form { min-width: 0; }
-.title-input { width: min(100%, 520px); margin: 0 0 0 -8px; padding: 2px 8px; border: none; border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 700 var(--fs-xl)/1.2 var(--font-display); letter-spacing: -.015em; box-shadow: 0 0 0 2px var(--accent); outline: none; }
+.title-input { width: min(100%, 520px); margin: 0 0 0 -9px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 700 var(--fs-xl)/1.2 var(--font-display); letter-spacing: -.015em; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); outline: none; }
 body.wide .app { padding-top: 40px; }
 body.wide #main .list-bar { align-items: flex-start; }
 body.wide #main .list-bar .list-tools { padding-top: 4px; }
@@ -689,8 +693,6 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .sheet-foot.pinned { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom, 0px)); z-index: 2; margin: 20px -18px calc(-20px - env(safe-area-inset-bottom, 0px)); padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
 .how-long { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
 .how-long .min-field input { width: 3.6em; font-size: var(--fs-md); }
-.gt-foot { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom, 0px)); background: var(--surface); padding: 12px 0 20px; margin-bottom: -20px; }
-.gt-intro { margin-top: 10px; }
 .done-link { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0 4px; font-size: var(--fs-sm); }
 .done-link .count { margin-left: 2px; }
 .notes-word { margin-left: -2px; }
@@ -734,13 +736,6 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .title-row h1 { font: 700 var(--fs-lg)/1.2 var(--font-display); letter-spacing: -.01em; margin: 0; }
 .title-row + .sub { margin: 2px 0 14px; font-size: var(--fs-sm); }
 .brand-row .row-actions, .title-row .row-actions { gap: 8px; }
-.gt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.gt-row { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; border-radius: var(--r-md); background: transparent; color: inherit; font: inherit; text-align: left; padding: 2px 6px 2px 0; }
-.gt-row:hover:not(:disabled) { background: var(--bg); }
-.gt-row:disabled { opacity: .6; }
-.gt-text { display: grid; gap: 1px; min-width: 0; padding: 7px 0; overflow-wrap: anywhere; }
-.gt-text b { font-weight: 600; }
-.gt-text .muted { font-size: var(--fs-sm); }
 .tip { margin: 14px 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--accent-soft); font-size: var(--fs-sm); }
 .total { margin: 10px 0 0; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
 .due-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -837,7 +832,7 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .hero .bar { width: 100%; max-width: 240px; height: 4px; margin-top: 12px; }
 .hero-task { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
 .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
-.panel { background: var(--surface); border-radius: var(--r-md); padding: 20px; border: 1.5px solid var(--line); display: grid; gap: 10px; }
+.panel { background: var(--surface); border-radius: var(--r-md); padding: 20px; border: 1px solid var(--line); display: grid; gap: 10px; }
 .status { gap: 8px; }
 .status-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .status h3 { margin: 0; font: 700 var(--fs-lg)/1.2 var(--font-display); display: flex; align-items: center; gap: 10px; }
@@ -1051,6 +1046,25 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .swatch.on { color: var(--ink); font-weight: 700; }
 .swatch.on i { outline: 3px solid var(--ink); outline-offset: 2px; }
 
+/* History: the week's dates under its name, one strip of three numbers, a chart card, and sessions in a card */
+.perf-title { display: grid; gap: 2px; }
+.perf-dates { font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.stat-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.stat-strip .stat { border: none; border-radius: 0; background: none; padding: 16px 18px; }
+.stat-strip .stat + .stat { border-left: 1px solid var(--line); }
+.stat-strip .stat b { font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .stat-strip .stat { padding: 12px; } .stat-strip .stat b { font-size: 18px; } .stat-strip .stat span { font-size: var(--fs-xs); } }
+.chart .ax.today { fill: var(--accent); font-weight: 700; }
+.chart .ax.future { opacity: .5; }
+.chart-table summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+.chart-table summary::-webkit-details-marker { display: none; }
+.chart-table summary::after { content: ""; width: 7px; height: 7px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.chart-table[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+#main .perf { margin-bottom: 4px; }
+#main .sessions { padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+#main .sessions > li + li { border-top: none; }
+#main .sessions > li + li::before { content: ""; display: block; margin: 0 8px; border-top: 1px solid var(--line); }
+#main .session-day:first-of-type { margin-top: 12px; }
 /* Nudges on Tasks: one quiet card above the add box */
 .nudge { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px; padding: 12px 12px 12px 16px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 4px solid var(--accent); border-radius: var(--r-md); }
 .nudge > svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
@@ -1237,6 +1251,7 @@ function normMeta(d) {
   const m = Object.assign(defaultMeta(), d ? clone(d) : {});
   if (!Array.isArray(m.fresh)) m.fresh = [];
   if (m.session && !Array.isArray(m.session.log)) m.session.log = [];
+  delete m.cal; delete m.calIds; // Google Calendar was removed on 2026-12-01
   return m;
 }
 // Other saved fields (like old calendar times) are kept as they are, just not shown.
@@ -1652,7 +1667,6 @@ const Account = {
   clearScreen() {
     state.tasks = new Map(); state.events = new Map(); state.records = new Map(); state.notes = new Map(); state.meta = defaultMeta(); speedCache = null;
     state.view = 'home'; state.editing = null; state.layer = null; state.focusOpen = false; state.ask = null; state.fEdit = false;
-    state.gt = null; Google.forget(); // the next person on this browser shouldn't get your Google tasks
   },
 
   async signOut() {
@@ -1949,17 +1963,13 @@ function layoutDay(p = dayPlan(), now = minuteNow()) {
   if (m.brk) { cur = now + Math.max(0, (m.brk.until - Date.now()) / 60e3); stops.push({ s: now, e: cur, live: true }); }
   // A break whose time has come waits at "now" until you take it or an hour has gone by.
   const breaks = p.items.filter(i => i.brk && i.at + i.brk + BREAK_GIVE_UP_MIN > now).sort((a, b) => a.at - b.at);
-  const events = todayEvents();
   for (const item of breaks) {
-    let start = Math.max(item.at, cur);
-    for (const ev of events) if (ev.s < start + item.brk && ev.e > start) start = ev.e; // your calendar can't move, so the break waits
+    const start = Math.max(item.at, cur);
     stops.push({ item, s: start, e: start + item.brk });
     cur = start + item.brk;
   }
-  stops.push(...events.map(ev => ({ ev, s: ev.s, e: ev.e })));
   stops.sort((a, b) => a.s - b.s);
-  // If you're timing a step during an event, you're doing that instead, so the event doesn't push it along.
-  const busy = stops.filter(b => !(b.ev && s?.active && b.s <= now && b.e > now));
+  const busy = stops;
   const free = [];
   for (const w of p.windows) {
     let from = w.s;
@@ -2139,294 +2149,6 @@ async function submitAuth() {
 }
 
 const savedLine = () => `<p class="saved">${Store.mode === 'cloud' ? 'Saved to your account' : 'Saved in this browser'}${Account.fb && !Account.user ? ' · <button class="link small" data-act="auth-show">Sign in to use it on other devices</button>' : ''}</p>`;
-
-/* ---------- Google (website only): your tasks and your calendar ----------
-   Paced only reads from Google. Each sign-in lasts about an hour and stays in memory, so it's never saved. */
-const GOOGLE_SCRIPT = 'https://accounts.google.com/gsi/client';
-const GOOGLE_CAL_API = 'https://www.googleapis.com/calendar/v3';
-const CAL_SCOPE = 'https://www.googleapis.com/auth/calendar.readonly';
-const Google = {
-  access: {}, client: null, script: null, settle: null,
-
-  available: () => !!window.PACED_GOOGLE_CLIENT_ID,
-  signedIn(scope) { const a = this.access[scope]; return !!a && Date.now() < a.expires; },
-  forget(scope) { if (scope) delete this.access[scope]; else this.access = {}; },
-  loaded: () => !!window.google?.accounts?.oauth2,
-
-  load() {
-    if (this.loaded()) return Promise.resolve();
-    return this.script || (this.script = new Promise((resolve, reject) => {
-      const el = document.createElement('script');
-      el.src = GOOGLE_SCRIPT;
-      el.onload = resolve;
-      el.onerror = () => { el.remove(); this.script = null; reject(new Error('blocked')); };
-      document.head.appendChild(el);
-    }));
-  },
-
-  // Call this straight from a click, or the browser blocks Google's popup.
-  signIn(scope) {
-    return new Promise((resolve, reject) => {
-      const oauth = window.google.accounts.oauth2;
-      this.settle = { scope, resolve, reject };
-      this.client = this.client || oauth.initTokenClient({
-        client_id: window.PACED_GOOGLE_CLIENT_ID,
-        scope,
-        callback: r => {
-          const w = this.settle;
-          if (r.error || !oauth.hasGrantedAllScopes(r, w.scope)) { w.reject(new Error('denied')); return; }
-          this.access[w.scope] = { token: r.access_token, expires: Date.now() + (r.expires_in - 60) * 1000 };
-          w.resolve();
-        },
-        error_callback: e => this.settle.reject(new Error(e.type === 'popup_closed' ? 'closed' : e.type === 'popup_failed_to_open' ? 'popup' : 'denied'))
-      });
-      this.client.requestAccessToken({ prompt: '', scope });
-    });
-  },
-
-  async pages(scope, url, query) {
-    const items = [];
-    let pageToken = '';
-    do {
-      const q = new URLSearchParams({ maxResults: 100, ...query });
-      if (pageToken) q.set('pageToken', pageToken);
-      const res = await fetch(`${url}?${q}`, { headers: { Authorization: `Bearer ${this.access[scope]?.token}` } });
-      if (!res.ok) throw Object.assign(new Error('google'), { status: res.status });
-      const d = await res.json();
-      items.push(...(d.items || []));
-      pageToken = d.nextPageToken;
-    } while (pageToken);
-    return items;
-  }
-};
-
-/* ----- your calendar: time that's already taken -----
-   Events stay apart from the day's plan, so Reset leaves your meetings alone and a new fetch can replace them all. */
-const CAL_WARN_MIN = 5; // how long before an event Paced warns you
-const calConnected = () => !!state.meta.calIds?.length;
-const calStale = () => calConnected() && state.meta.cal?.date !== dateKey();
-const todayEvents = () => {
-  const c = state.meta.cal;
-  return c?.date === dateKey() ? c.events.filter(e => !c.hidden.includes(e.id)) : [];
-};
-
-// Only timed events that really take up your time count, so all-day events, ones marked Free and ones you declined are left out.
-function calEvent(i, day) {
-  if (!i.start?.dateTime || i.status === 'cancelled' || i.transparency === 'transparent') return null;
-  if (i.attendees?.find(a => a.self)?.responseStatus === 'declined') return null;
-  const at = d => { const k = dateKey(d); return k < day ? 0 : k > day ? 1440 : d.getHours() * 60 + d.getMinutes(); };
-  const s = at(new Date(i.start.dateTime)), e = at(new Date(i.end?.dateTime || i.start.dateTime));
-  return { id: `${i.iCalUID || i.id}@${s}`, title: String(i.summary || 'Busy'), s, e: Math.max(e, s + PLAN_SNAP) };
-}
-
-async function calEvents(ids) {
-  const day = dateKey(), from = keyDate(day), to = keyDate(addDays(day, 1)), found = new Map();
-  const query = { timeMin: from.toISOString(), timeMax: to.toISOString(), singleEvents: true, orderBy: 'startTime' };
-  const lists = await Promise.all(ids.map(id => Google.pages(CAL_SCOPE, `${GOOGLE_CAL_API}/calendars/${encodeURIComponent(id)}/events`, query)
-    .catch(e => { if (e.status === 404) return []; throw e; }))); // a calendar you've since removed
-  for (const item of lists.flat()) { const ev = calEvent(item, day); if (ev) found.set(ev.id, ev); } // the same meeting can be on two calendars
-  return [...found.values()].sort((a, b) => a.s - b.s);
-}
-
-async function refreshCalendar(ids = state.meta.calIds) {
-  const events = await calEvents(ids), old = state.meta.cal;
-  state.meta.calIds = ids;
-  state.meta.cal = { date: dateKey(), at: Date.now(), events, hidden: old?.date === dateKey() ? old.hidden : [] };
-  saveMeta();
-  render();
-  const n = todayEvents().length;
-  toast(n ? `${n} ${n === 1 ? 'event' : 'events'} on today’s timeline` : 'Nothing on your calendar today', 'Change calendars', () => openGoogle('gcal'));
-}
-
-function calFailed(e) {
-  if (e.status === 401) Google.forget(CAL_SCOPE);
-  const msg = e.status === 401 ? 'Your Google sign-in ran out. Open Options and press Google Calendar to try again.' : googleError(e.message, 'calendar') || (e.status ? googleError('load', 'calendar') : '');
-  if (msg) toast(msg);
-}
-
-// Once your calendars are chosen, the button just gets today's events.
-function openCalendar() {
-  if (!calConnected()) { openGoogle('gcal'); return; }
-  if (Google.signedIn(CAL_SCOPE)) { refreshCalendar().catch(calFailed); return; }
-  if (!Google.loaded()) { openGoogle('gcal'); return; }
-  Google.signIn(CAL_SCOPE).then(() => refreshCalendar()).catch(calFailed);
-}
-
-function turnOffCalendar() {
-  state.meta.calIds = null;
-  state.meta.cal = null;
-  saveMeta();
-  Google.forget(CAL_SCOPE);
-  renderLayer(); render();
-}
-
-function hideEvent(id) {
-  const c = state.meta.cal, ev = c?.events.find(e => e.id === id);
-  if (!ev) return;
-  c.hidden.push(id);
-  saveMeta();
-  daySel = null;
-  render();
-  toast('Event hidden for today', 'Undo', () => {
-    const now = state.meta.cal;
-    if (now) { now.hidden = now.hidden.filter(x => x !== id); saveMeta(); render(); }
-  });
-}
-
-const calWarned = new Set();
-let calPreloaded = false;
-function tickCalendar() {
-  // Loading Google's script early lets the Calendar button open its popup on the first click.
-  if (!calPreloaded && calConnected() && Google.available()) { calPreloaded = true; Google.load().catch(() => {}); }
-  const now = minuteNow();
-  for (const ev of todayEvents()) {
-    if (ev.s <= now || ev.s > now + CAL_WARN_MIN || calWarned.has(ev.id)) continue;
-    calWarned.add(ev.id);
-    Alert.send(`${ev.title} at ${clockAt(ev.s)}`, 'Time to wrap up what you’re doing.');
-  }
-}
-
-/* ----- the sheet for choosing calendars ----- */
-const GOOGLE_SOURCES = {
-  gcal: {
-    scope: CAL_SCOPE, what: 'calendar', title: 'Google Calendar', empty: 'You have no calendars in Google Calendar.', hint: 'Tick the calendars to show. Events take up time on today’s timeline, and tasks fit around them.',
-    intro: 'Connect your Google account to show today’s events on the timeline, with your tasks fitting around them. Paced only reads them, so nothing changes in Google Calendar.',
-    load: async run => {
-      const items = await Google.pages(CAL_SCOPE, `${GOOGLE_CAL_API}/users/me/calendarList`);
-      const tasks = items.map(c => ({ id: c.id, title: String(c.summaryOverride || c.summary || 'Untitled calendar'), due: null, subs: [] }));
-      run.lists = tasks.length ? [{ id: 'calendars', title: 'Your calendars', tasks }] : [];
-      run.picked = new Set(calConnected() ? state.meta.calIds : items.filter(c => c.primary).map(c => c.id));
-    }
-  }
-};
-const GOOGLE_ERRORS = {
-  blocked: () => 'Paced couldn’t reach Google. A content blocker may be stopping it, or you may be offline.',
-  denied: what => `Google didn’t give Paced access to your ${what}.`,
-  popup: () => 'Your browser blocked Google’s window. Allow popups for this site, then try again.',
-  load: what => `Paced couldn’t get your ${what} from Google. Check your connection and try again.`
-};
-const googleError = (code, what) => GOOGLE_ERRORS[code]?.(what) || ''; // closing Google's window just means not now
-
-function gtShow(run) { if (state.gt === run && state.layer?.type === run.type) renderLayer(); }
-
-// One line each, without the bullets or numbers that lists come with. Used to turn a note into a task with steps.
-function pasteLines(text) {
-  const mark = /^\s*(?:[-*+•‣◦·–—▪☐☑✓✔]|\d+[.)]|\[[ xX]?\])\s+/, seen = new Set();
-  return text.split(/\r?\n/).map(line => { while (mark.test(line)) line = line.replace(mark, ''); return line.trim(); })
-    .filter(line => line && !seen.has(line.toLowerCase()) && seen.add(line.toLowerCase()));
-}
-
-async function openGoogle(type) {
-  const src = GOOGLE_SOURCES[type], run = state.gt = { type, status: 'loading', err: '', lists: [], picked: new Set() };
-  state.layer = { type };
-  renderLayer(true);
-  if (Google.signedIn(src.scope)) return fetchGoogle(run);
-  try { await Google.load(); }
-  catch (e) { run.err = googleError('blocked', src.what); }
-  run.status = 'connect';
-  gtShow(run);
-}
-
-async function fetchGoogle(run) {
-  const src = GOOGLE_SOURCES[run.type];
-  run.status = 'loading'; run.err = '';
-  gtShow(run);
-  try {
-    await src.load(run);
-    run.status = 'ready';
-  } catch (e) {
-    if (e.status === 401) Google.forget(src.scope); // the hour ran out, so connecting again fixes it
-    run.status = 'connect';
-    run.err = e.status === 401 ? 'Your Google sign-in ran out. Connect again to carry on.' : googleError(e.status === 403 ? 'denied' : 'load', src.what);
-  }
-  gtShow(run);
-}
-
-function connectGoogle() {
-  const run = state.gt, src = GOOGLE_SOURCES[run.type];
-  if (Google.signedIn(src.scope)) { fetchGoogle(run); return; }
-  if (!Google.loaded()) { openGoogle(run.type); return; }
-  run.err = '';
-  Google.signIn(src.scope).then(() => fetchGoogle(run), e => {
-    run.err = googleError(e.message, src.what);
-    gtShow(run);
-  });
-}
-
-function gtPick(id) {
-  const { picked } = state.gt;
-  if (picked.has(id)) picked.delete(id); else picked.add(id);
-  gtSync();
-}
-function gtPickList(id) {
-  const g = state.gt, free = g.lists.find(l => l.id === id).tasks;
-  const all = free.every(t => g.picked.has(t.id));
-  free.forEach(t => { if (all) g.picked.delete(t.id); else g.picked.add(t.id); });
-  gtSync();
-}
-const gtAddLabel = () => 'Show on timeline';
-// Ticks change in place, because redrawing the sheet would throw away your scroll position and keyboard focus.
-function gtSync() {
-  const g = state.gt, el = $('#layer');
-  el.querySelectorAll('.gt-row:not(:disabled)').forEach(r => {
-    const on = g.picked.has(r.dataset.id);
-    r.setAttribute('aria-checked', on);
-    r.querySelector('.check').classList.toggle('on', on);
-  });
-  el.querySelectorAll('[data-act="gt-all"]').forEach(b => {
-    const free = g.lists.find(l => l.id === b.dataset.id).tasks;
-    b.textContent = free.every(t => g.picked.has(t.id)) ? 'Clear' : 'Select all';
-  });
-  const add = el.querySelector('[data-act="gt-add"]');
-  add.textContent = gtAddLabel(g);
-  add.disabled = !g.picked.size;
-}
-
-const gtAdd = () => useCalendars();
-async function useCalendars() {
-  const run = state.gt, ids = [...run.picked];
-  run.status = 'loading'; run.err = '';
-  gtShow(run);
-  try {
-    await refreshCalendar(ids);
-    if (state.gt === run) { state.gt = null; state.layer = null; renderLayer(); }
-  } catch (e) {
-    if (e.status === 401) Google.forget(CAL_SCOPE);
-    run.status = e.status === 401 ? 'connect' : 'ready';
-    run.err = e.status === 401 ? 'Your Google sign-in ran out. Connect again to carry on.' : googleError(e.status === 403 ? 'denied' : 'load', 'calendar');
-    gtShow(run);
-  }
-}
-
-function gtRowHTML(t, on) {
-  return `<button class="gt-row" role="checkbox" aria-checked="${on}" data-act="gt-pick" data-id="${esc(t.id)}">
-    <span class="check sm${on ? ' on' : ''}" aria-hidden="true"><span>${ICON.check}</span></span>
-    <span class="gt-text"><b>${esc(t.title)}</b></span>
-  </button>`;
-}
-function gtListHTML(l, g) {
-  const all = l.tasks.every(t => g.picked.has(t.id));
-  return `<div class="gt-head"><h3 class="label">${esc(l.title)}</h3><button class="link small" data-act="gt-all" data-id="${esc(l.id)}">${all ? 'Clear' : 'Select all'}</button></div>
-    ${l.tasks.map(t => gtRowHTML(t, g.picked.has(t.id))).join('')}`;
-}
-function gtHTML(enter) {
-  const g = state.gt, src = GOOGLE_SOURCES[g.type], title = src.title;
-  const err = g.err ? `<p class="err" role="alert">${esc(g.err)}</p>` : '';
-  const body = g.status === 'loading' ? '<p class="sub" role="status">Loading…</p>'
-    : g.status === 'connect' ? `<p class="help gt-intro">${esc(src.intro)}</p>${err}
-      <div class="sheet-foot"><button class="btn tonal" data-act="close-layer">Cancel</button><button class="btn primary" data-act="gt-connect">Connect Google</button></div>`
-    : !g.lists.length ? `<p class="sub">${esc(src.empty)}</p><div class="sheet-foot"><button class="btn tonal" data-act="close-layer">Close</button></div>`
-    : `<p class="sub">${esc(src.hint)}</p>${err}${g.lists.map(l => gtListHTML(l, g)).join('')}
-      <div class="sheet-foot gt-foot"><button class="btn tonal" data-act="close-layer">Cancel</button><button class="btn primary" data-act="gt-add"${g.picked.size ? '' : ' disabled'}>${gtAddLabel(g)}</button></div>`;
-  return `${sheetOpen(enter, title)}${sheetHead(title)}${body}</section>`;
-}
-function connectedHTML() {
-  if (!Google.available()) return '';
-  const c = state.meta.cal, n = todayEvents().length, on = calConnected();
-  const words = !on ? 'Shows your events on the timeline' : c?.date !== dateKey() ? 'Not updated today' : `${n} ${n === 1 ? 'event' : 'events'} today, updated ${fmtTime(c.at)}`;
-  return setRow('Google Calendar', esc(words), `<span class="row">${on ? '<button class="btn text" data-act="cal-choose">Calendars</button><button class="btn text" data-act="cal-off">Turn off</button>' : '<button class="btn tonal" data-act="cal-choose">Connect</button>'}</span>`)
-    + `<p class="help set-note">Paced only reads from Google. <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Remove its access</a></p>`;
-}
 
 // Like Google Tasks: the name, then two tabs. My tasks is only your list; Today is your timeline and what's next.
 // History is the third tab, and Settings the one icon on the right. Completed tasks fold away at the end of your list.
@@ -2823,18 +2545,6 @@ function breakBlockHTML(b, v) {
   </div>`;
 }
 
-function eventBlockHTML(b, v) {
-  const ev = b.ev, px = (b.e - b.s) * v.pxPerMin, picked = daySel?.kind === 'evt' && daySel.ids.includes(ev.id);
-  const words = px >= 36 ? `<b>${esc(ev.title)}</b>${px >= 70 ? `<span>${px >= 130 ? rangeWords(b.s, b.e) : clockAt(b.s)}</span>` : ''}` : '';
-  return `<div class="tblock evt${picked ? ' picked' : ''}${b.e <= v.now ? ' done' : ''}" style="${spanStyle(v, b.s, b.e)}" title="${esc(ev.title)}, ${rangeWords(b.s, b.e)}">
-    <button class="tb-open" data-act="cal-pick" data-id="${esc(ev.id)}" aria-label="${esc(ev.title)}, ${rangeWords(b.s, b.e)}">${words}</button>
-  </div>`;
-}
-function pickEvent(id) {
-  daySel = daySel?.kind === 'evt' && daySel.ids[0] === id ? null : { kind: 'evt', ids: [id], range: null };
-  renderDay('quiet');
-}
-
 // The numbers beside the Today heading. Free means time with nothing planned in it.
 function dayWords(lay) {
   const spare = lay.freeMin - lay.planMin;
@@ -2850,7 +2560,6 @@ function dayHeadHTML(lay, gaps) {
       <p class="day-sum">${dayWords(lay)}</p>
       <div class="day-tools">
         ${gaps ? '<button class="link small" data-act="plan-tidy" title="Everything fits if tasks start sooner">Move tasks earlier</button>' : ''}
-        ${Google.available() && calStale() ? '<button class="link small" data-act="cal-open">Update calendar</button>' : ''}
         <button class="btn text" data-drag="brk" data-act="plan-break" title="Drag onto the timeline, or click to add one after your next task">${ICON.cup}Add break</button>
         <button class="btn text" data-act="day-opts" aria-expanded="${daySel?.kind === 'opts'}">Options</button>
       </div>
@@ -2877,7 +2586,7 @@ function dayHTML() {
       <div class="spent" style="width:${atPct(v, now)}%"></div>
       ${v.past.map(b => `<div class="tblock ago${b.live ? ' now' : ''}" style="${spanStyle(v, b.s, b.e)}" title="${esc(b.title)}, done"><div class="tb-open">${(b.e - b.s) * v.pxPerMin >= 36 ? `<b>${esc(b.title)}</b>` : ''}</div></div>`).join('')}
       ${lay.blocks.flatMap(b => b.pieces.map((x, i) => pieceHTML(b, x, i, v))).join('')}
-      ${lay.stops.map(b => b.ev ? eventBlockHTML(b, v) : breakBlockHTML(b, v)).join('')}
+      ${lay.stops.map(b => breakBlockHTML(b, v)).join('')}
       ${lay.blocks.length ? '' : `<div class="rail-hint" style="${spanStyle(v, hintFrom, hintTo)}">Drag a task or step here</div>`}
       ${box ? `<div class="marquee" style="${spanStyle(v, box.s, box.e)}"></div>` : ''}
       <div class="now-line" style="left:${atPct(v, now)}%"><span>${clockAt(now).replace(/\s?[AP]M$/i, '')}</span></div>
@@ -2891,10 +2600,8 @@ function optsMenuHTML(p) {
   const fresh = !p.items.length && sameHours(p.windows, usualHours());
   const row = (act, name, note, title, off) => `<li><button data-act="${act}" title="${title}"${off ? ' disabled' : ''}><span>${name}</span><small>${esc(note)}</small></button></li>`;
   const hours = p.windows.length > 1 ? `${p.windows.length} sets of hours` : p.windows.length ? rangeWords(p.windows[0].s, p.windows[0].e) : 'None today';
-  const events = todayEvents().length;
   return `<section class="day-menu opts" aria-label="Timeline options"><ul class="dm-list">
       ${row('open-hours', 'Work hours', hours, 'Set the hours you can work today')}
-      ${Google.available() ? row('cal-open', 'Google Calendar', !calConnected() ? 'Not connected' : calStale() ? 'Not updated today' : countWords(events, 'event'), 'Show today’s events from Google Calendar') : ''}
       ${row('open-schedules', 'Schedules', 'Save or load a day', 'Save today’s plan, or load a saved one into any day')}
       ${row('plan-reset', 'Clear today', fresh ? 'Nothing to clear' : 'Start the day over', 'Remove everything from today’s timeline and go back to your usual hours', fresh)}
     </ul>
@@ -2965,14 +2672,7 @@ function dayMenuHTML(v) {
   const { lay, p } = v, { kind, range } = daySel, ids = daySel.ids;
   let at, body = '';
   if (!ids.length) { if (range) { at = (range.s + range.e) / 2; body = menuHead(rangeWords(range.s, range.e)) + `<p class="dm-sub">${fmtMin(range.e - range.s)}, nothing planned here</p>${rangeRowHTML(range, p)}`; } }
-  else if (kind === 'evt') {
-    const b = lay.stops.find(x => x.ev?.id === ids[0]);
-    if (b) {
-      at = (b.s + b.e) / 2;
-      body = menuHead(b.ev.title) + `<p class="dm-sub">${rangeWords(b.s, b.e)}, from your calendar</p>
-        <div class="dm-row"><button class="btn tonal" data-act="sel-delete">Hide for today</button></div>`;
-    }
-  } else if (kind === 'brk') {
+  else if (kind === 'brk') {
     const stops = lay.stops.filter(b => b.item && ids.includes(b.item.id));
     if (stops.length) { at = (stops[0].s + stops[stops.length - 1].e) / 2; body = breakMenuHTML(stops); }
   } else {
@@ -3391,7 +3091,7 @@ function sideHTML() {
   const sideMenu = id => state.sideMenu === id ? `<div class="fmenu list-menu side-menu" role="menu" aria-label="Options for ${esc(listName(id))}">
       <button class="fmenu-item" role="menuitem" data-act="list-rename" data-v="${id}">${ICON.edit}<span>Rename list</span></button>
       <button class="fmenu-item danger-item" role="menuitem" data-act="list-delete" data-v="${id}">${ICON.trash}<span>Delete list</span></button></div>` : '';
-  const item = (id, name) => !id ? list(id, name) : `<div class="side-item${state.sideMenu === id ? ' open' : ''}">${list(id, name)}<button class="icon-btn side-more" data-act="side-list-menu" data-v="${id}" title="List options" aria-label="Options for ${esc(name)}" aria-haspopup="menu" aria-expanded="${state.sideMenu === id}">${ICON.more}</button>${sideMenu(id)}</div>`;
+  const item = (id, name) => id && edit?.id === id && edit.at === 'side' ? `<div class="side-item editing">${ICON.list}${form}</div>` : !id ? list(id, name) : `<div class="side-item${state.sideMenu === id ? ' open' : ''}">${list(id, name)}<button class="icon-btn side-more" data-act="side-list-menu" data-v="${id}" title="List options" aria-label="Options for ${esc(name)}" aria-haspopup="menu" aria-expanded="${state.sideMenu === id}">${ICON.more}</button>${sideMenu(id)}</div>`;
   const list = (id, name) => `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}"${id ? ' title="Double-click to rename"' : ''}>${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
   return `<div class="side-in">
     <div class="brand side-brand">${ICON.mark}<span class="brand-name">Paced</span></div>
@@ -3402,7 +3102,7 @@ function sideHTML() {
     <div class="side-group">
       <div class="side-label">Lists</div>
       ${item(null, 'My tasks')}${ls.map(l => item(l.id, l.name)).join('')}
-      ${edit && !edit.id ? form : `<button class="side-row side-new" data-act="list-new">${ICON.plus}<span>New list</span></button>`}
+      ${edit && !edit.id ? `<div class="side-item editing">${ICON.plus}${form}</div>` : `<button class="side-row side-new" data-act="list-new">${ICON.plus}<span>New list</span></button>`}
     </div>
     <div class="side-foot"><button class="side-row" data-act="open-look">${ICON.gear}<span>Settings</span></button></div>
   </div>`;
@@ -3421,7 +3121,7 @@ function listBarHTML() {
   const n = shownTasks().length, sum = n ? `<p class="list-sum">${n} ${n === 1 ? 'task' : 'tasks'}</p>` : '';
   // A list you made is renamed by clicking its name, which turns into the field right there.
   const title = !cur ? `<h1 class="page-title">${esc(listName(cur))}</h1>`
-    : edit?.id === cur ? `<form class="list-form title-form" id="list-form"><input id="list-name" class="title-input" maxlength="40" placeholder="List name" value="${esc(listName(cur))}" autocomplete="off" aria-label="New name for the list"><button type="button" class="btn danger" data-act="list-delete" data-v="${cur}" title="Delete this list" aria-label="Delete this list">${ICON.trash}Delete list</button></form>`
+    : edit?.id === cur && edit.at !== 'side' ? `<form class="list-form title-form" id="list-form"><input id="list-name" class="title-input" maxlength="40" placeholder="List name" value="${esc(listName(cur))}" autocomplete="off" aria-label="New name for the list"><button type="button" class="btn danger" data-act="list-delete" data-v="${cur}" title="Delete this list" aria-label="Delete this list">${ICON.trash}Delete list</button></form>`
     : `<h1 class="page-title"><button class="title-btn" data-act="list-rename" title="Rename this list">${esc(listName(cur))}${ICON.edit}</button></h1>`;
   if (isWide()) return `<div class="list-bar">
     <div class="list-head">${title}${sum}</div>
@@ -3463,6 +3163,8 @@ function setList(id) {
   closeEditor(true);
   render();
 }
+// The name field opens with the cursor after the name, ready to change it.
+function nameCaret() { const i = $('#list-name'); if (i) { i.focus(); const n = i.value.length; i.setSelectionRange(n, n); } }
 function saveListName(value) {
   const name = String(value || '').trim().slice(0, 40), edit = state.listEdit;
   state.listEdit = null;
@@ -3514,7 +3216,7 @@ function doneHTML() {
 function planRowsHTML(lay) {
   const rows = [
     ...lay.blocks.map(b => ({ kind: 'task', s: b.pieces[0].s, e: b.pieces[b.pieces.length - 1].e, b })),
-    ...lay.stops.map(st => ({ kind: st.ev ? 'event' : 'break', s: st.s, e: st.e, st }))
+    ...lay.stops.map(st => ({ kind: 'break', s: st.s, e: st.e, st }))
   ].sort((x, y) => x.s - y.s || (x.kind === 'task') - (y.kind === 'task'));
   return rows.map(r => {
     if (r.kind === 'task') {
@@ -3529,13 +3231,12 @@ function planRowsHTML(lay) {
           ${live ? '' : `<button class="icon-btn" data-act="plan-remove" data-item="${esc(b.item.id)}" title="Take off today" aria-label="Take “${esc(name)}” off today">${ICON.x}</button>`}
         </span></li>`;
     }
-    const { st } = r, ev = st.ev;
-    const title = ev ? esc(ev.title) : st.live ? 'Break, now' : 'Break', icon = ev ? ICON.calendar : ICON.cup;
-    const act = ev ? `<button class="icon-btn" data-act="evt-hide" data-v="${esc(ev.id)}" title="Hide for today" aria-label="Hide “${esc(ev.title)}” for today">${ICON.x}</button>`
-      : st.item ? `<button class="icon-btn" data-act="plan-remove" data-item="${esc(st.item.id)}" title="Remove break" aria-label="Remove this break">${ICON.x}</button>` : '';
-    return `<li class="prow fixed ${ev ? 'event' : 'break'}${st.live ? ' live' : ''}">
+    const { st } = r;
+    const title = st.live ? 'Break, now' : 'Break', icon = ICON.cup;
+    const act = st.item ? `<button class="icon-btn" data-act="plan-remove" data-item="${esc(st.item.id)}" title="Remove break" aria-label="Remove this break">${ICON.x}</button>` : '';
+    return `<li class="prow fixed break${st.live ? ' live' : ''}">
       <span class="prow-time">${st.live ? 'Now' : clockAt(r.s)}</span>
-      <div class="prow-body"><span class="prow-title">${icon}${title}</span><span class="prow-meta">${fmtMin(r.e - r.s)}${ev ? ' · from your calendar' : ''}</span></div>
+      <div class="prow-body"><span class="prow-title">${icon}${title}</span><span class="prow-meta">${fmtMin(r.e - r.s)}</span></div>
       <span class="prow-acts">${act}</span></li>`;
   }).join('');
 }
@@ -3546,7 +3247,6 @@ function planMenuHTML(lay) {
     ${item('open-hours', ICON.clock, 'Work hours')}
     ${gaps ? item('plan-tidy', ICON.up, 'Move tasks earlier') : ''}
     ${item('open-schedules', ICON.list, 'Schedules')}
-    ${Google.available() ? item('cal-open', ICON.calendar, calConnected() ? 'Update Google Calendar' : 'Show Google Calendar') : ''}
     ${item('plan-reset', ICON.trash, 'Clear today')}
   </div>`;
 }
@@ -3817,7 +3517,7 @@ function renderLayer(enter) {
   el.hidden = false;
   document.body.classList.add('locked');
   setBehind();
-  el.innerHTML = '<button class="scrim" data-act="close-layer" aria-label="Close" tabindex="-1"></button>' + (L.type === 'notes' ? notesHTML(enter) : L.type === 'debug' ? debugHTML(enter) : L.type === 'schedules' ? schedulesHTML(enter) : L.type === 'hours' ? hoursHTML(enter) : L.type === 'gcal' ? gtHTML(enter) : L.type === 'add' ? addHTML(enter) : L.type === 'look' ? lookHTML(enter) : L.type === 'record' ? recordHTML(rec, enter) : detailHTML(t, enter));
+  el.innerHTML = '<button class="scrim" data-act="close-layer" aria-label="Close" tabindex="-1"></button>' + (L.type === 'notes' ? notesHTML(enter) : L.type === 'debug' ? debugHTML(enter) : L.type === 'schedules' ? schedulesHTML(enter) : L.type === 'hours' ? hoursHTML(enter) : L.type === 'add' ? addHTML(enter) : L.type === 'look' ? lookHTML(enter) : L.type === 'record' ? recordHTML(rec, enter) : detailHTML(t, enter));
   autosizeAll(el);
   // Redrawing replaces what had focus, so it goes back to the same field, or else to the sheet itself.
   const sheet = el.querySelector('[role="dialog"]');
@@ -3989,7 +3689,6 @@ function lookHTML(enter) {
     ${setRow('Notifications', notifyWords, notify)}
     ${setRow('Pause when I’m away', 'Stops the timer when you haven’t used this window for a while.', setSelect('set-idle', 'idle', idleMin(), [[0, 'Off'], [5, 'After 5 min'], [10, 'After 10 min'], [15, 'After 15 min']]), 'set-idle')}
     ${idleMin() ? setRow('“Still working?” check-ins', n === 'on' ? 'Asks while you’re in another app.' : 'Needs notifications.', setSelect('set-check', 'check', checkMin(), [[0, 'Off'], [10, 'Every 10 min'], [15, 'Every 15 min'], [25, 'Every 25 min']]), 'set-check') : ''}
-    ${Google.available() ? `<h3 class="set-head">Connected apps</h3>${connectedHTML()}` : ''}
     <h3 class="set-head">Help</h3>
     ${setRow('Tour', 'A quick look at how Paced works.', '<button class="btn tonal" data-act="tour-start">Show me around</button>')}
     <h3 class="set-head">Account</h3>
@@ -4152,12 +3851,12 @@ function focusChartHTML(p, buckets, W, hours) {
     const x = PAD.l + i * slot + (slot - bw) / 2, v = min[i], tip = `${day ? label(b, i) : fmtFullDay(dateKey(new Date(b.s)))} · ${b.s > Date.now() ? 'still to come' : v >= 1 ? `${fmtMin(v)} focused` : 'no focus time'}`;
     return `${v >= 0.5 ? `<path d="${columnPath(x, y(v), bw, base)}" class="col"/>` : ''}
       <rect x="${(PAD.l + i * slot).toFixed(1)}" y="${PAD.t}" width="${slot.toFixed(1)}" height="${ph}" class="hit" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}"/>
-      ${i % every === 0 ? svgText(PAD.l + i * slot + (day ? 0 : slot / 2), H_CHART - 8, label(b, i)) : ''}
+      ${i % every === 0 ? svgText(PAD.l + i * slot + (day ? 0 : slot / 2), H_CHART - 8, label(b, i), 'middle', day ? 'ax' : dateKey(new Date(b.s)) === dateKey() ? 'ax today' : b.s > Date.now() ? 'ax future' : 'ax') : ''}
       ${i === best && v >= 1 ? valueLabel(PAD.l + i * slot + slot / 2, y(v) - 5, fmtMin(v), W) : ''}`;
   }).join('') + (day && items.length % every === 0 ? svgText(W - PAD.r, H_CHART - 8, hourName(hours[1] % 24)) : '');
   const rows = items.filter(b => b.sec >= 30).map((b, i) => `<tr><td>${esc(day ? hourName(new Date(b.s).getHours()) : fmtFullDay(dateKey(new Date(b.s))))}</td><td>${fmtMin(b.sec / 60)}</td></tr>`).join('');
   return `<section class="panel chart-card">
-    <h3>Focus time</h3>
+    <h3>Focus time <span class="muted">by day</span></h3>
     <svg class="chart" viewBox="0 0 ${W} ${H_CHART}" width="${W}" height="${H_CHART}" role="img" aria-label="Focus time ${day ? 'by hour' : 'by day'}">${g}${bars}</svg>
     <details class="chart-table"><summary>Show as a table</summary><table><thead><tr><th>${day ? 'Hour' : 'Day'}</th><th>Focused</th></tr></thead><tbody>${rows || '<tr><td colspan="2">Nothing yet</td></tr>'}</tbody></table></details>
   </section>`;
@@ -4170,20 +3869,22 @@ function perfHTML(W) {
   const latest = periodRange({ span: 'week', at: dateKey() }).s, oldest = Math.min(...events.map(e => e.at));
   const done = archivedTasks().filter(t => t.completedAt >= r.s && t.completedAt < r.e).length;
   // Pace is 100% when steps take what you guessed; 80% means they took a quarter longer.
-  const guess = cur.pace == null ? ['–', 'Time a few steps that have minutes to see this']
-    : Math.abs(cur.pace - 100) < 5 ? ['About right', 'Steps took about as long as you guessed']
-    : cur.pace < 100 ? [`+${Math.round(10000 / cur.pace - 100)}%`, 'Steps took longer than you guessed']
-    : [`−${Math.round(100 - 10000 / cur.pace)}%`, 'Steps took less time than you guessed'];
-  const tiles = [[cur.sec < 60 ? '0 min' : fmtMin(cur.sec / 60), 'Time focused'], [String(done), done === 1 ? 'Task done' : 'Tasks done'], [guess[0], guess[1]]];
+  const guess = cur.pace == null ? ['—', 'pace shows after a few timed steps']
+    : Math.abs(cur.pace - 100) < 5 ? ['On time', 'took what you guessed']
+    : cur.pace < 100 ? [`${Math.round(10000 / cur.pace - 100)}%`, 'slower than you guessed']
+    : [`${Math.round(100 - 10000 / cur.pace)}%`, 'faster than you guessed'];
+  const short = sec => { const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? `${h}h${m % 60 ? ` ${m % 60}m` : ''}` : `${m}m`; };
+  const tiles = [[short(cur.sec), 'Focused'], [String(done), done === 1 ? 'Task done' : 'Tasks done'], [guess[0], guess[1]]];
+  const dates = (() => { const md = k => keyDate(k).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); return `${md(r.start)} – ${md(addDays(r.start, 6))}`; })();
   return `<div class="perf-head">
-      <h2 class="section-head" aria-live="polite">${esc(periodName(p))}</h2>
+      <div class="perf-title"><h2 class="section-head" aria-live="polite">${esc(periodName(p))}</h2>${periodName(p) === dates ? '' : `<span class="perf-dates">${esc(dates)}</span>`}</div>
       <div class="perf-nav">
         <button class="icon-btn" data-act="perf-prev" aria-label="Previous week"${r.s <= oldest ? ' disabled' : ''}>${ICON.back}</button>
         <button class="icon-btn cal-next" data-act="perf-next" aria-label="Next week"${r.s >= latest ? ' disabled' : ''}>${ICON.back}</button>
       </div>
     </div>
-    <div class="stat-grid">${tiles.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
-    ${cur.sec >= 30 ? focusChartHTML(p, buckets, W, hours) : `<p class="help">${events.length ? 'No work this week.' : 'Your week shows up here after your first session.'}</p>`}
+    <div class="stat-strip">${tiles.map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+    ${cur.sec >= 30 ? focusChartHTML(p, buckets, W, hours) : `<p class="empty-line plan-empty">${events.length ? 'Nothing timed this week.' : 'Your week shows up here once you time some work.'}</p>`}
     <div class="chart-tip" role="tooltip" hidden></div>`;
 }
 // Only this part redraws when you change the day or week, so the page keeps its place. Charts fit the width there is.
@@ -4220,7 +3921,7 @@ function historyPageHTML() {
   return `${isWide() ? '<h1 class="page-title">History</h1>' : '<h1 class="vh">History</h1>'}
     <section class="perf" id="perf"></section>
     <h2 class="section-head">Past sessions</h2>
-    ${list.length ? [...days].map(([k, rs]) => `<h3 class="session-day">${esc(fmtDayShort(k))}</h3><ul class="sessions">${rs.map(sessionRowHTML).join('')}</ul>`).join('') : '<p class="help">Each time you stop working, the session shows up here.</p>'}
+    ${list.length ? [...days].map(([k, rs]) => `<h3 class="session-day">${esc(fmtDayShort(k))}</h3><ul class="sessions">${rs.map(sessionRowHTML).join('')}</ul>`).join('') : '<p class="empty-line plan-empty">After you use the timer, each stretch of work shows up here.</p>'}
     ${notes.length ? `<h2 class="section-head">Notes</h2>
     <p class="help">Thoughts you jotted while working.</p>
     <ul class="sessions">${notes.map(n => `<li class="note-row"><div><span>${esc(n.text)}</span><small>${esc(noteWhen(n))}</small></div>
@@ -5289,7 +4990,7 @@ function notesHTML(enter) {
 // What was on screen, in words, for a tester's note.
 function screenWords() {
   const m = state.meta, a = m.session?.active, L = state.layer;
-  if (L && L.type !== 'debug') return { detail: 'Task details', add: 'New task', notes: 'Notes', schedules: 'Schedules', hours: 'Work hours', gcal: 'Google Calendar', look: 'Settings', record: 'Session summary' }[L.type] || L.type;
+  if (L && L.type !== 'debug') return { detail: 'Task details', add: 'New task', notes: 'Notes', schedules: 'Schedules', hours: 'Work hours', look: 'Settings', record: 'Session summary' }[L.type] || L.type;
   if (state.focusOpen) {
     if (m.brk) return 'Timer: on a break';
     if (!a) return 'Timer: between steps';
@@ -6142,7 +5843,6 @@ function swapTask(taskId) {
 }
 
 function deleteSelected() {
-  if (daySel?.kind === 'evt') { hideEvent(daySel.ids[0]); return; }
   const p = dayPlan(), ids = daySel?.ids || [], breaks = daySel?.kind === 'brk';
   daySel = null;
   const what = ids.length === 1 ? (breaks ? 'Break deleted' : 'Removed from today') : `${ids.length} ${breaks ? 'breaks deleted' : 'tasks removed from today'}`;
@@ -6482,14 +6182,6 @@ document.addEventListener('click', e => {
     case 'add-cancel': state.draft = null; closeLayer(); break;
     case 'draft-split': state.draft.split = true; renderLayer(); $('#draft-step').focus(); break;
     case 'draft-unsplit': state.draft.split = false; renderLayer(); $('#new-min').focus(); break;
-    case 'gt-connect': connectGoogle(); break;
-    case 'gt-pick': gtPick(id); break;
-    case 'gt-all': gtPickList(id); break;
-    case 'gt-add': gtAdd(); break;
-    case 'cal-open': openCalendar(); break;
-    case 'cal-choose': openGoogle('gcal'); break;
-    case 'cal-off': turnOffCalendar(); break;
-    case 'cal-pick': pickEvent(id); break;
     case 'auth-switch': state.auth.mode = state.auth.mode === 'signup' ? 'signin' : 'signup'; render(); break;
     case 'auth-guest': Account.continueAsGuest(); render(); break;
     case 'auth-show': state.auth.mode = 'signin'; Account.showSignIn(); renderLayer(); render(); break;
@@ -6528,7 +6220,6 @@ document.addEventListener('click', e => {
     case 'open-task': openDetail(id); break;
     case 'close-edit': closeEditor(); break;
     case 'plan-menu': state.planMenu = !state.planMenu; render(); $(state.planMenu ? '#main .plan-menu .fmenu-item' : '#main [data-act="plan-menu"]')?.focus(); break;
-    case 'evt-hide': hideEvent(v); break;
     case 'plan-remove': {
       const p = dayPlan(), before = clone(p), item = p.items.find(i => i.id === b.dataset.item); if (!item) break;
       savePlan({ ...p, items: p.items.filter(i => i !== item) }); render();
@@ -6543,10 +6234,10 @@ document.addEventListener('click', e => {
     case 'msel-move': selApply(n => `Moved ${n} to ${listName(v || null)}`, ids => ids.forEach(x => { const t = state.tasks.get(x); t.listId = v || null; saveTask(t); })); break;
     case 'msel-done': selApply(n => `${n} completed`, ids => ids.forEach(completeTask)); break;
     case 'msel-del': selApply(n => `${n} deleted`, ids => ids.forEach(deleteTask)); break;
-    case 'list-pick': if (v && state.view === 'home' && (state.listId || '') === v && !state.listEdit) { state.listEdit = { id: v }; state.listMenu = false; render(); $('#list-name')?.select(); break; }
+    case 'list-pick': if (v && state.view === 'home' && (state.listId || '') === v && !state.listEdit) { state.listEdit = { id: v, at: b.closest('.side') ? 'side' : null }; state.listMenu = false; render(); nameCaret(); break; }
       if (state.view !== 'home') { closeEditor(true); state.view = 'home'; } setList(v); $(`#main [data-act="list-pick"][data-v="${v}"]`)?.focus(); break;
     case 'list-new': state.listEdit = { id: null }; state.listMenu = false; if (state.view !== 'home') { state.view = 'home'; } render(); $('#list-name')?.focus(); break;
-    case 'list-rename': { const id = v || state.listId; state.sideMenu = null; if (state.view !== 'home' || state.listId !== id) { closeEditor(true); state.view = 'home'; setList(id); } state.listEdit = { id }; state.listMenu = false; render(); $('#list-name')?.select(); break; }
+    case 'list-rename': { const id = v || state.listId, at = b.closest('.side') ? 'side' : null; state.sideMenu = null; if (state.view !== 'home' || state.listId !== id) { closeEditor(true); state.view = 'home'; setList(id); } state.listEdit = { id, at }; state.listMenu = false; render(); nameCaret(); break; }
     case 'side-list-menu': state.sideMenu = state.sideMenu === v ? null : v; state.listMenu = false; render(); $(state.sideMenu ? '.side-menu .fmenu-item' : `.side [data-act="side-list-menu"][data-v="${v}"]`)?.focus(); break;
     case 'list-menu': state.listMenu = !state.listMenu; render(); $(state.listMenu ? '#main .list-menu .fmenu-item' : '#main [data-act="list-menu"]')?.focus(); break;
     case 'tour-start': startTour(); break;
@@ -7229,7 +6920,6 @@ function tick() {
   dropFinishedStep();
   checkAway();
   trackUnseen(state.meta.session?.active, now);
-  tickCalendar();
   if (backWaiting) { backWaiting = false; backFromIdle(); }
   watchIdle();
   watchCheckIn();

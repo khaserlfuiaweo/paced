@@ -23,18 +23,17 @@ A to-do list that helps you work at a steady pace and balance work with free tim
 - A task of quick steps (all under 10 minutes, or with no minutes) runs as a **checklist**: one timer for the whole list, and you tick steps off as you go, in any order, with no stop after each one. Time's up comes once, when the list's time runs out. **One timer for the whole list** in a task's details turns this on or off for any task with two or more steps.
 - On a step of 45 minutes or more, the break asks once how far along you are (a quarter, half or three quarters). From that Paced works out how long the whole step will take at your pace and offers to plan that instead, so a long step doesn't surprise you at the end.
 - Between steps a one-minute clock runs, then the next step starts by itself, so nothing is left un-timed. When a task is finished and nothing is planned after it, Paced waits for you to choose, and the clock is how long until it reminds you.
-- **Today's plan** is a list on the **Today** tab: each timed task you add gets a start time, worked out from your work hours, breaks and calendar events, and the times update as the day goes. Drag a task to change the order, press ▶ to start it or × to take it off today. **Add a break** puts one after your next task. The **⋯** menu has Work hours, Schedules, Google Calendar and Clear today. Under the plan, **Add to today** lists your other timed tasks with a **+**.
-- On the timeline your tasks are soft blocks in your color from Settings, the running one is filled in, time you've already spent is gray, Google Calendar events are gray and breaks are green. A paler block has steps with no minutes yet.
+- **Today's plan** is a list on the **Today** tab: each timed task you add gets a start time, worked out from your work hours and breaks, and the times update as the day goes. Drag a task to change the order, press ▶ to start it or × to take it off today. **Add a break** puts one after your next task. The **⋯** menu has Work hours, Schedules and Clear today. Under the plan, **Add to today** lists your other timed tasks with a **+**.
+- On the timeline your tasks are soft blocks in your color from Settings, the running one is filled in, time you've already spent is gray and breaks are green. A paler block has steps with no minutes yet.
 - Click a task on the timeline to start it, remove it from today or put a different task there. Click a break to change its length, move it, add another, start it now or delete it. Backspace or Delete removes what's selected, and you can undo it. Drag the right edge of a task, or use the minute buttons in its menu, to save more or less time for it today. Its steps and timers stay as they are.
 - Drag across the timeline to select, so you can delete or change many at once. If you select both tasks and breaks, the menu lets you choose which to change. Drag along the hour labels to start anywhere, shift-click to add to what's selected, and drag across an empty stretch to block it off or add a break there.
-- **Google Calendar** under **Options** shows today's events as fixed blocks on the timeline, and tasks flow around them. Pick which calendars to use the first time, and press it again to update. All-day events, ones marked Free and ones you declined are left out. Click an event to hide it for today. While Paced is open, it warns you 5 minutes before an event. Paced can't update by itself, so press **Update calendar** when it appears each day, and Google may ask you to approve it again. **Settings** shows what's connected and turns it off. This works on the website only.
 - A task's steps show under it in the list, and in the timer's Steps list. Starting a different task while one is running sets the running step aside with its time kept, and a finished step in the timer's Steps list has **Go back**, which starts it again.
 - **Schedules** under **Options** saves today's hours, breaks and tasks under a name. Load one into today or any later day, and it's waiting when that day comes.
 - Drag **Add break** onto the timeline to plan one, or press it to add one after your next task. Tasks flow around it, and a break you planned comes before any Paced would suggest. When a task ends, the next one on the timeline starts by itself, and Paced alerts you when the first thing on it is due.
 - Coming back after 30 minutes or more away from a paused step, such as overnight, counts as your break, so Paced doesn't ask for another one.
 - While something is running, the bar at the bottom has **Stop**, so you can stop working without opening the timer.
 - It tells you when to take a break once you slow down, or to switch tasks when something is due soon.
-- Settings has up to four groups: Appearance (theme and color), Timer (sound, notifications, pausing when you're away, check-ins), Connected apps (Google Calendar, on the website) and Account (where your tasks are saved, and sign in).
+- Settings has four groups: Appearance (theme and color), Timer (sound, notifications, pausing when you're away, check-ins), Help (replay the tour) and Account (where your tasks are saved, and sign in). Paced doesn't connect to other apps; Google Calendar was removed on 2026-12-01.
 - Paced only shows a message when there's something to undo, or something went wrong.
 - Sound, notifications and the tab title reach you when you're not looking at Paced. Notifications need the page open in a desktop browser; on most phones you get sound and vibration only.
 - **Pop out timer** opens a small timer window that stays on top of your other apps, with the current step, the time left, and buttons to finish or pause. It turns red when you run over. It works in desktop Zen, Firefox and Chrome, opens only when you press the button, and closes with the Paced tab.
@@ -69,14 +68,6 @@ Sign-in and saving across devices use Firebase, on the website only.
 
 - `firebase-config.js` holds the project's settings. Set it to `null` to run the site without accounts.
 - `firestore.rules` holds the privacy rules. Each person can read and change only their own tasks.
-
-## Google on the website
-
-`PACED_GOOGLE_CLIENT_ID` in `firebase-config.js` turns on Google Tasks and Google Calendar. While it's `null`, both are hidden.
-
-The client ID comes from the `paced-5dbc5` project in the [Google Cloud console](https://console.cloud.google.com/). The project needs the Google Tasks API and Google Calendar API turned on, the `tasks.readonly` and `calendar.readonly` scopes on its sign-in screen, and a web client that allows `https://khaserlfuiaweo.github.io`. Firebase Authentication needs the same domain in its authorized domains.
-
-While the sign-in screen is in Testing, only the people added as test users can connect, up to 100, and they see an "unverified app" warning. Removing the warning for everyone takes Google's verification, which can take months. Publishing without verification lets anyone connect, but only 100 people ever can, and that limit can't be reset.
 
 ## Testers
 

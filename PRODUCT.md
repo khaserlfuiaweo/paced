@@ -25,14 +25,13 @@ Paced learns your real pace. It times your steps, then plans from how long thing
 ## Operating Context
 
 - Used mostly in a desktop browser (the owner uses Zen), with the page left open while working in other apps. Sound, notifications, the tab title and the pop-out timer reach people when they're not looking at Paced. Desktop notifications need the page open; on most phones Paced can only use sound and vibration.
-- The Today timeline holds tasks, breaks and Google Calendar events. Google Tasks import brings in assignments from elsewhere.
+- Today's plan holds tasks and breaks. Paced doesn't connect to other apps.
 - Sessions end with a summary, and History plus Your performance show focus time, pace and the times of day someone works best.
 
 ## Capabilities and Constraints
 
 - The whole app is one file, `paced.html`, with no framework or build step. `sh build-pages.sh` copies it to `index.html` for the GitHub Pages site. It also runs opened as a local file, or as a Claude artifact.
 - Tasks are saved in the browser, in the person's Claude account when it runs as an artifact, or in Firebase when they sign in on the website. `firestore.rules` means each person can only read and change their own data.
-- Google Tasks and Google Calendar are read-only, website-only, and still in Google's Testing mode. Publishing the app has a lifetime cap of 100 users, so it stays in Testing until the feature set settles.
 - Terms used in the app: Next up, Today timeline, Work hours, Quick tasks, checklist, steps, templates, Repeat, Schedules, Notes, Pop out timer, Your performance, History.
 - Minutes are always optional. A task with no minutes counts up, and starting never begins with a question.
 

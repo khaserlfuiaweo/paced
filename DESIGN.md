@@ -206,7 +206,7 @@ Settings offers an accent (`COLORS` map, default **Teal**): Teal, Ink, Blue, Pur
 - **Stop Red** (`stop`, `stop-soft`): errors and destructive actions only. Never for running over or breaks.
 
 ### Neutral
-- **Page**: the background. **Sheet**: the task being edited, menus, sheets, panels. **Shade**: hover fills, counts, past time and calendar events on the timeline. **Muted**: grey lines, hints, hour labels. **Rule**: hairlines between rows and around the timeline. **Pencil**: empty checkbox rings, grip dots.
+- **Page**: the background. **Sheet**: the task being edited, menus, sheets, panels. **Shade**: hover fills, counts, past time on the timeline. **Muted**: grey lines, hints, hour labels. **Rule**: hairlines between rows and around the timeline. **Pencil**: empty checkbox rings, grip dots.
 
 The `now`, `hl-*` and `margin` tokens in the front matter are left from the notebook look and aren't used on the main screens.
 
@@ -252,6 +252,9 @@ For using Paced as a to-do list, where the timer gets forgotten. All inline and 
 - **About how long did it take?** When a timed task is ticked off and the timer never recorded any of it, the "Task completed" toast asks instead, with chips around the planned minutes (the planned one filled). A pick logs a `done` event with `told: true, rough: true`, which counts toward pace, worked time and the today ring. Ignoring it (12 s) or ✕ logs nothing; Undo still works.
 - **Break suggestion** (same spot): 3+ things ticked off in the last hour, the first 55+ minutes ago, no break since. **Take a break** starts a 5-minute break that, when over, returns you to your list (`brk.free`), no "pick what's next" clock. **Not now** waits an hour.
 
+### History (2026-12-01)
+The week's name with its dates under it ("This week", "Nov 30 – Dec 6") and ← → on the right. Then one card split in three: **Focused** (short form, "3h 15m"), **Tasks done**, and pace as a number over plain words ("25%" / "slower than you guessed", "On time", or "—" until a few steps are timed). Then the Focus time card: today's day label bold in your color, days still to come faded, and a "Show as a table" link with a small chevron. Past sessions sit in one card with hairlines, under muted day headings. Empty states are dashed boxes. All cards use 1px lines.
+
 ### First-open tour (2026-12-01)
 The owner wanted the "Here's how Paced works" card gone and a step-by-step guide instead, like a new app gives. Someone new with an empty list gets a six-step tour once (`TOUR`, `renderTour`, `meta.tourSeen`): a welcome card in the middle, then a spotlight (the page dimmed, a white and accent ring around the real control) with a small card beside or under it, for the add box (adding, then minutes, ▶ and steps), Today, lists and Settings. It points at the sidebar on computers and at the header tabs and list chips on phones. The page dims at 58%; the card has a small arrow on its edge pointing at the lit control (beside it for sidebar rows, under or over it otherwise, lined up with the left edge of wide things like the add box), and progress dots instead of "2 of 6". The welcome card is centered with the logo. Next, Back, Skip; arrow keys and Escape work, and the keyboard stays in the card. Settings → Help → Tour replays it. The empty list now just says "No tasks yet. Add one above."
 
@@ -259,7 +262,7 @@ The owner wanted the "Here's how Paced works" card gone and a step-by-step guide
 No sidebar, so it centers in the whole window (`body.auth-screen`). A full-width rail band holds the white logo, the title and one line under it; a single 440px card with the fields overlaps the band's bottom edge; the links to create an account or continue without one sit centered under it.
 
 ### Editing names in place
-Anything you named can be renamed by clicking the name itself (2026-12-01, the owner couldn't find Rename under ⋯). A list's title on a computer is a button with a faint pencil; clicking it, or clicking the list you're already on in the sidebar or its chip on a phone, turns the name into a field in place. Enter or clicking away saves, Escape cancels. Rename list stays in the ⋯ menu too. Under the title, a muted count ("2 tasks").
+Anything you named can be renamed by clicking the name itself (2026-12-01, the owner couldn't find Rename under ⋯). A list's title on a computer is a button with a faint pencil; clicking it, or clicking the list you're already on in the sidebar or its chip on a phone, turns the name into a field in place. The field opens **where you started**: from the sidebar (its ⋯ → Rename, or clicking the list you're on) the sidebar row itself becomes the field, keeping its icon so the name stays lined up; from the title, the title does. Fields open with the cursor after the name (not the whole name selected), with a calm 1px accent edge and soft glow on the page, or a light inset ring on the teal sidebar. Enter or clicking away saves, Escape cancels. Rename list stays in the ⋯ menu too. Under the title, a muted count ("2 tasks").
 
 Deleting a list (2026-12-01, the owner couldn't find it) is reachable three ways: the red **Delete list** button beside the name while renaming (a red trash icon on phones, where ⋯ and Select step aside while the field is open); a **⋯ on each list in the sidebar** (shown on hover, on the chosen list, or by right-clicking the row) with Rename and Delete; and the ⋯ by the title. Deleting takes the list's tasks with it and always offers Undo. Deleting a list you're not on keeps you where you are.
 
@@ -297,7 +300,7 @@ A sheet-coloured floating bar at the bottom (16px corners, hairline and lift) wi
 Fold buttons with a chevron at the end of the list. Completed rows have a filled check (press to put back) and a struck-through name; opening one shows Save as template, Put back and Delete for good.
 
 ### Today's plan
-Replaced the horizontal timeline on 2026-11-30, which the owner found confusing and out of place. It's a card of rows like the task list: a 72px start-time column (tabular, muted; "Now" in accent on the running row, which gets an accent-soft fill), the name with a muted length line, then ▶ and ×. Breaks are green with a cup icon, calendar events grey with a calendar icon; neither can be dragged. Tasks reorder by drag with the same compact tag and blue drop line as the task list. Header: "Today's plan", a muted summary, an outlined Add a break button and a ⋯ menu.
+Replaced the horizontal timeline on 2026-11-30, which the owner found confusing and out of place. It's a card of rows like the task list: a 72px start-time column (tabular, muted; "Now" in accent on the running row, which gets an accent-soft fill), the name with a muted length line, then ▶ and ×. Breaks are green with a cup icon and can't be dragged. Tasks reorder by drag with the same compact tag and blue drop line as the task list. Header: "Today's plan", a muted summary, an outlined Add a break button and a ⋯ menu.
 
 ### Settings
 Four groups (Appearance, Timer, Tasks, Account), each a list of rows: a label and one short muted line on the left, the control on the right (segmented control, swatches, switch, select or a tonal button).
