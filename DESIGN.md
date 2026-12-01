@@ -261,20 +261,8 @@ The owner wanted the "Here's how Paced works" card gone and a step-by-step guide
 ### Sign-in screen (2026-12-01)
 No sidebar, so it centers in the whole window (`body.auth-screen`). A full-width rail band holds the white logo, the title and one line under it; a single 440px card with the fields overlaps the band's bottom edge; the links to create an account or continue without one sit centered under it.
 
-### Editing names in place
-Anything you named can be renamed by clicking the name itself (2026-12-01, the owner couldn't find Rename under ⋯). A list's title on a computer is a button with a faint pencil; clicking it, or clicking the list you're already on in the sidebar or its chip on a phone, turns the name into a field in place. The field opens **where you started**: from the sidebar (its ⋯ → Rename, or clicking the list you're on) the sidebar row itself becomes the field, keeping its icon so the name stays lined up; from the title, the title does. Fields open with the cursor after the name (not the whole name selected), with a calm 1px accent edge and soft glow on the page, or a light inset ring on the teal sidebar. Enter or clicking away saves, Escape cancels. Rename list stays in the ⋯ menu too. Under the title, a muted count ("2 tasks").
-
-Deleting a list (2026-12-01, the owner couldn't find it) is reachable three ways: the red **Delete list** button beside the name while renaming (a red trash icon on phones, where ⋯ and Select step aside while the field is open); a **⋯ on each list in the sidebar** (shown on hover, on the chosen list, or by right-clicking the row) with Rename and Delete; and the ⋯ by the title. Deleting takes the list's tasks with it and always offers Undo. Deleting a list you're not on keeps you where you are.
-
-## Elevation & Depth
-
-The page is flat. The task being edited is a sheet-coloured card with the soft shadow, and so is the Next up card. Sheets, menus (the timeline's and the timer's ⋯), the running bar and drag ghosts float above.
-
-## Shapes
-
-Rounded-square checkboxes (20px, 6px corners; 18px for steps), round icon buttons (36 to 40px), 10px buttons, pill chips (999px), 10px rows on hover, 12px cards, 6px timeline blocks with a 3px left edge, 22px sheets.
-
-## Components
+### Renaming and deleting lists
+One way, everywhere (2026-12-01, the owner wanted it consistent): the **⋯ menu**, with Rename list and Delete list. On a computer there's a ⋯ by the list's title and one on each list in the sidebar (shown on hover and on the chosen list; right-click opens it too); on a phone, the ⋯ beside the list chips. Rename opens the field where that ⋯ is: the title, the sidebar row, or the chip. The field opens with the cursor after the name, a calm 1px accent edge and soft glow on the page, or a light inset ring on the teal sidebar. Enter or clicking away saves, Escape cancels. No pencil, no click-the-name, no Delete beside the field. Under the title, a muted count ("2 tasks"). Deleting takes the list's tasks with it and always offers Undo; deleting a list you're not on keeps you where you are.
 
 ### Add a task (the main element)
 The owner said on 2026-11-30 that Add a task should clearly be the main thing on the screen. It is an outlined box: sheet fill, 1.5px rule border, 10px corners, about 54px tall, with a filled 32px accent **+** button on the left that submits (or focuses the box when empty), and the placeholder "Add a task" in muted text. Hover tints the border, focus turns it accent with a soft ring. It's focused when My tasks opens on a computer. The hint under it shows what was understood. "Do all quick tasks" is a small right-aligned text button below it, so nothing competes with the box.

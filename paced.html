@@ -607,10 +607,6 @@ body.wide .next > .page-title { margin-bottom: 16px; }
 /* The list page: the name (click to rename), a count under it, then room before the add box and the tasks */
 .list-head { min-width: 0; display: grid; gap: 2px; }
 .list-sum { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
-.title-btn { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin: 0 0 0 -8px; padding: 2px 8px; border: none; border-radius: var(--r-md); background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; }
-.title-btn svg { flex: none; width: 18px; height: 18px; color: var(--pencil); opacity: .7; transition: opacity .15s, color .15s; }
-.title-btn:hover { background: var(--surface-2); }
-.title-btn:hover svg, .title-btn:focus-visible svg { opacity: 1; color: var(--accent); }
 .title-form { min-width: 0; }
 .title-input { width: min(100%, 520px); margin: 0 0 0 -9px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 700 var(--fs-xl)/1.2 var(--font-display); letter-spacing: -.015em; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); outline: none; }
 body.wide .app { padding-top: 40px; }
@@ -636,10 +632,8 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .title-form { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .title-form .title-input { flex: 1 1 260px; }
 .list-chips .list-form { display: inline-flex; align-items: center; gap: 2px; }
-.list-del { width: 32px; height: 32px; color: var(--stop); }
 /* While a list's name is being edited on a phone, ⋯ and Select step aside so the field and its Delete fit */
 .list-bar:has(.list-chips .list-form) .list-tools { display: none; }
-.list-del:hover:not(:disabled) { background: var(--stop-soft); color: var(--stop); }
 .empty, .next-card, .quick-add { border-width: 1px; }
 @media (min-width: 1400px) {
   .mini-in { max-width: 760px; }
@@ -3012,7 +3006,7 @@ const TOUR = [
   { title: 'Add a task', text: 'Type a task and press Enter. To give it a due date, add a day, like “call mom fri”.', at: ['#quick-add'] },
   { title: 'Time a task', text: 'Add minutes, like “essay 45m”. Then press ▶ to start the timer, and Paced tells you when to take a break.', at: ['#quick-add'] },
   { title: 'Plan your day', text: 'Today shows your timed tasks in order, with start times and breaks.', at: ['.side [data-act="show-today"]', '.topbar [data-act="show-today"]'] },
-  { title: 'Make lists', text: 'Keep school, work and home apart. Click a list’s name to rename it.', at: ['.side .side-new', '#main [data-act="list-new"]'] },
+  { title: 'Make lists', text: 'Keep school, work and home apart. Use the ⋯ next to a list to rename or delete it.', at: ['.side .side-new', '#main [data-act="list-new"]'] },
   { title: 'Settings', text: 'Change the color and theme. You can watch this tour again from here.', at: ['.side [data-act="open-look"]', '.topbar [data-act="open-look"]'] }
 ];
 let tourChecked = false;
@@ -3090,7 +3084,7 @@ function sideHTML() {
       <button class="fmenu-item" role="menuitem" data-act="list-rename" data-v="${id}">${ICON.edit}<span>Rename list</span></button>
       <button class="fmenu-item danger-item" role="menuitem" data-act="list-delete" data-v="${id}">${ICON.trash}<span>Delete list</span></button></div>` : '';
   const item = (id, name) => id && edit?.id === id && edit.at === 'side' ? `<div class="side-item editing">${ICON.list}${form}</div>` : !id ? list(id, name) : `<div class="side-item${state.sideMenu === id ? ' open' : ''}">${list(id, name)}<button class="icon-btn side-more" data-act="side-list-menu" data-v="${id}" title="List options" aria-label="Options for ${esc(name)}" aria-haspopup="menu" aria-expanded="${state.sideMenu === id}">${ICON.more}</button>${sideMenu(id)}</div>`;
-  const list = (id, name) => `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}"${id ? ' title="Double-click to rename"' : ''}>${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
+  const list = (id, name) => `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
   return `<div class="side-in">
     <div class="brand side-brand">${ICON.mark}<span class="brand-name">Paced</span></div>
     ${todayRingHTML(false)}
@@ -3119,8 +3113,8 @@ function listBarHTML() {
   const n = shownTasks().length, sum = n ? `<p class="list-sum">${n} ${n === 1 ? 'task' : 'tasks'}</p>` : '';
   // A list you made is renamed by clicking its name, which turns into the field right there.
   const title = !cur ? `<h1 class="page-title">${esc(listName(cur))}</h1>`
-    : edit?.id === cur && edit.at !== 'side' ? `<form class="list-form title-form" id="list-form"><input id="list-name" class="title-input" maxlength="40" placeholder="List name" value="${esc(listName(cur))}" autocomplete="off" aria-label="New name for the list"><button type="button" class="btn danger" data-act="list-delete" data-v="${cur}" title="Delete this list" aria-label="Delete this list">${ICON.trash}Delete list</button></form>`
-    : `<h1 class="page-title"><button class="title-btn" data-act="list-rename" title="Rename this list">${esc(listName(cur))}${ICON.edit}</button></h1>`;
+    : edit?.id === cur && edit.at !== 'side' ? `<form class="list-form title-form" id="list-form"><input id="list-name" class="title-input" maxlength="40" placeholder="List name" value="${esc(listName(cur))}" autocomplete="off" aria-label="New name for the list"></form>`
+    : `<h1 class="page-title">${esc(listName(cur))}</h1>`; // rename and delete live in the ⋯ menu, the one way to change a list
   if (isWide()) return `<div class="list-bar">
     <div class="list-head">${title}${sum}</div>
     <div class="list-tools">
@@ -3131,8 +3125,8 @@ function listBarHTML() {
     </div>
   </div>`;
   const count = id => activeTasks().filter(t => listOf(t) === id).length;
-  const chip = (id, name) => `<button class="list-chip${cur === id ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}"${id && cur === id ? ' title="Tap again to rename"' : ''}>${esc(name)}<span class="list-count">${count(id)}</span></button>`;
-  const form = `<form class="list-form" id="list-form"><input id="list-name" class="text-input" maxlength="40" placeholder="List name" value="${esc(edit?.id ? listName(edit.id) : '')}" autocomplete="off" aria-label="${edit?.id ? 'New name for the list' : 'Name of the new list'}">${edit?.id ? `<button type="button" class="icon-btn list-del" data-act="list-delete" data-v="${edit.id}" title="Delete this list" aria-label="Delete this list">${ICON.trash}</button>` : ''}</form>`;
+  const chip = (id, name) => `<button class="list-chip${cur === id ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${esc(name)}<span class="list-count">${count(id)}</span></button>`;
+  const form = `<form class="list-form" id="list-form"><input id="list-name" class="text-input" maxlength="40" placeholder="List name" value="${esc(edit?.id ? listName(edit.id) : '')}" autocomplete="off" aria-label="${edit?.id ? 'New name for the list' : 'Name of the new list'}"></form>`;
   const menu = state.listMenu && cur ? `<div class="fmenu list-menu" role="menu" aria-label="List options">
       <button class="fmenu-item" role="menuitem" data-act="list-rename">${ICON.edit}<span>Rename list</span></button>
       <button class="fmenu-item" role="menuitem" data-act="list-delete">${ICON.trash}<span>Delete list</span></button></div>` : '';
@@ -6232,8 +6226,7 @@ document.addEventListener('click', e => {
     case 'msel-move': selApply(n => `Moved ${n} to ${listName(v || null)}`, ids => ids.forEach(x => { const t = state.tasks.get(x); t.listId = v || null; saveTask(t); })); break;
     case 'msel-done': selApply(n => `${n} completed`, ids => ids.forEach(completeTask)); break;
     case 'msel-del': selApply(n => `${n} deleted`, ids => ids.forEach(deleteTask)); break;
-    case 'list-pick': if (v && state.view === 'home' && (state.listId || '') === v && !state.listEdit) { state.listEdit = { id: v, at: b.closest('.side') ? 'side' : null }; state.listMenu = false; render(); nameCaret(); break; }
-      if (state.view !== 'home') { closeEditor(true); state.view = 'home'; } setList(v); $(`#main [data-act="list-pick"][data-v="${v}"]`)?.focus(); break;
+    case 'list-pick': if (state.view !== 'home') { closeEditor(true); state.view = 'home'; } setList(v); $(`#main [data-act="list-pick"][data-v="${v}"]`)?.focus(); break;
     case 'list-new': state.listEdit = { id: null }; state.listMenu = false; if (state.view !== 'home') { state.view = 'home'; } render(); $('#list-name')?.focus(); break;
     case 'list-rename': { const id = v || state.listId, at = b.closest('.side') ? 'side' : null; state.sideMenu = null; if (state.view !== 'home' || state.listId !== id) { closeEditor(true); state.view = 'home'; setList(id); } state.listEdit = { id, at }; state.listMenu = false; render(); nameCaret(); break; }
     case 'side-list-menu': state.sideMenu = state.sideMenu === v ? null : v; state.listMenu = false; render(); $(state.sideMenu ? '.side-menu .fmenu-item' : `.side [data-act="side-list-menu"][data-v="${v}"]`)?.focus(); break;
