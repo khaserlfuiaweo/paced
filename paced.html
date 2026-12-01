@@ -331,8 +331,6 @@ body.reordering .list-chip:not(.on) { border-style: dashed; border-color: var(--
 .empty-line { margin: 16px 0 0; text-align: center; color: var(--muted); font-size: var(--fs-sm); }
 .empty h2 { font: 700 var(--fs-lg)/1.2 var(--font-display); margin: 0; }
 .empty p { margin: 0; color: var(--muted); max-width: 52ch; }
-.how-list { margin: 0 0 6px; padding-left: 22px; display: grid; gap: 6px; max-width: 52ch; }
-.how-list li::marker { font-weight: 700; color: var(--accent); }
 .loading { display: flex; align-items: center; gap: 10px; color: var(--muted); padding: 48px 0; }
 .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 1.2s ease-in-out infinite; flex: none; }
 @keyframes pulse { 50% { opacity: .3; transform: scale(.7); } }
@@ -1051,6 +1049,27 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .swatch.on { color: var(--ink); font-weight: 700; }
 .swatch.on i { outline: 3px solid var(--ink); outline-offset: 2px; }
 
+/* The tour: a dimmed page with a spotlight on the real control, and a small card next to it */
+.tour { position: fixed; inset: 0; z-index: 60; }
+.tour-spot { position: fixed; z-index: 0; border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent), 0 0 0 100vmax rgba(8, 18, 16, .58); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
+.tour-card { position: fixed; z-index: 1; width: min(340px, calc(100vw - 24px)); display: grid; gap: 8px; padding: 20px; background: var(--surface); color: var(--ink); border-radius: var(--r-lg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), 0 16px 40px rgba(0, 0, 0, .25); }
+.tour-card.mid { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.tour-card[data-side]:not([data-side=""])::before { content: ""; position: absolute; width: 14px; height: 14px; background: var(--surface); transform: rotate(45deg); border-radius: 3px; }
+.tour-card[data-side="below"]::before { top: -6px; left: calc(var(--arrow) - 7px); }
+.tour-card[data-side="above"]::before { bottom: -6px; left: calc(var(--arrow) - 7px); }
+.tour-card[data-side="right"]::before { left: -6px; top: calc(var(--arrow) - 7px); }
+.tour-card.mid { width: min(380px, calc(100vw - 24px)); padding: 28px 24px 20px; text-align: center; justify-items: center; }
+.tour-card.mid .tour-acts { width: 100%; }
+.tour-mark { margin-bottom: 4px; color: var(--accent); }
+.tour-mark svg { width: 44px; height: 44px; }
+.tour-dots { display: flex; gap: 6px; margin-top: 6px; }
+.tour-dots i { width: 6px; height: 6px; border-radius: 999px; background: var(--line); transition: width .2s, background .2s; }
+.tour-dots i.past { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.tour-dots i.on { width: 18px; background: var(--accent); }
+.tour-card h2 { margin: 0; font: 700 var(--fs-lg)/1.25 var(--font-display); }
+.tour-card p { margin: 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
+.tour-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.tour-btns { display: flex; gap: 6px; }
 /* Sign-in: Paced's color band with the logo and title, and one narrow card overlapping its edge, all centered */
 body.auth-screen .app, body.wide.auth-screen .app { max-width: 440px; margin: 0 auto; padding-top: 0; }
 .auth-band { display: grid; justify-items: center; gap: 6px; padding: calc(48px + env(safe-area-inset-top, 0px)) 0 76px; text-align: center; color: var(--rail-ink); position: relative; isolation: isolate; }
@@ -1113,6 +1132,7 @@ body.has-mini .toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 <div class="focus" id="focus" hidden></div>
 <div class="layer" id="layer" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="tour" id="tour" hidden></div>
 <script>
 'use strict';
 
@@ -2028,6 +2048,7 @@ function render() {
   showPip();
   paintClock();
   leaveFocus();
+  renderTour();
 }
 
 function renderMain() {
@@ -2632,7 +2653,7 @@ function homeHTML() {
   ${quickHTML()}
   ${q ? `<div class="quick-run"><button class="btn text" data-act="start-quick" title="Run these on one timer and tick each off as you go: ${esc(q.map(t => t.title).join(', '))}">${ICON.play}Do all quick tasks <span class="muted-in">· ${q.length} · ${fmtMin(q.reduce((n, t) => n + quickLeft(t), 0))}</span></button></div>` : ''}
   ${list.length ? `<ul class="tasks my-tasks" aria-label="My tasks. Drag a task, or press Alt and an arrow key, to move it.">${list.map(t => taskHTML(t, lay)).join('')}</ul>`
-    : guideHTML() || `<p class="empty-line">No tasks${userLists().length ? ` in ${esc(listName(state.listId))}` : ''} yet.</p>`}
+    : `<p class="empty-line">No tasks${userLists().length ? ` in ${esc(listName(state.listId))}` : ''} yet. Add one above.</p>`}
   ${doneHTML()}
   `;
 }
@@ -3233,18 +3254,80 @@ function editorHTML(t) {
 
 /* ----- Completed, and your templates, folded away at the end of the list ----- */
 // The how-it-works box shows only to someone brand new: once there's been a task, it never comes back.
-function guideHTML() {
-  if (state.tasks.size) { if (!state.meta.guideSeen) { state.meta.guideSeen = true; saveMeta(); } return ''; }
-  if (state.meta.guideSeen) return '';
-  return `<section class="empty">
-    <h2>Here’s how Paced works</h2>
-    <ol class="how-list">
-      <li>Type a task in the box above and press Enter. Add a day if you like, like “call mom fri”.</li>
-      <li>Give it minutes, like “essay 45m”, to time it. Press ▶ and Paced tells you when it’s time for a break.</li>
-      <li>Add steps after a colon, like “essay 45m: outline, draft, edit”. Click a task to change it.</li>
-    </ol>
-  </section>`;
+/* ----- The tour: on first open, Paced points at the real parts of the screen one at a time ----- */
+// Each step names what to point at, on a computer first and then on a phone; a step with nothing to point at sits in the middle.
+const TOUR = [
+  { title: 'Welcome to Paced', text: 'A to-do list that times your work and tells you when to take a break. Here’s a quick look around.' },
+  { title: 'Add a task', text: 'Type it here and press Enter. Add a day to set when it’s due, like “call mom fri”.', at: ['#quick-add'] },
+  { title: 'Time it, if you like', text: 'Add minutes, like “essay 45m”, and the task gets a ▶. Press it and Paced runs the timer and tells you when to take a break. Steps go after a colon: “essay 45m: outline, draft”.', at: ['#quick-add'] },
+  { title: 'Plan your day', text: 'Today lines up your timed tasks with start times, around your breaks.', at: ['.side [data-act="show-today"]', '.topbar [data-act="show-today"]'] },
+  { title: 'Keep things apart with lists', text: 'Make a list for school, work or home. Click a list’s name to rename or delete it.', at: ['.side .side-new', '#main [data-act="list-new"]'] },
+  { title: 'Settings', text: 'Change the color and theme here, and replay this tour any time.', at: ['.side [data-act="open-look"]', '.topbar [data-act="open-look"]'] }
+];
+let tourChecked = false;
+const tourTarget = () => (TOUR[state.tour]?.at || []).map(q => $(q)).find(n => n && n.getClientRects().length) || null;
+function renderTour() {
+  const el = $('#tour');
+  // Someone new, with nothing on their list yet, gets the tour once.
+  if (!tourChecked && state.ready && Store.mode !== 'signin') {
+    tourChecked = true;
+    if (!state.meta.tourSeen && !state.meta.guideSeen && !state.tasks.size) state.tour = 0;
+  }
+  if (state.tour == null || !state.ready || Store.mode === 'signin' || state.focusOpen || state.layer) { el.hidden = true; el.innerHTML = ''; return; }
+  const i = state.tour, st = TOUR[i], last = i === TOUR.length - 1;
+  el.hidden = false;
+  el.innerHTML = `<div class="tour-spot"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
+    ${i ? '' : `<div class="tour-mark">${ICON.mark}</div>`}
+    <h2 id="tour-title">${st.title}</h2><p id="tour-text">${st.text}</p>
+    <div class="tour-dots" aria-label="Step ${i + 1} of ${TOUR.length}">${TOUR.map((_, j) => `<i class="${j === i ? 'on' : j < i ? 'past' : ''}"></i>`).join('')}</div>
+    <div class="tour-acts"><button class="link small" data-act="tour-skip">${i ? 'Skip tour' : 'Not now'}</button>
+      <span class="tour-btns">${i ? '<button class="btn text" data-act="tour-back">Back</button>' : ''}<button class="btn primary" data-act="tour-next">${last ? 'Done' : i ? 'Next' : 'Show me around'}</button></span></div>
+  </div>`;
+  placeTour();
+  el.querySelector('[data-act="tour-next"]').focus({ preventScroll: true });
 }
+// The spotlight sits over the real thing; the card goes beside it in the sidebar, or else under it (above it near the bottom).
+function placeTour() {
+  const el = $('#tour');
+  if (el.hidden) return;
+  const spot = el.querySelector('.tour-spot'), card = el.querySelector('.tour-card'), t = tourTarget();
+  if (!t) { spot.style.cssText = 'left:50%;top:50%;width:0;height:0'; card.classList.add('mid'); card.style.cssText = ''; card.dataset.side = ''; return; }
+  card.classList.remove('mid');
+  t.scrollIntoView({ block: 'nearest' });
+  const r = t.getBoundingClientRect(), pad = 6, gap = 12, cw = card.offsetWidth, ch = card.offsetHeight, vw = innerWidth, vh = innerHeight;
+  spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
+  // A small arrow on the card's edge points at the middle of what's lit up.
+  let left, top, side, arrow;
+  if (r.width < vw / 3 && r.right + pad + gap + cw <= vw - 12) {
+    side = 'right'; left = r.right + pad + gap; top = clamp(r.top + r.height / 2 - ch / 2, 12, vh - ch - 12);
+    arrow = clamp(r.top + r.height / 2 - top, 20, ch - 20);
+  } else {
+    left = clamp(r.width > cw ? r.left : r.left + r.width / 2 - cw / 2, 12, vw - cw - 12); // wide things: line up with their left edge
+    side = r.bottom + pad + gap + ch <= vh - 12 ? 'below' : 'above';
+    top = side === 'below' ? r.bottom + pad + gap : Math.max(12, r.top - pad - gap - ch);
+    arrow = clamp((r.width > cw ? r.left + 28 : r.left + r.width / 2) - left, 20, cw - 20);
+  }
+  card.dataset.side = side;
+  card.style.cssText = `left:${left}px;top:${top}px;--arrow:${arrow}px`;
+}
+function tourGo(d) {
+  const i = state.tour + d;
+  if (i >= TOUR.length) return endTour();
+  state.tour = Math.max(0, i); renderTour();
+}
+function endTour() {
+  state.tour = null; state.meta.tourSeen = true; state.meta.guideSeen = true; saveMeta();
+  renderTour();
+  $('#quick-add .text-input')?.focus();
+}
+function startTour() {
+  if (state.layer) closeLayer();
+  if (state.focusOpen) { state.focusOpen = false; }
+  closeEditor(true); state.sel = null; state.view = 'home';
+  render(); state.tour = 0; renderTour();
+}
+window.addEventListener('resize', placeTour);
+window.addEventListener('scroll', placeTour, { passive: true });
 function sideHTML() {
   const v = state.view, ls = userLists(), cur = state.listId || null, edit = state.listEdit;
   const count = id => activeTasks().filter(t => listOf(t) === id).length;
@@ -3280,7 +3363,7 @@ function renderSide() {
 }
 function listBarHTML() {
   const ls = userLists(), cur = state.listId || null, edit = state.listEdit;
-  const n = shownTasks().length, sum = `<p class="list-sum">${n ? `${n} ${n === 1 ? 'task' : 'tasks'}` : 'No tasks yet'}</p>`;
+  const n = shownTasks().length, sum = n ? `<p class="list-sum">${n} ${n === 1 ? 'task' : 'tasks'}</p>` : '';
   // A list you made is renamed by clicking its name, which turns into the field right there.
   const title = !cur ? `<h1 class="page-title">${esc(listName(cur))}</h1>`
     : edit?.id === cur ? `<form class="list-form title-form" id="list-form"><input id="list-name" class="title-input" maxlength="40" placeholder="List name" value="${esc(listName(cur))}" autocomplete="off" aria-label="New name for the list"><button type="button" class="btn danger" data-act="list-delete" data-v="${cur}" title="Delete this list" aria-label="Delete this list">${ICON.trash}Delete list</button></form>`
@@ -3852,6 +3935,8 @@ function lookHTML(enter) {
     ${setRow('Pause when I’m away', 'Stops the timer when you haven’t used this window for a while.', setSelect('set-idle', 'idle', idleMin(), [[0, 'Off'], [5, 'After 5 min'], [10, 'After 10 min'], [15, 'After 15 min']]), 'set-idle')}
     ${idleMin() ? setRow('“Still working?” check-ins', n === 'on' ? 'Asks while you’re in another app.' : 'Needs notifications.', setSelect('set-check', 'check', checkMin(), [[0, 'Off'], [10, 'Every 10 min'], [15, 'Every 15 min'], [25, 'Every 25 min']]), 'set-check') : ''}
     ${Google.available() ? `<h3 class="set-head">Connected apps</h3>${connectedHTML()}` : ''}
+    <h3 class="set-head">Help</h3>
+    ${setRow('Tour', 'A quick look at how Paced works.', '<button class="btn tonal" data-act="tour-start">Show me around</button>')}
     <h3 class="set-head">Account</h3>
     ${setRow(Store.mode === 'cloud' ? 'Saved to your account' : 'Saved in this browser', Account.user ? esc(Account.user.email) : Account.fb ? 'Sign in to use Paced on other devices.' : '', account)}
   </section>`;
@@ -6279,6 +6364,11 @@ document.addEventListener('touchmove', e => { if (rowDrag?.live) e.preventDefaul
 document.addEventListener('click', e => {
   if (e.target.closest('.toast-act')) { const f = toastAction; hideToast(); if (f) f(); return; }
   if (e.target.closest('.toast-x')) { const f = toastClose; hideToast(); if (f) f(); return; }
+  if (e.target.closest('#tour')) {
+    const a = e.target.closest('[data-act]')?.dataset.act;
+    if (a === 'tour-next') tourGo(1); else if (a === 'tour-back') tourGo(-1); else if (a === 'tour-skip') endTour();
+    return; // the rest of the page waits until the tour is over
+  }
   const b = e.target.closest('[data-act]');
   // A click anywhere outside the task you're editing closes it, like Google Tasks. Sheets, the toast and the bar don't count.
   if (state.editing && !state.layer && !e.target.closest('.task.editing, #layer, #toast, #mini, #focus') && e.target.isConnected
@@ -6378,6 +6468,7 @@ document.addEventListener('click', e => {
     case 'list-rename': { const id = v || state.listId; state.sideMenu = null; if (state.view !== 'home' || state.listId !== id) { closeEditor(true); state.view = 'home'; setList(id); } state.listEdit = { id }; state.listMenu = false; render(); $('#list-name')?.select(); break; }
     case 'side-list-menu': state.sideMenu = state.sideMenu === v ? null : v; state.listMenu = false; render(); $(state.sideMenu ? '.side-menu .fmenu-item' : `.side [data-act="side-list-menu"][data-v="${v}"]`)?.focus(); break;
     case 'list-menu': state.listMenu = !state.listMenu; render(); $(state.listMenu ? '#main .list-menu .fmenu-item' : '#main [data-act="list-menu"]')?.focus(); break;
+    case 'tour-start': startTour(); break;
     case 'list-delete': { const id = v || state.listId; state.listEdit = null; state.listMenu = false; state.sideMenu = null; if (id) deleteList(id); break; }
     case 'plan-today': {
       const t = state.tasks.get(id); if (!t) break;
@@ -6780,6 +6871,17 @@ document.addEventListener('contextmenu', e => {
 });
 document.addEventListener('keydown', e => {
   const el = e.target;
+  if (state.tour != null && !$('#tour').hidden) {
+    if (e.key === 'Escape') { e.preventDefault(); endTour(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); tourGo(1); }
+    else if (e.key === 'ArrowLeft' && state.tour) { e.preventDefault(); tourGo(-1); }
+    else if (e.key === 'Tab') { // keep the keyboard inside the card
+      const f = [...$('#tour').querySelectorAll('button')], at = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(at + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+    else if (!el.closest?.('#tour')) e.preventDefault();
+    return;
+  }
   // Ctrl+Shift+D (or ⌘⇧D) opens the tester panel. For everyone else it stays the browser's own shortcut.
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'd' && Tester.status !== 'no') {
     e.preventDefault();
