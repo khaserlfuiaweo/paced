@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script src="firebase-config.js"></script>
-<script>window.PACED_BUILT = '2026-12-01 18:37 UTC';</script>
+<script>window.PACED_BUILT = '2026-12-01 19:15 UTC';</script>
 <meta charset="utf-8">
 <title>Paced</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1051,6 +1051,21 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .swatch.on { color: var(--ink); font-weight: 700; }
 .swatch.on i { outline: 3px solid var(--ink); outline-offset: 2px; }
 
+/* Nudges on Tasks: one quiet card above the add box */
+.nudge { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px; padding: 12px 12px 12px 16px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 4px solid var(--accent); border-radius: var(--r-md); }
+.nudge > svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
+.nudge-text { flex: 1 1 200px; min-width: 0; display: grid; gap: 2px; }
+.nudge-text b { font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.nudge-text span { font-size: var(--fs-sm); color: var(--muted); }
+.nudge-acts { display: flex; gap: 8px; margin-left: auto; }
+.nudge + .quick-add { margin-top: 12px; }
+/* The toast that asks how long a task took */
+.toast.ask { align-items: flex-start; }
+.toast-q { display: grid; gap: 8px; min-width: 0; padding-top: 4px; }
+.toast-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.toast-chip { min-height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); border-radius: 999px; background: transparent; color: var(--bg); font-weight: 600; font-size: var(--fs-sm); }
+.toast-chip:hover { background: color-mix(in srgb, var(--bg) 14%, transparent); }
+.toast-chip.on { background: var(--bg); color: var(--ink); border-color: transparent; }
 /* The tour: a dimmed page with a spotlight on the real control, and a small card next to it */
 .tour { position: fixed; inset: 0; z-index: 60; }
 .tour-spot { position: fixed; z-index: 0; border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent), 0 0 0 100vmax rgba(8, 18, 16, .58); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
@@ -2495,6 +2510,40 @@ function nextHTML() {
       ${sub ? `<span>${sub}</span>` : ''}</div>
     <button class="btn primary" data-act="next-start" data-id="${x.t.id}" data-step="${x.st.id}">${ICON.play}Start</button></div>`;
 }
+/* ----- Nudges on the Tasks page: the timer and breaks, for when Paced is used as a plain to-do list ----- */
+const NUDGE_LATE_MIN = 60, NUDGE_SNOOZE_MIN = 15, BREAK_NUDGE = { ticks: 3, spanMin: 55, snoozeMin: 60 };
+const nudgeOff = key => { const n = state.meta.nudges?.[key]; return n && n > Date.now(); };
+function snoozeNudge(key, min) { state.meta.nudges = { ...(state.meta.nudges || {}), [key]: Date.now() + min * 60e3 }; saveMeta(); render(); }
+// The first task on today's plan, once its start time has passed (up to an hour ago) and nothing is running.
+function startNudge() {
+  const m = state.meta;
+  if (m.session?.active || m.brk) return null;
+  const b = layoutDay().blocks[0];
+  if (!b || b.item.front || !stepsLeft(b.task).length || nudgeOff('start:' + b.item.id)) return null;
+  const due = Math.max(b.item.at ?? 0, dayPlan().windows[0]?.s ?? 0), now = minuteNow();
+  if (now < due || now >= due + NUDGE_LATE_MIN) return null;
+  const st = b.step || itemSteps(b.item, b.task, dayPlan())[0] || nextStep(b.task, null);
+  return st ? { b, st, due } : null;
+}
+// An hour of ticking things off by hand, with no break since: worth suggesting one.
+function breakNudge() {
+  const m = state.meta, now = Date.now();
+  if (m.session?.active || m.brk || nudgeOff('break')) return false;
+  const ev = perfEvents(), lastBreak = Math.max(0, ...ev.filter(e => e.type === 'break').map(e => e.end || e.at));
+  const ticks = ev.filter(e => (e.type === 'ticked' || (e.type === 'done' && e.told)) && (e.end || e.at) > Math.max(lastBreak, now - 60 * 60e3)).map(e => e.end || e.at);
+  return ticks.length >= BREAK_NUDGE.ticks && now - Math.min(...ticks) >= BREAK_NUDGE.spanMin * 60e3;
+}
+function nudgeHTML() {
+  const x = startNudge();
+  if (x) {
+    const sub = [x.b.task.steps.length > 1 ? esc(x.st.title) : '', x.st.est ? stepMinWords(x.st) : ''].filter(Boolean).join(' · ');
+    return `<section class="nudge" aria-label="Time to start">${ICON.clock}<div class="nudge-text"><b>${esc(x.b.task.title)} was planned for ${clockAt(x.due)}</b>${sub ? `<span>${sub}</span>` : ''}</div>
+      <div class="nudge-acts"><button class="btn text" data-act="nudge-later" data-v="start:${esc(x.b.item.id)}">Later</button><button class="btn primary" data-act="next-start" data-id="${x.b.task.id}" data-step="${x.st.id}">${ICON.play}Start</button></div></section>`;
+  }
+  if (breakNudge()) return `<section class="nudge" aria-label="Break">${ICON.cup}<div class="nudge-text"><b>You’ve been at it about an hour</b><span>A 5-minute break helps you keep going.</span></div>
+      <div class="nudge-acts"><button class="btn text" data-act="nudge-later" data-v="break">Not now</button><button class="btn primary" data-act="nudge-break">Take a break</button></div></section>`;
+  return '';
+}
 function renderNext() {
   const el = $('#next'), card = state.ready && Store.mode !== 'signin' && state.view === 'today' ? nextHTML() : '';
   const html = card && isWide() ? `<h1 class="page-title">Today</h1>${card}` : card; // on a computer the page title sits above Next up, as on Tasks
@@ -2652,6 +2701,7 @@ function homeHTML() {
   const q = quickRun();
   return `${isWide() ? '' : `<h1 class="vh">${esc(listName(state.listId))}</h1>`}
   ${listBarHTML()}
+  ${state.sel ? '' : nudgeHTML()}
   ${quickHTML()}
   ${q ? `<div class="quick-run"><button class="btn text" data-act="start-quick" title="Run these on one timer and tick each off as you go: ${esc(q.map(t => t.title).join(', '))}">${ICON.play}Do all quick tasks <span class="muted-in">· ${q.length} · ${fmtMin(q.reduce((n, t) => n + quickLeft(t), 0))}</span></button></div>` : ''}
   ${list.length ? `<ul class="tasks my-tasks" aria-label="My tasks. Drag a task, or press Alt and an arrow key, to move it.">${list.map(t => taskHTML(t, lay)).join('')}</ul>`
@@ -4871,7 +4921,7 @@ function progressPlan() {
 }
 
 /* ---------- toast ---------- */
-let toastTimer = null, toastAction = null, toastClose = null;
+let toastTimer = null, toastAction = null, toastClose = null, toastPick = null;
 // With "onClose" the message waits for an answer instead of fading, and its × runs that.
 function toast(msg, actLabel, fn, onClose) {
   const el = $('#toast');
@@ -4881,7 +4931,16 @@ function toast(msg, actLabel, fn, onClose) {
   clearTimeout(toastTimer);
   toastTimer = onClose ? null : setTimeout(hideToast, fn ? 7000 : 3800);
 }
-function hideToast() { $('#toast').hidden = true; toastAction = toastClose = null; }
+function hideToast() { $('#toast').hidden = true; $('#toast').classList.remove('ask'); toastAction = toastClose = toastPick = null; }
+// A toast that also asks one quick question with a few answers to tap. Ignoring it is fine: it goes after a while.
+function toastAsk(msg, q, chips, onPick, undo) {
+  const el = $('#toast');
+  el.innerHTML = `<div class="toast-q"><span><b>${esc(msg)}</b> ${esc(q)}</span><div class="toast-chips">${chips.map(c => `<button class="toast-chip${c.on ? ' on' : ''}" data-v="${c.v}">${esc(c.label)}</button>`).join('')}</div></div>
+    <button class="toast-act">Undo</button><button class="toast-x" aria-label="Dismiss">${ICON.x}</button>`;
+  el.classList.add('ask'); el.hidden = false;
+  toastAction = undo; toastClose = null; toastPick = onPick;
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 12000);
+}
 
 /* ---------- alerts: reaching you when you're not looking at Paced ---------- */
 const Alert = {
@@ -5420,7 +5479,21 @@ function saveNew() {
   toast(msg);
 }
 
+// A timed task ticked off without the timer: one tap says about how long it took, so your pace and today's time still count it.
+function untimedDone(t) { return isTimed(t) && t.steps.length && t.steps.every(s => !s.actual && !s.spent); }
+function askHowLong(t, before) {
+  const plan = Math.round(t.steps.reduce((n, s) => n + (s.est || 0), 0)), undo = () => { saveTask(before); render(); if (state.layer) renderLayer(); };
+  const near = plan ? [...new Set([...LENGTHS.filter(n => n < plan).slice(-1), plan, ...LENGTHS.filter(n => n > plan).slice(0, 2)])] : [15, 30, 45, 60];
+  const chips = near.map(n => ({ v: n, label: n === plan ? `${fmtMin(n)} · planned` : fmtMin(n), on: n === plan }));
+  toastAsk(`${t.title} done.`, 'About how long did it take?', chips, min => {
+    const now = Date.now(), took = min * 60;
+    logEvent('done', { at: now - took * 1000, end: now, task: t.title, title: t.title, est: plan || undefined, took, told: true, rough: true });
+    saveMeta(); render();
+    toast(`Counted ${fmtMin(min)}`);
+  }, undo);
+}
 function archiveToast(t, before, learned) {
+  if (!learned && untimedDone(t)) return askHowLong(t, before);
   toast(learned ? 'Task completed · template updated' : 'Task completed', 'Undo', () => { saveTask(before); render(); if (state.layer) renderLayer(); });
 }
 function maybeArchive(t, before) {
@@ -5936,6 +6009,8 @@ function endBreak() {
   logSlip('break', over);
   logEvent('break', { at: b.startedAt, end: Date.now(), min: b.min });
   m.brk = null; m.lastBreakEnd = Date.now();
+  // A break taken from your list, with no timer before it, just takes you back to your list.
+  if (b.free) { state.focusOpen = false; saveMeta(); render(); toast('Welcome back'); return; }
   const t = b.taskId && state.tasks.get(b.taskId), task = t && !t.archived ? t : null;
   beginSession(task ? task.id : null, 0);
   state.focusOpen = true;
@@ -6364,6 +6439,7 @@ document.addEventListener('touchmove', e => { if (rowDrag?.live) e.preventDefaul
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
+  if (e.target.closest('.toast-chip')) { const f = toastPick, v = +e.target.closest('.toast-chip').dataset.v; hideToast(); if (f) f(v); return; }
   if (e.target.closest('.toast-act')) { const f = toastAction; hideToast(); if (f) f(); return; }
   if (e.target.closest('.toast-x')) { const f = toastClose; hideToast(); if (f) f(); return; }
   if (e.target.closest('#tour')) {
@@ -6471,6 +6547,8 @@ document.addEventListener('click', e => {
     case 'side-list-menu': state.sideMenu = state.sideMenu === v ? null : v; state.listMenu = false; render(); $(state.sideMenu ? '.side-menu .fmenu-item' : `.side [data-act="side-list-menu"][data-v="${v}"]`)?.focus(); break;
     case 'list-menu': state.listMenu = !state.listMenu; render(); $(state.listMenu ? '#main .list-menu .fmenu-item' : '#main [data-act="list-menu"]')?.focus(); break;
     case 'tour-start': startTour(); break;
+    case 'nudge-later': snoozeNudge(v, v === 'break' ? BREAK_NUDGE.snoozeMin : NUDGE_SNOOZE_MIN); break;
+    case 'nudge-break': takeBreak(5); if (state.meta.brk) { state.meta.brk.free = true; saveMeta(); } break;
     case 'list-delete': { const id = v || state.listId; state.listEdit = null; state.listMenu = false; state.sideMenu = null; if (id) deleteList(id); break; }
     case 'plan-today': {
       const t = state.tasks.get(id); if (!t) break;
@@ -7171,6 +7249,7 @@ function tick() {
     if (expireIdleSession()) { render(); return; }
     if (m.session?.active && !m.session.active.pausedAt) checkBreakDue(m.session);
     tickPlan(m);
+    if (state.view === 'home' && !state.editing && !state.listEdit && !state.focusOpen && !state.layer && !drag && !rowDrag) { const had = $('#main .nudge')?.outerHTML || '', now = nudgeHTML(); if ((had && now ? had.replace(/\s+/g, '') !== now.replace(/\s+/g, '') : !!had !== !!now)) renderMain(); }
     if (!drag && !daySel) renderDay('quiet'); // an open menu keeps its place until you're done with it
     showMinLeft();
     if (state.focusOpen && (m.session || m.brk)) renderFocus();
