@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script src="firebase-config.js"></script>
-<script>window.PACED_BUILT = '2026-12-01 19:34 UTC';</script>
+<script>window.PACED_BUILT = '2026-12-01 19:37 UTC';</script>
 <meta charset="utf-8">
 <title>Paced</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3257,7 +3257,7 @@ function todayHTML() {
     </span>
   </div>
   ${rows ? `<ul class="tasks plan-rows drag-list" aria-label="Today’s plan. Drag a task to change the order.">${rows}</ul>`
-    : `<p class="empty-line plan-empty">${list.length ? 'Nothing planned yet. Press + on a task below to add it.' : 'Only timed tasks go on your plan. Give a task minutes, like “essay 45m”, or open it and press Time this task.'}</p>`}
+    : `<p class="empty-line plan-empty">${list.length ? 'Nothing planned yet. Press + on a task below to add it.' : 'Your plan only holds tasks with a length. On Tasks, type a time after the name, like “Read 20m”, and it can go here.'}</p>`}
   ${rest.length ? `<h2 class="section-head">Add to today</h2>
   <ul class="tasks plan-list">${rest.map(t => {
     const parts = taskLine(t, null);
