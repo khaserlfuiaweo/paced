@@ -1066,7 +1066,8 @@ body.wide #main .my-tasks { margin-top: 16px; }
 .toast-chip.on { background: var(--bg); color: var(--ink); border-color: transparent; }
 /* The tour: a dimmed page with a spotlight on the real control, and a small card next to it */
 .tour { position: fixed; inset: 0; z-index: 60; }
-.tour-spot { position: fixed; z-index: 0; border-radius: var(--r-md); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent), 0 0 0 100vmax rgba(8, 18, 16, .58); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
+.tour-spot { position: fixed; z-index: 0; border-radius: var(--r-md); box-shadow: 0 0 0 3px var(--accent), 0 0 0 100vmax rgba(8, 18, 16, .58); pointer-events: none; transition: left .25s, top .25s, width .25s, height .25s; }
+.tour-spot.on-rail { box-shadow: 0 0 0 3px var(--rail-hi), 0 0 0 100vmax rgba(8, 18, 16, .58); } /* a light ring on the teal sidebar and header */
 .tour-card { position: fixed; z-index: 1; width: min(340px, calc(100vw - 24px)); display: grid; gap: 8px; padding: 20px; background: var(--surface); color: var(--ink); border-radius: var(--r-lg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), 0 16px 40px rgba(0, 0, 0, .25); }
 .tour-card.mid { left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .tour-card[data-side]:not([data-side=""])::before { content: ""; position: absolute; width: 14px; height: 14px; background: var(--surface); transform: rotate(45deg); border-radius: 3px; }
@@ -3307,12 +3308,12 @@ function editorHTML(t) {
 /* ----- The tour: on first open, Paced points at the real parts of the screen one at a time ----- */
 // Each step names what to point at, on a computer first and then on a phone; a step with nothing to point at sits in the middle.
 const TOUR = [
-  { title: 'Welcome to Paced', text: 'A to-do list that times your work and tells you when to take a break. Here’s a quick look around.' },
-  { title: 'Add a task', text: 'Type it here and press Enter. Add a day to set when it’s due, like “call mom fri”.', at: ['#quick-add'] },
-  { title: 'Time it, if you like', text: 'Add minutes, like “essay 45m”, and the task gets a ▶. Press it and Paced runs the timer and tells you when to take a break. Steps go after a colon: “essay 45m: outline, draft”.', at: ['#quick-add'] },
-  { title: 'Plan your day', text: 'Today lines up your timed tasks with start times, around your breaks.', at: ['.side [data-act="show-today"]', '.topbar [data-act="show-today"]'] },
-  { title: 'Keep things apart with lists', text: 'Make a list for school, work or home. Click a list’s name to rename or delete it.', at: ['.side .side-new', '#main [data-act="list-new"]'] },
-  { title: 'Settings', text: 'Change the color and theme here, and replay this tour any time.', at: ['.side [data-act="open-look"]', '.topbar [data-act="open-look"]'] }
+  { title: 'Welcome to Paced', text: 'Your to-do list, with a timer that tells you when to take a break. Want a quick look around?', go: 'Show me', skip: 'Skip' },
+  { title: 'Add a task', text: 'Type a task and press Enter. To give it a due date, add a day, like “call mom fri”.', at: ['#quick-add'] },
+  { title: 'Time a task', text: 'Add minutes, like “essay 45m”. Then press ▶ to start the timer, and Paced tells you when to take a break.', at: ['#quick-add'] },
+  { title: 'Plan your day', text: 'Today shows your timed tasks in order, with start times and breaks.', at: ['.side [data-act="show-today"]', '.topbar [data-act="show-today"]'] },
+  { title: 'Make lists', text: 'Keep school, work and home apart. Click a list’s name to rename it.', at: ['.side .side-new', '#main [data-act="list-new"]'] },
+  { title: 'Settings', text: 'Change the color and theme. You can watch this tour again from here.', at: ['.side [data-act="open-look"]', '.topbar [data-act="open-look"]'] }
 ];
 let tourChecked = false;
 const tourTarget = () => (TOUR[state.tour]?.at || []).map(q => $(q)).find(n => n && n.getClientRects().length) || null;
@@ -3330,8 +3331,8 @@ function renderTour() {
     ${i ? '' : `<div class="tour-mark">${ICON.mark}</div>`}
     <h2 id="tour-title">${st.title}</h2><p id="tour-text">${st.text}</p>
     <div class="tour-dots" aria-label="Step ${i + 1} of ${TOUR.length}">${TOUR.map((_, j) => `<i class="${j === i ? 'on' : j < i ? 'past' : ''}"></i>`).join('')}</div>
-    <div class="tour-acts"><button class="link small" data-act="tour-skip">${i ? 'Skip tour' : 'Not now'}</button>
-      <span class="tour-btns">${i ? '<button class="btn text" data-act="tour-back">Back</button>' : ''}<button class="btn primary" data-act="tour-next">${last ? 'Done' : i ? 'Next' : 'Show me around'}</button></span></div>
+    <div class="tour-acts"><button class="link small" data-act="tour-skip">${st.skip || 'Skip tour'}</button>
+      <span class="tour-btns">${i ? '<button class="btn text" data-act="tour-back">Back</button>' : ''}<button class="btn primary" data-act="tour-next">${st.go || (last ? 'Done' : 'Next')}</button></span></div>
   </div>`;
   placeTour();
   el.querySelector('[data-act="tour-next"]').focus({ preventScroll: true });
@@ -3344,8 +3345,10 @@ function placeTour() {
   if (!t) { spot.style.cssText = 'left:50%;top:50%;width:0;height:0'; card.classList.add('mid'); card.style.cssText = ''; card.dataset.side = ''; return; }
   card.classList.remove('mid');
   t.scrollIntoView({ block: 'nearest' });
-  const r = t.getBoundingClientRect(), pad = 6, gap = 12, cw = card.offsetWidth, ch = card.offsetHeight, vw = innerWidth, vh = innerHeight;
-  spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
+  const r = t.getBoundingClientRect(), pad = 4, gap = 12, cw = card.offsetWidth, ch = card.offsetHeight, vw = innerWidth, vh = innerHeight;
+  // The lit area is exactly the thing itself, with its own corners, so nothing next to it peeks in.
+  spot.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(t).borderRadius}`;
+  spot.classList.toggle('on-rail', !!t.closest('.side, .topbar'));
   // A small arrow on the card's edge points at the middle of what's lit up.
   let left, top, side, arrow;
   if (r.width < vw / 3 && r.right + pad + gap + cw <= vw - 12) {
