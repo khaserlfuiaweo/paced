@@ -179,16 +179,16 @@ Three tabs sit under the wordmark: **My tasks** (only the list, in your own orde
 On 2026-11-30 the owner said the app had "a lot of small random UI issues" and didn't look professional. The polish pass that followed set the scales below and cut every toast that didn't offer Undo.
 
 **Key Characteristics:**
-- Rows with a round checkbox, the name, one small grey line with date chips, and a quiet ▶.
-- Rows separated by hairlines that start after the checkbox, as in Google Tasks; no row cards. Only the task being edited lifts into a card.
+- Rows with a rounded-square checkbox, the name, one small grey line with date chips, and a quiet ▶.
+- Each task is its own white card (1px line, 10px corners, 8px apart) on the warm grey page. The task being edited gets an accent outline.
 - One accent colour (blue by default, chosen in Settings) for the add row, ticks, the active tab, primary buttons and the now line.
-- Plus Jakarta Sans for everything, clocks bold with tabular figures. Neutral grays and Paced's own deep teal (#0F766E, dark #5EEAD4).
+- Plus Jakarta Sans for everything, clocks bold with tabular figures. Warm grays (page #F3F1EC, dark #121413) and Paced's own deep teal (#0F766E, dark #5EEAD4), with a solid deep-teal rail.
 - One centered column, never side-by-side panes.
 
 ## Scales
 
 - **Type:** `--fs-xs` 12, `--fs-sm` 14, `--fs-md` 16, `--fs-lg` 20, `--fs-xl` 28, plus the timer clock. No other sizes.
-- **Corners:** `--r-sm` 6 (blocks, small), `--r-md` 10 (cards, inputs, rows), `--r-lg` 16 (sheets, menus), pill (999px) for buttons, chips and segmented controls, circle for checkboxes and icon buttons.
+- **Corners:** `--r-sm` 6 (blocks, small), `--r-md` 10 (cards, inputs, rows), `--r-lg` 16 (sheets, menus), 10px for buttons and sidebar rows, pill (999px) for chips and segmented controls, 6px squares for checkboxes, circle for icon buttons and ▶.
 - **Buttons:** four kinds only. `primary` (filled accent), `tonal` (accent-soft fill, accent text; the default), `text` (accent text), and round `icon-btn`. Heights 36px, or 48px (`big`) on the timer. `danger` is red text.
 - **Segmented control:** a soft pill track with the chosen option raised in white (Settings' Theme, the timeline's Tasks/Breaks).
 - **Cards** (Next up, stats, panels, the open task) have a 1px hairline, not a shadow. Only floating layers (sheets, menus, the open task's lift while dragging, the running bar) cast shadows.
@@ -198,7 +198,7 @@ On 2026-11-30 the owner said the app had "a lot of small random UI issues" and d
 Neutral page and ink with one accent. Every colour has a light and night value; night keys end in `-night`.
 
 ### Accent (user setting)
-Settings offers an accent (`COLORS` map, default **Blue**): Ink, Blue, Teal, Purple, Pink, Orange, Graphite. Each sets `--accent`, `--accent-ink` and `--accent-soft` for light and dark through an injected style after the page's own. It colours the add row's plus and placeholder, ticked checkboxes, the selected tab, links, primary buttons, planned timeline blocks (soft fill with an accent edge) and the now line.
+Settings offers an accent (`COLORS` map, default **Teal**): Teal, Ink, Blue, Purple, Pink, Orange, Graphite. Each sets `--accent`, `--accent-ink` and `--accent-soft` for light and dark through an injected style after the page's own. It colours the add row's plus and placeholder, ticked checkboxes, the selected tab, links, primary buttons, planned timeline blocks (soft fill with an accent edge) and the now line.
 
 ### State
 - **Zone Green** (`zone`, `zone-soft`): breaks on the timeline, the running bar's dot, the status dot on the timer.
@@ -234,10 +234,15 @@ My tasks: Add a task row, the list, then **Templates (n)** and **Completed (n)**
 Sheets rise from the bottom on phones and float centered from 700px. The running bar is fixed at the bottom. The timer screen takes the whole screen in a 560px column.
 
 ### Computer screens
-From 1000px wide, a fixed 256px navigation sidebar sits on the left (logo, Tasks / Today / History, Lists with counts, New list, Settings at the bottom), with rows 40px tall and pill-shaped, the chosen one in accent-soft. The content column beside it is 760px (880px from 1500px), centered in the space left. The top header and list chips are hidden there; each page gets a 28px title instead. The running bar, select bar and toast center under the content. The owner asked for this on 2026-11-30 because the empty space either side of the narrow column felt wrong. It's navigation only, still one content column.
+From 1000px wide, a fixed 256px navigation sidebar sits on the left (logo, Tasks / Today / History, Lists with counts, New list, Settings at the bottom), on the solid rail color with white text, rows 40px tall with 10px corners, the chosen one a 15% white fill. The content column beside it is 760px (880px from 1500px), centered in the space left. The top header and list chips are hidden there; each page gets a 28px title instead. The running bar, select bar and toast center under the content. The owner asked for this on 2026-11-30 because the empty space either side of the narrow column felt wrong. It's navigation only, still one content column.
 
 ### Identity (2026-11-30)
 The owner said the app looked too much like Google Tasks. The structure stays, but Paced gets its own identity: deep teal instead of Google blue (blue is still a choice in Settings), Plus Jakarta Sans instead of Inter, and the logo's pace ring as a signature. It appears in two places (a third, a day line above the list, was tried and removed): the **today ring** (worked today out of worked plus planned, in the sidebar or the phone header), and a thin **progress ring** around a timed task's ▶ (by step minutes).
+
+On 2026-12-01 the owner said it still looked like Google Tasks, and chose a bolder look on the same layout:
+- **The rail:** the sidebar on computers and the header band on phones are a solid deep color (`--rail`, the accent mixed toward near-black; in dark mode a dark tint of it) with white text and a light accent (`--rail-hi`) for the chosen tab, ring and New list. It follows the color chosen in Settings.
+- **A warm grey page** with each task as its own white card, not one box with hairlines.
+- **Rounded-square checkboxes** and 10px buttons in place of Google's circles and pills.
 
 ## Elevation & Depth
 
@@ -245,7 +250,7 @@ The page is flat. The task being edited is a sheet-coloured card with the soft s
 
 ## Shapes
 
-Round checkboxes (20px ring, 18px for steps), round icon buttons (36 to 40px), pill buttons and chips (999px), 10px rows on hover, 12px cards, 6px timeline blocks with a 3px left edge, 22px sheets.
+Rounded-square checkboxes (20px, 6px corners; 18px for steps), round icon buttons (36 to 40px), 10px buttons, pill chips (999px), 10px rows on hover, 12px cards, 6px timeline blocks with a 3px left edge, 22px sheets.
 
 ## Components
 
@@ -253,7 +258,7 @@ Round checkboxes (20px ring, 18px for steps), round icon buttons (36 to 40px), p
 The owner said on 2026-11-30 that Add a task should clearly be the main thing on the screen. It is an outlined box: sheet fill, 1.5px rule border, 10px corners, about 54px tall, with a filled 32px accent **+** button on the left that submits (or focuses the box when empty), and the placeholder "Add a task" in muted text. Hover tints the border, focus turns it accent with a soft ring. It's focused when My tasks opens on a computer. The hint under it shows what was understood. "Do all quick tasks" is a small right-aligned text button below it, so nothing competes with the box.
 
 ### Task row (signature)
-- **Checkbox:** 20px pencil ring; hover shows the check in accent; ticked fills with accent and moves the task to Completed.
+- **Checkbox:** 20px pencil rounded square; hover shows the check in accent; ticked fills with accent and moves the task to Completed.
 - **Body:** a button that opens the editor. Name, then the grey line: time left and steps joined with " · ", then date chips (calendar icon, hairline pill) for the planned day and due date.
 - **Actions:** a chevron for tasks with steps (shows them indented with small round checkboxes), and ▶ in muted grey that turns accent on row hover.
 
@@ -261,7 +266,7 @@ The owner said on 2026-11-30 that Add a task should clearly be the main thing on
 The row grows into a card: the name as a textarea, a summary line, chips for **Add a due date** and **Plan when to work on it** (calendar opens under them), minutes for a one-step task, steps as subtasks with quiet minute fields, an **Add a step** row, the checklist switch, then delete, **Done** and **Start**. Escape, Done or a click outside closes it and keeps what was typed.
 
 ### Plain and timed rows
-A plain task (no minutes, nothing recorded) has no ▶ and no minutes anywhere: circle, name, details snippet, grey line, steps. A timed task adds ▶ and minutes. Steps always show indented under their task.
+A plain task (no minutes, nothing recorded) has no ▶ and no minutes anywhere: checkbox, name, details snippet, grey line, steps. A timed task adds ▶ and minutes. Steps always show indented under their task.
 
 ### List chips
 Pill chips above the add box (`My tasks 4`, `School 2`), the chosen one in accent-soft. **+ New list** is a text button that turns into an inline pill input. The chosen list's ⋯ menu (Rename, Delete) uses the shared menu style. Select sits at the right of the same row.

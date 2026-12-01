@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><script src="firebase-config.js"></script>
-<script>window.PACED_BUILT = '2026-11-30 23:19 UTC';</script>
+<script>window.PACED_BUILT = '2026-12-01 18:07 UTC';</script>
 <meta charset="utf-8">
 <title>Paced</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -10,13 +10,13 @@
 /* World: a calm to-do list, laid out like Google Tasks. My tasks is only the list; Today holds the timeline and Next up.
    Layout: one centered column with two tabs; sheets rise from the bottom on phones and float centered on wide screens; the working screen takes the whole screen */
 :root {
-  --bg: #FFFFFF;
+  --bg: #F3F1EC;
   --surface: #FFFFFF;
-  --surface-2: #F1F3F4;
-  --ink: #1F1F1F;
-  --muted: #5F6368;
-  --line: #E3E5E8;
-  --pencil: #80868B;
+  --surface-2: #ECE9E3;
+  --ink: #1C1B19;
+  --muted: #5F5C55;
+  --line: #E2DED6;
+  --pencil: #85817A;
   --accent: #0F766E;
   --accent-ink: #FFFFFF;
   --accent-soft: #DDF3EF;
@@ -36,10 +36,15 @@
   /* One type scale and one corner scale for everything */
   --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 28px;
   --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+  /* The rail: Paced's solid color band (sidebar on computers, header on phones), made from your color */
+  --rail: color-mix(in srgb, var(--accent) 62%, #031513);
+  --rail-ink: #FFFFFF;
+  --rail-hi: color-mix(in srgb, var(--accent) 28%, #FFFFFF);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #131314; --surface: #1E1F20; --surface-2: #2A2B2D; --ink: #E3E3E3; --muted: #A8ABB0; --line: #303134; --pencil: #8E9196;
+    --bg: #121413; --surface: #1C1F1E; --surface-2: #282C2B; --ink: #E4E4E1; --muted: #A9ACA8; --line: #2F3432; --pencil: #8D918D;
+    --rail: color-mix(in srgb, var(--accent) 16%, #0D1211); --rail-hi: var(--accent);
     --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
     --warn-on-ink: #8A5300;
     --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
@@ -48,7 +53,8 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #131314; --surface: #1E1F20; --surface-2: #2A2B2D; --ink: #E3E3E3; --muted: #A8ABB0; --line: #303134; --pencil: #8E9196;
+  --bg: #121413; --surface: #1C1F1E; --surface-2: #282C2B; --ink: #E4E4E1; --muted: #A9ACA8; --line: #2F3432; --pencil: #8D918D;
+    --rail: color-mix(in srgb, var(--accent) 16%, #0D1211); --rail-hi: var(--accent);
   --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
   --warn-on-ink: #8A5300;
   --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
@@ -98,7 +104,7 @@ h1 { font: 700 var(--fs-xl)/1.15 var(--font-display); letter-spacing: -.015em; m
 .sub { margin: 0 0 22px; color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .saved { text-align: center; color: var(--muted); font-size: var(--fs-xs); margin-top: 28px; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; border: none; border-radius: 999px; padding: 0 16px; font-weight: 600; font-size: var(--fs-sm); line-height: 1.2; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; border: none; border-radius: var(--r-md); padding: 0 16px; font-weight: 600; font-size: var(--fs-sm); line-height: 1.2; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 /* Four kinds of button: primary (filled), tonal (soft fill, the default), text, and icon. Two sizes: 36px, and 48px on the timer. */
 .btn:hover:not(:disabled) { box-shadow: inset 0 0 0 999px color-mix(in srgb, currentColor 9%, transparent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
@@ -134,7 +140,7 @@ h1 { font: 700 var(--fs-xl)/1.15 var(--font-display); letter-spacing: -.015em; m
 .task:hover:not(.editing) { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
 .task:hover + .task::before, .task:hover::before, .task.editing::before, .task.editing + .task::before { border-color: transparent; }
 .check { width: 44px; height: 46px; flex: none; border: none; background: transparent; padding: 0; display: grid; place-items: center; }
-.check > span { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--pencil); display: grid; place-items: center; color: transparent; transition: border-color .15s, background .15s, color .15s; }
+.check > span { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--pencil); display: grid; place-items: center; color: transparent; transition: border-color .15s, background .15s, color .15s; }
 button.check:hover > span { border-color: var(--accent); color: var(--accent); }
 .check.on > span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
@@ -544,6 +550,53 @@ body.wide #main > .page-title { margin-bottom: 16px; }
 body.wide .mini, body.wide .selbar { left: var(--side-w); }
 body.wide .toast { left: calc(50% + var(--side-w) / 2); }
 @media (min-width: 1500px) { body.wide { --col: 880px; } }
+
+/* ===== Paced's own look: a solid rail, a warm page, tasks as separate cards ===== */
+/* The rail: the sidebar on computers, the header band on phones */
+.side { background: var(--rail); border-right: none; color: var(--rail-ink); }
+.topbar:not(:empty) { background: var(--rail); color: var(--rail-ink); box-shadow: 0 0 0 100vmax var(--rail); clip-path: inset(0 -100vmax); }
+.side .brand, .topbar .brand { color: var(--rail-ink); }
+.side .brand svg .bg, .topbar .brand svg .bg { fill: var(--rail-ink); }
+.side .brand svg path, .topbar .brand svg path { stroke: var(--rail); }
+.side .brand svg circle, .topbar .brand svg circle { fill: var(--rail); }
+.side :focus-visible, .topbar :focus-visible { outline-color: var(--rail-hi); }
+.side-label { color: color-mix(in srgb, var(--rail-ink) 55%, transparent); }
+.side-row { border-radius: var(--r-md); color: color-mix(in srgb, var(--rail-ink) 82%, transparent); }
+.side-row svg { color: color-mix(in srgb, var(--rail-ink) 60%, transparent); }
+.side-row:hover { background: color-mix(in srgb, var(--rail-ink) 9%, transparent); }
+.side-row.on { background: color-mix(in srgb, var(--rail-ink) 15%, transparent); color: var(--rail-ink); }
+.side-row.on svg { color: var(--rail-hi); }
+.side .list-count, .side .list-chip.on .list-count { color: color-mix(in srgb, var(--rail-ink) 60%, transparent); opacity: 1; }
+.side-new, .side-new svg { color: var(--rail-hi); }
+.side .tab-dot { background: var(--rail-hi); }
+.side .list-chip.drop { background: var(--rail-hi); color: var(--rail); }
+body.reordering .side .list-chip:not(.on) { box-shadow: inset 0 0 0 1.5px var(--rail-hi); }
+.side .list-form .text-input { background: color-mix(in srgb, var(--rail-ink) 10%, transparent); color: var(--rail-ink); border-color: color-mix(in srgb, var(--rail-ink) 30%, transparent); }
+.side .today-ring, .topbar .today-ring { color: var(--rail-ink); }
+.side .today-ring:hover, .topbar .today-ring:hover { background: color-mix(in srgb, var(--rail-ink) 9%, transparent); }
+.side .today-ring b { color: var(--rail-hi); }
+.side .today-ring small, .topbar .today-ring.compact { color: color-mix(in srgb, var(--rail-ink) 70%, transparent); }
+.side .ring-track, .topbar .ring-track { stroke: color-mix(in srgb, var(--rail-ink) 18%, transparent); }
+.side .ring-fill, .topbar .ring-fill { stroke: var(--rail-hi); }
+.topbar .icon-btn { color: color-mix(in srgb, var(--rail-ink) 80%, transparent); }
+.topbar .icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--rail-ink) 10%, transparent); color: var(--rail-ink); }
+.topbar .tabs { border-bottom: none; }
+.topbar .tab { color: color-mix(in srgb, var(--rail-ink) 68%, transparent); }
+.topbar .tab:hover { color: var(--rail-ink); background: color-mix(in srgb, var(--rail-ink) 8%, transparent); }
+.topbar .tab[aria-selected="true"] { color: var(--rail-ink); }
+.topbar .tab[aria-selected="true"]::after { background: var(--rail-hi); }
+.topbar .tab-dot { background: var(--rail-hi); }
+.topbar:not(:empty) ~ .app { padding-top: 20px; }
+/* Each task is its own card on the warm page */
+#main .tasks { padding: 0; background: none; border: none; gap: 8px; }
+#main .tasks + .tasks, #main .fold-btn + .tasks { margin-top: 8px; }
+#main .tasks .task { padding-right: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(28, 27, 25, .05); }
+#main .tasks .task::before { display: none; }
+#main .tasks .task:hover:not(.editing) { background: var(--surface); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+#main .tasks .task.picked { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+#main .tasks .task.editing { margin: 0; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 6px 20px rgba(28, 27, 25, .08); }
+#main .done-list .task { box-shadow: none; }
+.empty, .next-card, .quick-add { border-width: 1px; }
 @media (min-width: 1400px) {
   .mini-in { max-width: 760px; }
 }
