@@ -243,6 +243,16 @@ On 2026-12-01 the owner said it still looked like Google Tasks, and chose a bold
 - **The rail:** the sidebar on computers and the header band on phones are a solid deep color (`--rail`, the accent mixed toward near-black; in dark mode a dark tint of it) with white text and a light accent (`--rail-hi`) for the chosen tab, ring and New list. It follows the color chosen in Settings.
 - **A warm grey page** with each task as its own white card, not one box with hairlines.
 - **Rounded-square checkboxes** and 10px buttons in place of Google's circles and pills.
+- **The running timer** (2026-12-01, the owner found it plain): the top of the screen is a full-width band in the rail color, holding the back button, task and step names, the clock in white inside a big pace ring (300px on phones, 360px on computers; fills with the step's time, soft amber past the plan), and Done (white) and Pause (translucent). Questions, steps and notes follow on the warm page below. The break screen and the between-steps screen stay on the page.
+- **Dark mode** (2026-12-01, the owner found teal on black clashed): neutrals carry a slight teal tint (page #0F1514, sheet #18201F), the teal accent is a calmer #5CCDBC, and the rail is made from the *light* accent in both themes (44% into #06100F in dark), so it stays a real deep teal, not a grey-green.
+
+### Sign-in screen (2026-12-01)
+No sidebar, so it centers in the whole window (`body.auth-screen`). A full-width rail band holds the white logo, the title and one line under it; a single 440px card with the fields overlaps the band's bottom edge; the links to create an account or continue without one sit centered under it.
+
+### Editing names in place
+Anything you named can be renamed by clicking the name itself (2026-12-01, the owner couldn't find Rename under ⋯). A list's title on a computer is a button with a faint pencil; clicking it, or clicking the list you're already on in the sidebar or its chip on a phone, turns the name into a field in place. Enter or clicking away saves, Escape cancels. Rename list stays in the ⋯ menu too. Under the title, a muted count ("2 tasks").
+
+Deleting a list (2026-12-01, the owner couldn't find it) is reachable three ways: the red **Delete list** button beside the name while renaming (a red trash icon on phones, where ⋯ and Select step aside while the field is open); a **⋯ on each list in the sidebar** (shown on hover, on the chosen list, or by right-clicking the row) with Rename and Delete; and the ⋯ by the title. Deleting takes the list's tasks with it and always offers Undo. Deleting a list you're not on keeps you where you are.
 
 ## Elevation & Depth
 

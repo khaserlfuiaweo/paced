@@ -41,8 +41,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121413; --surface: #1C1F1E; --surface-2: #282C2B; --ink: #E4E4E1; --muted: #A9ACA8; --line: #2F3432; --pencil: #8D918D;
-    --rail: color-mix(in srgb, var(--accent) 16%, #0D1211); --rail-hi: var(--accent);
+    --bg: #0F1514; --surface: #18201F; --surface-2: #222C2A; --ink: #E3E8E6; --muted: #A3ADAA; --line: #2A3532; --pencil: #8A9693;
+    --rail-hi: var(--accent);
     --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
     --warn-on-ink: #8A5300;
     --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
@@ -51,8 +51,8 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121413; --surface: #1C1F1E; --surface-2: #282C2B; --ink: #E4E4E1; --muted: #A9ACA8; --line: #2F3432; --pencil: #8D918D;
-    --rail: color-mix(in srgb, var(--accent) 16%, #0D1211); --rail-hi: var(--accent);
+  --bg: #0F1514; --surface: #18201F; --surface-2: #222C2A; --ink: #E3E8E6; --muted: #A3ADAA; --line: #2A3532; --pencil: #8A9693;
+    --rail-hi: var(--accent);
   --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
   --warn-on-ink: #8A5300;
   --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
@@ -201,7 +201,7 @@ button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
 .list-new { min-height: 32px; padding-inline: 8px; }
 .list-new svg { width: 15px; height: 15px; }
 @media (max-width: 480px) { .list-chips .list-new { width: 32px; padding: 0; } .list-new-word { display: none; } }
-.list-form .text-input { width: 160px; min-height: 32px; padding: 5px 12px; border-radius: 999px; font-size: var(--fs-sm); }
+.list-form .text-input { width: 136px; min-height: 32px; padding: 5px 12px; border-radius: 999px; font-size: var(--fs-sm); }
 .list-tools { display: flex; align-items: center; gap: 2px; flex: none; }
 .list-more { position: relative; }
 .list-menu { right: 0; top: calc(100% + 4px); min-width: 190px; }
@@ -211,7 +211,7 @@ button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
 .list-tag { display: inline-flex; align-items: center; gap: 4px; }
 .list-tag svg { width: 13px; height: 13px; }
 /* Today's plan: a card of rows with a start time on the left */
-.plan-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-top: 4px; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-top: 4px; }
 .plan-head .section-head { margin: 0; }
 .plan-sum { margin: 4px 0 0; font-size: var(--fs-sm); color: var(--muted); }
 .plan-tools { display: flex; align-items: center; gap: 4px; }
@@ -219,8 +219,8 @@ button.check.on:hover > span { color: var(--accent-ink); opacity: .8; }
 .plan-menu { right: 0; top: calc(100% + 4px); min-width: 220px; }
 #main .plan-rows { margin-top: 12px; }
 #main .plan-list { margin-top: 12px; }
-.prow { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; column-gap: 4px; min-height: 56px; padding: 0 4px 0 0; border-radius: var(--r-sm); }
-.prow + .prow::before { content: ""; position: absolute; left: 72px; right: 8px; top: 0; border-top: 1px solid var(--line); pointer-events: none; }
+.prow { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; column-gap: 4px; min-height: 56px; padding: 0 4px 0 0; border-radius: var(--r-sm); }
+.prow + .prow::before { content: ""; position: absolute; left: 84px; right: 8px; top: 0; border-top: 1px solid var(--line); pointer-events: none; }
 .prow:not(.fixed) { cursor: grab; }
 .prow:not(.fixed):hover { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
 .prow-time { padding-left: 12px; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -248,6 +248,7 @@ button.prow-body { cursor: pointer; }
 .today-ring:hover { background: var(--surface-2); }
 .today-ring span { display: grid; white-space: nowrap; line-height: 1.3; }
 .today-ring b { color: var(--accent); font-weight: 700; }
+.today-ring i { font-style: normal; }
 .today-ring small { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); }
 .today-ring.compact span { display: block; }
 .today-ring.compact { padding: 0 10px 0 4px; gap: 6px; font-size: var(--fs-xs); color: var(--muted); }
@@ -594,6 +595,49 @@ body.reordering .side .list-chip:not(.on) { box-shadow: inset 0 0 0 1.5px var(--
 #main .tasks .task.picked { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 #main .tasks .task.editing { margin: 0; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 6px 20px rgba(28, 27, 25, .08); }
 #main .done-list .task { box-shadow: none; }
+/* Today: the plan stays one card of rows (times read down a column); Add to today rows are cards with no empty checkbox gap */
+#main .tasks.plan-rows { padding: 4px; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(28, 27, 25, .05); }
+#main .plan-list .grip-cell { width: 10px; }
+#main .plan-list .task { align-items: center; }
+#main .plan-list .plan-add { margin-top: 0; }
+.plan-empty { margin-top: 12px; padding: 18px 20px; text-align: left; border: 1px dashed var(--line); border-radius: var(--r-md); }
+body.wide .next > .page-title { margin-bottom: 16px; }
+/* The list page: the name (click to rename), a count under it, then room before the add box and the tasks */
+.list-head { min-width: 0; display: grid; gap: 2px; }
+.list-sum { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.title-btn { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin: 0 0 0 -8px; padding: 2px 8px; border: none; border-radius: var(--r-md); background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; }
+.title-btn svg { flex: none; width: 18px; height: 18px; color: var(--pencil); opacity: .7; transition: opacity .15s, color .15s; }
+.title-btn:hover { background: var(--surface-2); }
+.title-btn:hover svg, .title-btn:focus-visible svg { opacity: 1; color: var(--accent); }
+.title-form { min-width: 0; }
+.title-input { width: min(100%, 520px); margin: 0 0 0 -8px; padding: 2px 8px; border: none; border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 700 var(--fs-xl)/1.2 var(--font-display); letter-spacing: -.015em; box-shadow: 0 0 0 2px var(--accent); outline: none; }
+body.wide .app { padding-top: 40px; }
+body.wide #main .list-bar { align-items: flex-start; }
+body.wide #main .list-bar .list-tools { padding-top: 4px; }
+body.wide #main .list-bar + .quick-add, body.wide #main .list-bar ~ .quick-add { margin-top: 20px; }
+body.wide #main .my-tasks { margin-top: 16px; }
+/* Roomier task cards, so a one-line task isn't a thin strip */
+#main .tasks .check:not(.sm) { height: 52px; }
+#main .tasks .task-body { padding-block: 15px 14px; }
+#main .tasks .task-acts { min-height: 52px; }
+#main .tasks .task-acts .play { margin-top: 9px; }
+/* Each list in the sidebar has a ⋯ (on hover, on the chosen one, or by right-click) with Rename and Delete */
+.side-item { position: relative; }
+.side-item .side-row { padding-right: 44px; }
+.side-more { position: absolute; right: 4px; top: 4px; width: 32px; height: 32px; color: color-mix(in srgb, var(--rail-ink) 75%, transparent); opacity: 0; }
+.side-item:hover .side-more, .side-item.open .side-more, .side-more:focus-visible, .side-item:has(.side-row.on) .side-more { opacity: 1; }
+.side-item:hover .list-count, .side-item.open .list-count, .side-item:has(.side-row.on) .list-count, .side-item:has(.side-more:focus-visible) .list-count { visibility: hidden; }
+.side-item .side-row .list-count { position: absolute; right: 16px; }
+.side .side-more:hover:not(:disabled), .side-item.open .side-more { background: color-mix(in srgb, var(--rail-ink) 12%, transparent); color: var(--rail-ink); }
+.side-menu { top: calc(100% + 2px); left: 8px; right: 4px; min-width: 0; z-index: 6; }
+.fmenu-item.danger-item, .fmenu-item.danger-item svg, .fmenu-item[data-act="list-delete"], .fmenu-item[data-act="list-delete"] svg { color: var(--stop); }
+.title-form { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.title-form .title-input { flex: 1 1 260px; }
+.list-chips .list-form { display: inline-flex; align-items: center; gap: 2px; }
+.list-del { width: 32px; height: 32px; color: var(--stop); }
+/* While a list's name is being edited on a phone, ⋯ and Select step aside so the field and its Delete fit */
+.list-bar:has(.list-chips .list-form) .list-tools { display: none; }
+.list-del:hover:not(:disabled) { background: var(--stop-soft); color: var(--stop); }
 .empty, .next-card, .quick-add { border-width: 1px; }
 @media (min-width: 1400px) {
   .mini-in { max-width: 760px; }
@@ -839,6 +883,40 @@ body.reordering .side .list-chip:not(.on) { box-shadow: inset 0 0 0 1.5px var(--
 .pick > span:first-child { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .pick .muted { font-size: var(--fs-sm); }
 .pick-go { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--accent); flex: none; }
+/* The running timer: Paced's color band across the top, with the clock inside a big pace ring */
+.focus:has(.fband) { padding-top: 0; }
+.focus-in:has(> .fband) { padding-top: 0; }
+.fband { display: grid; gap: 18px; padding: calc(14px + env(safe-area-inset-top, 0px)) 0 32px; background: var(--rail); color: var(--rail-ink); box-shadow: 0 0 0 100vmax var(--rail); clip-path: inset(0 -100vmax); }
+.fband :focus-visible { outline-color: var(--rail-hi); }
+.fband .hero { padding-block: 4px 0; }
+.fband .hero-task, .fband .eyebrow, .fband .est-line, .fband .fstatus, .fband .fbar-title { color: color-mix(in srgb, var(--rail-ink) 72%, transparent); }
+.fband .est-line.over { color: #E9AC4F; } /* soft amber on the band in both themes */
+.fband .timer { color: var(--rail-ink); }
+.fband .timer.paused { color: color-mix(in srgb, var(--rail-ink) 55%, transparent); }
+.fband .fbar .btn.text { color: var(--rail-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rail-ink) 30%, transparent); }
+.fband .fbar .btn.text:hover:not(:disabled) { background: color-mix(in srgb, var(--rail-ink) 10%, transparent); }
+.fband .fbar-end > .icon-btn { color: color-mix(in srgb, var(--rail-ink) 80%, transparent); }
+.fband .fbar-end > .icon-btn:hover:not(:disabled), .fband .fbar-end > .icon-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--rail-ink) 12%, transparent); color: var(--rail-ink); }
+.fband .btn.primary { background: var(--rail-ink); color: var(--rail); }
+.fband .btn.tonal { background: color-mix(in srgb, var(--rail-ink) 14%, transparent); color: var(--rail-ink); }
+.dial { position: relative; width: min(300px, 78vw); aspect-ratio: 1; margin-top: 14px; display: grid; place-items: center; }
+.dial-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dial-ring circle { stroke-width: 2.6; }
+.dial-ring .ring-track { stroke: color-mix(in srgb, var(--rail-ink) 16%, transparent); }
+.dial-ring .ring-fill { stroke: var(--rail-hi); transition: stroke-dasharray .9s linear; }
+.dial-ring .ring-fill.over { stroke: color-mix(in srgb, #E9AC4F 60%, transparent); } /* past the plan: a soft amber hint, never alarming */
+.dial-in { position: relative; display: grid; justify-items: center; gap: 6px; }
+.dial .timer { margin: 0; font-size: clamp(52px, 17vw, 76px); }
+.dial .timer.long { font-size: clamp(40px, 12.5vw, 56px); }
+.dial .est-line { max-width: 70%; margin: 0 auto; font-size: var(--fs-xs); }
+@media (min-width: 1000px) {
+  .fband { padding-top: 20px; padding-bottom: 40px; }
+  .focus .fband .hero { padding-block: clamp(8px, 4vh, 40px) 0; }
+  .focus .dial { width: 360px; margin-top: 18px; }
+  .focus .dial .timer { font-size: 92px; }
+  .focus .dial .timer.long { font-size: 68px; }
+  .focus .dial .est-line { font-size: var(--fs-sm); }
+}
 .breakscreen { display: grid; justify-items: center; text-align: center; gap: 14px; padding-top: 10vh; }
 .breakscreen p { max-width: 36ch; margin: 0; }
 
@@ -973,13 +1051,28 @@ body.reordering .side .list-chip:not(.on) { box-shadow: inset 0 0 0 1.5px var(--
 .swatch.on { color: var(--ink); font-weight: 700; }
 .swatch.on i { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-/* Sign-in */
-.auth-form { gap: 6px; }
+/* Sign-in: Paced's color band with the logo and title, and one narrow card overlapping its edge, all centered */
+body.auth-screen .app, body.wide.auth-screen .app { max-width: 440px; margin: 0 auto; padding-top: 0; }
+.auth-band { display: grid; justify-items: center; gap: 6px; padding: calc(48px + env(safe-area-inset-top, 0px)) 0 76px; text-align: center; color: var(--rail-ink); position: relative; isolation: isolate; }
+.auth-band::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -100vmax; right: -100vmax; background: var(--rail); } /* full width, without seams at the column edges */
+html:has(body.auth-screen), body.auth-screen { overflow-x: clip; }
+.auth-brand { color: var(--rail-ink); font-size: 24px; gap: 10px; }
+.auth-brand svg { width: 32px; height: 32px; }
+.auth-brand svg .bg { fill: var(--rail-ink); }
+.auth-brand svg path { stroke: var(--rail); }
+.auth-brand svg circle { fill: var(--rail); }
+.auth-band h1 { margin: 22px 0 0; color: var(--rail-ink); }
+.auth-band .sub { margin: 0; color: color-mix(in srgb, var(--rail-ink) 75%, transparent); }
+.auth-band :focus-visible { outline-color: var(--rail-hi); }
+@media (min-width: 1000px) { .auth-band { padding-top: 72px; } }
+.auth-form { position: relative; margin-top: -48px; padding: 24px; gap: 6px; border-width: 1px; box-shadow: 0 1px 2px rgba(20, 24, 32, .06), 0 12px 32px rgba(20, 24, 32, .12); }
+.auth-form .label:first-child { margin-top: 0; }
 .auth-form .label { margin: 8px 0 2px; }
 .auth-form .btn.big { margin-top: 12px; width: 100%; }
 .auth-forgot { justify-self: center; }
 .ok-note { color: var(--zone); font-size: var(--fs-sm); margin: 8px 0 0; }
-.auth-foot { display: grid; justify-items: center; gap: 8px; margin-top: 18px; text-align: center; }
+.auth-foot { display: grid; justify-items: center; gap: 10px; margin-top: 24px; text-align: center; font-size: var(--fs-sm); }
+.auth-foot .muted { font-size: var(--fs-xs); }
 .auth-foot p { margin: 0; }
 
 .toast {
@@ -1300,7 +1393,7 @@ function methodStats() {
 
 /* Look and feel: accent color and light/dark, saved with your account. [light accent, text on it, soft tint] / same for dark. */
 const COLORS = {
-  teal: { name: 'Teal', light: ['#0F766E', '#FFFFFF', '#DDF3EF'], dark: ['#5EEAD4', '#042F2E', '#123B37'] },
+  teal: { name: 'Teal', light: ['#0F766E', '#FFFFFF', '#DDF3EF'], dark: ['#5CCDBC', '#042F2E', '#163F3A'] },
   ink: { name: 'Ink', light: ['#1F1F1F', '#FFFFFF', '#F1F3F4'], dark: ['#E3E3E3', '#131314', '#2A2B2D'] },
   blue: { name: 'Blue', light: ['#1A73E8', '#FFFFFF', '#E8F0FE'], dark: ['#8AB4F8', '#0B1E3F', '#233350'] },
   purple: { name: 'Purple', light: ['#6B3FC4', '#FFFFFF', '#ECE4FA'], dark: ['#B79CFF', '#1E1035', '#2B2147'] },
@@ -1314,7 +1407,9 @@ function applyLook() {
   let el = document.getElementById('look-vars');
   if (!el) { el = document.createElement('style'); el.id = 'look-vars'; document.body.appendChild(el); } // after the page's own styles, so it wins
   const v = ([a, ink, soft]) => `--accent:${a};--accent-ink:${ink};--accent-soft:${soft};`;
-  el.textContent = `:root{${v(c.light)}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${v(c.dark)}}}:root[data-theme="dark"]{${v(c.dark)}}`;
+  const rail = (mix, base) => `--rail:color-mix(in srgb, ${c.light[0]} ${mix}%, ${base});`;
+  const L = v(c.light) + rail(62, '#031513'), D = v(c.dark) + rail(44, '#06100F');
+  el.textContent = `:root{${L}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${D}}}:root[data-theme="dark"]{${D}}`;
   // The browser tab icon: the same metronome as the header, in your color.
   const mark = ICON.mark.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')
     .replace('aria-hidden="true">', `><style>.bg{fill:${c.light[0]}}</style>`);
@@ -1942,6 +2037,7 @@ function renderMain() {
   $('#topbar').innerHTML = state.ready && Store.mode !== 'signin' && onMainScreen() ? topbarHTML() : '';
   renderNext();
   if (!state.ready) { main.innerHTML = '<div class="loading"><span class="pulse"></span>Loading your tasks…</div>'; return; }
+  document.body.classList.toggle('auth-screen', Store.mode === 'signin'); // no sidebar there, so the page centers in the whole window
   if (Store.mode === 'signin') { main.innerHTML = authHTML(); return; }
   if (state.view === 'archive') state.view = 'home';
   // Redrawing the list mustn't lose what you're typing into a task you're editing there.
@@ -1961,9 +2057,11 @@ function renderMain() {
 
 function authHTML() {
   const a = state.auth, up = a.mode === 'signup';
-  return `<div class="brand-row"><div class="brand">${ICON.mark}Paced</div></div>
-  <h1>${up ? 'Create your account' : 'Sign in'}</h1>
-  <p class="sub">See your tasks on any computer or phone.</p>
+  return `<div class="auth-band">
+    <div class="brand auth-brand">${ICON.mark}<span class="brand-name">Paced</span></div>
+    <h1>${up ? 'Create your account' : 'Sign in'}</h1>
+    <p class="sub">See your tasks on any computer or phone.</p>
+  </div>
   <form class="panel auth-form" id="auth-form">
     <label class="label" for="auth-email">Email</label>
     <input id="auth-email" class="text-input" type="email" autocomplete="username" required value="${esc(a.email)}">
@@ -2322,7 +2420,7 @@ function todayRingHTML(compact) {
   const { worked, total } = todayPace();
   if (total < 60) return '';
   const short = sec => sec < 60 ? '0 min' : fmtMin(sec / 60), words = `${short(worked)} of ${short(total)}`;
-  return `<button class="today-ring${compact ? ' compact' : ''}" data-act="show-today" title="Today: ${words} worked" aria-label="Today: ${words} worked. Open Today.">${ringSVG(worked / total, compact ? 26 : 30, 3)}<span><b>${short(worked)}</b> of ${short(total)}${compact ? '' : '<small>worked today</small>'}</span></button>`;
+  return `<button class="today-ring${compact ? ' compact' : ''}" data-act="show-today" title="Today: ${words} worked" aria-label="Today: ${words} worked. Open Today.">${ringSVG(worked / total, compact ? 26 : 30, 3)}<span>${compact ? `<b>${short(worked)}</b> of ${short(total)}` : `<i><b>${short(worked)}</b> of ${short(total)}</i><small>worked today</small>`}</span></button>`;
 }
 function topbarHTML() {
   const tab = (v, label, dot) => `<button class="tab" role="tab" data-act="show-${v}" aria-selected="${state.view === v}" aria-controls="main">${label}${dot ? '<span class="tab-dot" title="Yesterday left something unfinished"></span>' : ''}</button>`;
@@ -2375,7 +2473,8 @@ function nextHTML() {
     <button class="btn primary" data-act="next-start" data-id="${x.t.id}" data-step="${x.st.id}">${ICON.play}Start</button></div>`;
 }
 function renderNext() {
-  const el = $('#next'), html = state.ready && Store.mode !== 'signin' && state.view === 'today' ? nextHTML() : '';
+  const el = $('#next'), card = state.ready && Store.mode !== 'signin' && state.view === 'today' ? nextHTML() : '';
+  const html = card && isWide() ? `<h1 class="page-title">Today</h1>${card}` : card; // on a computer the page title sits above Next up, as on Tasks
   el.hidden = !html;
   el.innerHTML = html;
 }
@@ -3151,7 +3250,11 @@ function sideHTML() {
   const count = id => activeTasks().filter(t => listOf(t) === id).length;
   const nav = (view, icon, label, dot) => `<button class="side-row${v === view ? ' on' : ''}" data-act="show-${view}"${v === view ? ' aria-current="page"' : ''}>${icon}<span>${label}</span>${dot ? '<span class="tab-dot" title="Yesterday left something unfinished"></span>' : ''}</button>`;
   const form = `<form class="list-form" id="list-form"><input id="list-name" class="text-input" maxlength="40" placeholder="List name" value="${esc(edit?.id ? listName(edit.id) : '')}" autocomplete="off" aria-label="${edit?.id ? 'New name for the list' : 'Name of the new list'}"></form>`;
-  const list = (id, name) => edit?.id && edit.id === id ? form : `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
+  const sideMenu = id => state.sideMenu === id ? `<div class="fmenu list-menu side-menu" role="menu" aria-label="Options for ${esc(listName(id))}">
+      <button class="fmenu-item" role="menuitem" data-act="list-rename" data-v="${id}">${ICON.edit}<span>Rename list</span></button>
+      <button class="fmenu-item danger-item" role="menuitem" data-act="list-delete" data-v="${id}">${ICON.trash}<span>Delete list</span></button></div>` : '';
+  const item = (id, name) => !id ? list(id, name) : `<div class="side-item${state.sideMenu === id ? ' open' : ''}">${list(id, name)}<button class="icon-btn side-more" data-act="side-list-menu" data-v="${id}" title="List options" aria-label="Options for ${esc(name)}" aria-haspopup="menu" aria-expanded="${state.sideMenu === id}">${ICON.more}</button>${sideMenu(id)}</div>`;
+  const list = (id, name) => `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}"${id ? ' title="Double-click to rename"' : ''}>${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
   return `<div class="side-in">
     <div class="brand side-brand">${ICON.mark}<span class="brand-name">Paced</span></div>
     ${todayRingHTML(false)}
@@ -3160,7 +3263,7 @@ function sideHTML() {
     </div>
     <div class="side-group">
       <div class="side-label">Lists</div>
-      ${list(null, 'My tasks')}${ls.map(l => list(l.id, l.name)).join('')}
+      ${item(null, 'My tasks')}${ls.map(l => item(l.id, l.name)).join('')}
       ${edit && !edit.id ? form : `<button class="side-row side-new" data-act="list-new">${ICON.plus}<span>New list</span></button>`}
     </div>
     <div class="side-foot"><button class="side-row" data-act="open-look">${ICON.gear}<span>Settings</span></button></div>
@@ -3177,8 +3280,13 @@ function renderSide() {
 }
 function listBarHTML() {
   const ls = userLists(), cur = state.listId || null, edit = state.listEdit;
+  const n = shownTasks().length, sum = `<p class="list-sum">${n ? `${n} ${n === 1 ? 'task' : 'tasks'}` : 'No tasks yet'}</p>`;
+  // A list you made is renamed by clicking its name, which turns into the field right there.
+  const title = !cur ? `<h1 class="page-title">${esc(listName(cur))}</h1>`
+    : edit?.id === cur ? `<form class="list-form title-form" id="list-form"><input id="list-name" class="title-input" maxlength="40" placeholder="List name" value="${esc(listName(cur))}" autocomplete="off" aria-label="New name for the list"><button type="button" class="btn danger" data-act="list-delete" data-v="${cur}" title="Delete this list" aria-label="Delete this list">${ICON.trash}Delete list</button></form>`
+    : `<h1 class="page-title"><button class="title-btn" data-act="list-rename" title="Rename this list">${esc(listName(cur))}${ICON.edit}</button></h1>`;
   if (isWide()) return `<div class="list-bar">
-    <h1 class="page-title">${esc(listName(cur))}</h1>
+    <div class="list-head">${title}${sum}</div>
     <div class="list-tools">
       ${cur ? `<span class="list-more"><button class="icon-btn" data-act="list-menu" title="List options" aria-label="Options for ${esc(listName(cur))}" aria-haspopup="menu" aria-expanded="${!!state.listMenu}">${ICON.more}</button>${state.listMenu ? `<div class="fmenu list-menu" role="menu" aria-label="List options">
       <button class="fmenu-item" role="menuitem" data-act="list-rename">${ICON.edit}<span>Rename list</span></button>
@@ -3187,8 +3295,8 @@ function listBarHTML() {
     </div>
   </div>`;
   const count = id => activeTasks().filter(t => listOf(t) === id).length;
-  const chip = (id, name) => `<button class="list-chip${cur === id ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${esc(name)}<span class="list-count">${count(id)}</span></button>`;
-  const form = `<form class="list-form" id="list-form"><input id="list-name" class="text-input" maxlength="40" placeholder="List name" value="${esc(edit?.id ? listName(edit.id) : '')}" autocomplete="off" aria-label="${edit?.id ? 'New name for the list' : 'Name of the new list'}"></form>`;
+  const chip = (id, name) => `<button class="list-chip${cur === id ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}"${id && cur === id ? ' title="Tap again to rename"' : ''}>${esc(name)}<span class="list-count">${count(id)}</span></button>`;
+  const form = `<form class="list-form" id="list-form"><input id="list-name" class="text-input" maxlength="40" placeholder="List name" value="${esc(edit?.id ? listName(edit.id) : '')}" autocomplete="off" aria-label="${edit?.id ? 'New name for the list' : 'Name of the new list'}">${edit?.id ? `<button type="button" class="icon-btn list-del" data-act="list-delete" data-v="${edit.id}" title="Delete this list" aria-label="Delete this list">${ICON.trash}</button>` : ''}</form>`;
   const menu = state.listMenu && cur ? `<div class="fmenu list-menu" role="menu" aria-label="List options">
       <button class="fmenu-item" role="menuitem" data-act="list-rename">${ICON.edit}<span>Rename list</span></button>
       <button class="fmenu-item" role="menuitem" data-act="list-delete">${ICON.trash}<span>Delete list</span></button></div>` : '';
@@ -3231,7 +3339,8 @@ function deleteList(id) {
   const before = userLists(), gone = [...state.tasks.values()].filter(t => t.listId === id).map(clone);
   gone.forEach(t => { clearActiveIf(a => a.taskId === t.id); removeTask(t.id); });
   state.meta.lists = before.filter(l => l.id !== id);
-  saveMeta(); setList(null);
+  saveMeta();
+  if ((state.listId || null) === id) setList(null); else { state.sideMenu = null; render(); }
   toast(`List deleted${gone.length ? ` with ${gone.length} ${gone.length === 1 ? 'task' : 'tasks'}` : ''}`, 'Undo', () => { state.meta.lists = before; saveMeta(); gone.forEach(saveTask); setList(id); });
 }
 
@@ -3316,7 +3425,7 @@ function todayHTML() {
     </span>
   </div>
   ${rows ? `<ul class="tasks plan-rows drag-list" aria-label="Today’s plan. Drag a task to change the order.">${rows}</ul>`
-    : `<p class="empty-line">${list.length ? 'Nothing planned yet. Press + on a task below to add it.' : 'Only timed tasks go on your plan. Give a task minutes, like “essay 45m”, or open it and press Time this task.'}</p>`}
+    : `<p class="empty-line plan-empty">${list.length ? 'Nothing planned yet. Press + on a task below to add it.' : 'Only timed tasks go on your plan. Give a task minutes, like “essay 45m”, or open it and press Time this task.'}</p>`}
   ${rest.length ? `<h2 class="section-head">Add to today</h2>
   <ul class="tasks plan-list">${rest.map(t => {
     const parts = taskLine(t, null);
@@ -4192,7 +4301,7 @@ function focusBody() {
   const title = s.active?.batch ? 'Quick tasks' : state.tasks.get(focusTaskId())?.title;
   if (state.ask?.type === 'estimate') return fbar(title, true) + estimateHTML();
   const pick = state.ask?.type === 'method' ? methodPickHTML(s) : '';
-  if (s.active) return fbar(s.active.batch ? 'Quick tasks' : '', true) + pick + runningHTML(); // the task's name is above the step
+  if (s.active) return runningHTML(fbar(s.active.batch ? 'Quick tasks' : '', true), pick); // the task's name is above the step
   return fbar(title, true) + pick + betweenHTML();
 }
 
@@ -4467,10 +4576,15 @@ function idleAskHTML(a, st) {
 // The big clock counts down to the plan, then shows the time spent; it never shows how far over you are.
 const timerLabel = (target, over) => target == null || over ? 'Time spent on this step' : 'Time left on this step';
 
-function runningHTML() {
+// The big pace ring around the clock: it fills as the step's time goes, and turns soft amber past it.
+function dialHTML(frac, over, timed) {
+  const f = timed ? clamp(frac, 0, 1) * 100 : 0;
+  return `<svg class="dial-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-track" cx="50" cy="50" r="47" fill="none"/>${timed ? `<circle class="ring-fill${over ? ' over' : ''}" data-tick="dial" cx="50" cy="50" r="47" fill="none" pathLength="100" stroke-linecap="round" stroke-dasharray="${f.toFixed(2)} 100" transform="rotate(-90 50 50)"/>` : ''}</svg>`;
+}
+function runningHTML(top = '', pick = '') {
   const m = state.meta, s = m.session, a = s.active;
   const t = state.tasks.get(a.taskId), st = findStep(a.taskId, a.stepId);
-  if (!t || !st) return betweenHTML();
+  if (!t || !st) return top + pick + betweenHTML();
   const idx = t.steps.indexOf(st) + 1, el = elapsedSec(a), paused = !!a.pausedAt;
   const as = assess(m);
   const target = targetSec(a, st);
@@ -4483,20 +4597,22 @@ function runningHTML() {
   const owner = a.batch ? listOwner(a, st.id) : t;
   const hero = `${owner && owner.title !== st.title ? `<div class="hero-task">${esc(owner.title)}</div>` : ''}<h2 class="step-name">${esc(st.title)}</h2>
     <div class="eyebrow">${[where, paused ? (a.idlePaused ? 'Paused while you’re idle' : 'Paused') : ''].filter(Boolean).join(' · ')}</div>
-    <div class="timer${paused ? ' paused' : ''}${over ? ' over' : ''}" data-tick="timer" role="timer" aria-label="${timerLabel(target, over)}">${clockHTML(target == null || over ? el : target - el)}</div>
-    <div class="est-line${over ? ' over' : ''}" data-tick="estline">${planLine(a, st, el)}</div>
-    ${target ? `<span class="bar" aria-hidden="true"><i data-tick="prog" class="${over ? 'over' : ''}" style="width:${pct.toFixed(1)}%"></i></span>` : ''}`;
+    <div class="dial">${dialHTML(pct / 100, over, !!target)}<div class="dial-in">
+      <div class="timer${paused ? ' paused' : ''}${over ? ' over' : ''}${fmtClock(target == null || over ? el : target - el).length > 5 ? ' long' : ''}" data-tick="timer" role="timer" aria-label="${timerLabel(target, over)}">${clockHTML(target == null || over ? el : target - el)}</div>
+      <div class="est-line${over ? ' over' : ''}" data-tick="estline">${planLine(a, st, el)}</div>
+    </div></div>`;
   const type = state.ask?.type;
-  if (type === 'timeup') return `<div class="hero">${hero}</div>${timeUpHTML(s, st, canSkip, target)}${idleAskHTML(a, st)}${a.list ? listPanelHTML(t, a) : ''}`;
-  if (type === 'forgot') return `<div class="hero">${hero}</div>${forgotHTML(target)}`;
-  if (type === 'away') return `<div class="hero">${hero}</div>${awayHTML(st)}`;
-  return `<div class="hero">${hero}
+  // The clock sits in Paced's color band at the top; the questions and steps follow on the page below.
+  const band = inner => `<div class="fband">${top}<div class="hero">${hero}${inner}</div></div>${pick}`;
+  if (type === 'timeup') return `${band('')}${timeUpHTML(s, st, canSkip, target)}${idleAskHTML(a, st)}${a.list ? listPanelHTML(t, a) : ''}`;
+  if (type === 'forgot') return `${band('')}${forgotHTML(target)}`;
+  if (type === 'away') return `${band('')}${awayHTML(st)}`;
+  return `${band(`
     <div class="actions">
       <button class="btn primary big" data-act="step-done">${ICON.check}Done</button>
       <button class="btn tonal big" data-act="step-pause">${paused ? ICON.play + 'Resume' : ICON.pause + 'Pause'}</button>
     </div>
-    ${breakPlan(as, s) ? '' : quietStatusHTML(as, s)}
-  </div>
+    ${breakPlan(as, s) ? '' : quietStatusHTML(as, s)}`)}
   ${idleAskHTML(a, st)}
   ${type === 'split' ? splitHTML(st, el) : state.jotOpen ? jotHTML() : ''}
   ${breakPlan(as, s) ? statusHTML(as, s) : ''}
@@ -6177,6 +6293,7 @@ document.addEventListener('click', e => {
   }
   if (state.selMenu && !e.target.closest('.sel-pop')) { state.selMenu = null; renderSelbar(); if (!b) return; }
   if (state.listMenu && b?.dataset.act !== 'list-menu' && !e.target.closest('.list-menu')) { state.listMenu = false; if (!b) { render(); return; } }
+  if (state.sideMenu && b?.dataset.act !== 'side-list-menu' && !e.target.closest('.side-menu')) { state.sideMenu = null; if (!b) { render(); return; } }
   if (state.planMenu && b?.dataset.act !== 'plan-menu') { state.planMenu = false; if (!b) { render(); return; } }
   if (!b || b.disabled) return;
   // Finish any edit in progress first (this saves it), so the screen can redraw after the action.
@@ -6255,11 +6372,13 @@ document.addEventListener('click', e => {
     case 'msel-move': selApply(n => `Moved ${n} to ${listName(v || null)}`, ids => ids.forEach(x => { const t = state.tasks.get(x); t.listId = v || null; saveTask(t); })); break;
     case 'msel-done': selApply(n => `${n} completed`, ids => ids.forEach(completeTask)); break;
     case 'msel-del': selApply(n => `${n} deleted`, ids => ids.forEach(deleteTask)); break;
-    case 'list-pick': if (state.view !== 'home') { closeEditor(true); state.view = 'home'; } setList(v); $(`#main [data-act="list-pick"][data-v="${v}"]`)?.focus(); break;
+    case 'list-pick': if (v && state.view === 'home' && (state.listId || '') === v && !state.listEdit) { state.listEdit = { id: v }; state.listMenu = false; render(); $('#list-name')?.select(); break; }
+      if (state.view !== 'home') { closeEditor(true); state.view = 'home'; } setList(v); $(`#main [data-act="list-pick"][data-v="${v}"]`)?.focus(); break;
     case 'list-new': state.listEdit = { id: null }; state.listMenu = false; if (state.view !== 'home') { state.view = 'home'; } render(); $('#list-name')?.focus(); break;
-    case 'list-rename': state.listEdit = { id: state.listId }; state.listMenu = false; render(); $('#list-name')?.select(); break;
+    case 'list-rename': { const id = v || state.listId; state.sideMenu = null; if (state.view !== 'home' || state.listId !== id) { closeEditor(true); state.view = 'home'; setList(id); } state.listEdit = { id }; state.listMenu = false; render(); $('#list-name')?.select(); break; }
+    case 'side-list-menu': state.sideMenu = state.sideMenu === v ? null : v; state.listMenu = false; render(); $(state.sideMenu ? '.side-menu .fmenu-item' : `.side [data-act="side-list-menu"][data-v="${v}"]`)?.focus(); break;
     case 'list-menu': state.listMenu = !state.listMenu; render(); $(state.listMenu ? '#main .list-menu .fmenu-item' : '#main [data-act="list-menu"]')?.focus(); break;
-    case 'list-delete': if (state.listId) deleteList(state.listId); break;
+    case 'list-delete': { const id = v || state.listId; state.listEdit = null; state.listMenu = false; state.sideMenu = null; if (id) deleteList(id); break; }
     case 'plan-today': {
       const t = state.tasks.get(id); if (!t) break;
       setPlan(id, dateKey(), null); render();
@@ -6651,6 +6770,14 @@ document.addEventListener('toggle', e => {
   if (e.target.id === 'method-details') state.methodOpen = e.target.open;
 }, true);
 
+// Right-clicking a list you made in the sidebar opens its options, like a file in a folder.
+document.addEventListener('contextmenu', e => {
+  const row = e.target.closest('.side .side-item');
+  if (!row) return;
+  e.preventDefault();
+  const id = row.querySelector('[data-act="side-list-menu"]').dataset.v;
+  state.sideMenu = id; state.listMenu = false; render(); $('.side-menu .fmenu-item')?.focus();
+});
 document.addEventListener('keydown', e => {
   const el = e.target;
   // Ctrl+Shift+D (or ⌘⇧D) opens the tester panel. For everyone else it stays the browser's own shortcut.
@@ -6728,6 +6855,7 @@ document.addEventListener('keydown', e => {
     if (state.sel) { selEnd(); $('#main [data-act="select-start"]')?.focus(); return; }
     if (state.listEdit) { state.listEdit = null; render(); $('#main [data-act="list-new"], #main [data-act="list-menu"]')?.focus(); return; }
     if (state.listMenu) { state.listMenu = false; render(); $('#main [data-act="list-menu"]')?.focus(); return; }
+    if (state.sideMenu) { const id = state.sideMenu; state.sideMenu = null; render(); $(`.side [data-act="side-list-menu"][data-v="${id}"]`)?.focus(); return; }
     if (state.planMenu) { state.planMenu = false; render(); $('#main [data-act="plan-menu"]')?.focus(); return; }
     if (daySel) { daySel = null; renderDay('quiet'); return; }
     if ((state.layer || state.editing) && state.duePick) { const q = state.duePick.plan ? '#plan-toggle' : '#due-toggle'; state.duePick = null; renderDue(q); return; }
@@ -6851,13 +6979,13 @@ function showClocks() {
     const st = findStep(a.taskId, a.stepId), el = elapsedSec(a), target = targetSec(a, st);
     const over = target != null && el > target, v = target == null || over ? el : target - el;
     document.querySelectorAll('[data-tick="timer"]').forEach(n => {
-      if (n.textContent !== fmtClock(v)) n.innerHTML = clockHTML(v);
+      if (n.textContent !== fmtClock(v)) { n.innerHTML = clockHTML(v); n.classList.toggle('long', fmtClock(v).length > 5); }
       if (n.classList.contains('over') !== over) { n.classList.toggle('over', over); n.setAttribute('aria-label', timerLabel(target, over)); }
     });
     const line = $('[data-tick="estline"]');
     if (line) { line.textContent = planLine(a, st, el); line.classList.toggle('over', over); }
-    const bar = $('[data-tick="prog"]');
-    if (bar && target) { bar.style.width = Math.min(100, el / target * 100).toFixed(1) + '%'; bar.classList.toggle('over', el > target); }
+    const dial = $('[data-tick="dial"]');
+    if (dial && target) { dial.setAttribute('stroke-dasharray', `${Math.min(100, el / target * 100).toFixed(2)} 100`); dial.classList.toggle('over', over); }
   }
   if (m.brk) {
     const left = (m.brk.until - Date.now()) / 1000;
