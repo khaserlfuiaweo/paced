@@ -1057,6 +1057,41 @@ body.wide #main .my-tasks { margin-top: 16px; }
 #main .sessions > li + li { border-top: none; }
 #main .sessions > li + li::before { content: ""; display: block; margin: 0 8px; border-top: 1px solid var(--line); }
 #main .session-day:first-of-type { margin-top: 12px; }
+/* The day header: Paced's own top of the Tasks page, in the rail color */
+.day-hero { display: grid; gap: 16px; margin-bottom: 20px; padding: 22px 24px; border-radius: var(--r-lg); background: var(--rail); color: var(--rail-ink); box-shadow: 0 8px 24px color-mix(in srgb, var(--rail) 25%, transparent); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.hero-words { display: grid; gap: 2px; min-width: 0; }
+.hero-date { font-size: var(--fs-sm); font-weight: 600; color: color-mix(in srgb, var(--rail-ink) 72%, transparent); letter-spacing: .01em; }
+.hero-pace { font: 700 30px/1.15 var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hero-pace b { color: var(--rail-hi); font-weight: 800; }
+.hero-sub { font-size: var(--fs-sm); color: color-mix(in srgb, var(--rail-ink) 72%, transparent); }
+.hero-ring { flex: none; display: grid; place-items: center; width: 80px; height: 80px; padding: 0; border: none; border-radius: 50%; background: none; color: inherit; }
+.hero-ring:hover { background: color-mix(in srgb, var(--rail-ink) 8%, transparent); }
+.hero-ring .ring-track { stroke: color-mix(in srgb, var(--rail-ink) 18%, transparent); }
+.hero-ring .ring-fill { stroke: var(--rail-hi); }
+.hero-next { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 12px 12px 12px 16px; border-radius: var(--r-md); background: color-mix(in srgb, var(--rail-ink) 10%, transparent); }
+.hero-next-text { flex: 1 1 180px; min-width: 0; display: grid; gap: 1px; }
+.hero-next-text small { font-size: var(--fs-xs); font-weight: 600; color: color-mix(in srgb, var(--rail-ink) 70%, transparent); text-transform: uppercase; letter-spacing: .05em; }
+.hero-next-text b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.hero-go { background: var(--rail-ink); color: var(--rail); }
+.btn.hero-alt { background: transparent; color: var(--rail-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rail-ink) 35%, transparent); }
+.day-hero :focus-visible { outline-color: var(--rail-hi); }
+/* On phones the header grows out of the teal band at the top, so the two read as one */
+@media (max-width: 999px) {
+  .day-hero { margin: -21px calc(-1 * var(--side-l)) 20px calc(-1 * var(--side-r)); padding: 9px max(20px, var(--side-l)) 20px; border-radius: 0 0 var(--r-lg) var(--r-lg); box-shadow: none; }
+  .hero-pace { font-size: 26px; }
+  .hero-ring { width: 68px; height: 68px; }
+  .hero-ring svg { width: 60px; height: 60px; }
+}
+/* Group headings: what's for today, this week, later */
+.group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 4px 10px; }
+.group-head h2 { margin: 0; font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.group-head span { font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+#main .group-head + .tasks { margin-top: 0; }
+#main .quick-add + .group-head, #main .quick-run + .group-head { margin-top: 20px; }
+/* A timed task's length as a bar, filled as its steps get done */
+.tbar { display: inline-block; width: calc(var(--len) * 120px); height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 30%, var(--surface)); overflow: hidden; vertical-align: middle; }
+.tbar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 /* Nudges on Tasks: one quiet card above the add box */
 .nudge { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px; padding: 12px 12px 12px 16px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-left: 4px solid var(--accent); border-radius: var(--r-md); }
 .nudge > svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
@@ -2178,7 +2213,7 @@ function todayRingHTML(compact) {
 function topbarHTML() {
   const tab = (v, label, dot) => `<button class="tab" role="tab" data-act="show-${v}" aria-selected="${state.view === v}" aria-controls="main">${label}${dot ? '<span class="tab-dot" title="Yesterday left something unfinished"></span>' : ''}</button>`;
   return `<div class="brand-row"><div class="brand">${ICON.mark}<span class="brand-name">Paced</span></div>
-    <div class="row-actions">${todayRingHTML(true)}<button class="icon-btn" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}</button></div></div>
+    <div class="row-actions"><button class="icon-btn" data-act="open-look" title="Settings" aria-label="Settings">${ICON.gear}</button></div></div>
     <div class="tabs" role="tablist" aria-label="Views">${tab('home', 'Tasks')}${tab('today', 'Today', state.view !== 'today' && !!carryOver())}${tab('history', 'History')}</div>`;
 }
 
@@ -2224,6 +2259,60 @@ function nextHTML() {
   return `<div class="next-card"><div class="next-text"><span class="next-eyebrow">Next up</span><b>${esc(x.t.title)}</b>
       ${sub ? `<span>${sub}</span>` : ''}</div>
     <button class="btn primary" data-act="next-start" data-id="${x.t.id}" data-step="${x.st.id}">${ICON.play}Start</button></div>`;
+}
+/* ----- The day header on Tasks: the date, how much of today's time is worked, and the one thing to do next ----- */
+const shortDur = sec => { const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? `${h}h${m % 60 ? ` ${m % 60}m` : ''}` : `${m}m`; };
+function dayHeroHTML() {
+  const m = state.meta, a = m.session?.active, { worked, total } = todayPace();
+  const date = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  const pace = worked >= 60 && total > worked + 59 ? `<b>${shortDur(worked)}</b> of ${shortDur(total)}` : worked >= 60 ? `<b>${shortDur(worked)}</b> worked` : total >= 60 ? `<b>${shortDur(total)}</b> planned` : 'A fresh day';
+  const sub = worked >= 60 && total > worked + 59 ? 'worked today' : worked >= 60 ? 'today, nice going' : total >= 60 ? 'nothing worked yet today' : activeTasks().some(isTimed) ? 'pick what to do today on Today' : 'give a task minutes to plan it in';
+  // What to do now: what's running, then a planned start that slipped by, then a break, then what's next.
+  let next = '';
+  const btn = (act, label, attrs = '', icon = '') => `<button class="btn ${act === 'primary' ? 'hero-go' : 'hero-alt'}" ${attrs}>${icon}${label}</button>`;
+  const sn = !a && !m.brk ? startNudge() : null;
+  if (a) {
+    const st = findStep(a.taskId, a.stepId), t = state.tasks.get(a.taskId);
+    next = `<span class="hero-next-text"><small>${a.pausedAt ? 'Paused' : 'Working on'}</small><b>${esc(st && t && st.title !== t.title ? `${t.title} · ${st.title}` : t?.title || 'Quick tasks')}</b></span>${btn('primary', 'Open timer', 'data-act="focus-open"')}`;
+  } else if (m.brk) {
+    next = `<span class="hero-next-text"><small>On a break</small><b>Back at ${fmtTime(m.brk.until)}</b></span>${btn('primary', 'Open', 'data-act="focus-open"')}`;
+  } else if (sn) {
+    next = `<span class="hero-next-text"><small>Was planned for ${clockAt(sn.due)}</small><b>${esc(sn.b.task.title)}${sn.b.task.steps.length > 1 ? ` · ${esc(sn.st.title)}` : ''}</b></span>
+      ${btn('alt', 'Later', `data-act="nudge-later" data-v="start:${esc(sn.b.item.id)}"`)}${btn('primary', 'Start', `data-act="next-start" data-id="${sn.b.task.id}" data-step="${sn.st.id}"`, ICON.play)}`;
+  } else if (breakNudge()) {
+    next = `<span class="hero-next-text"><small>You’ve been at it about an hour</small><b>Take 5 minutes?</b></span>
+      ${btn('alt', 'Not now', 'data-act="nudge-later" data-v="break"')}${btn('primary', 'Take a break', 'data-act="nudge-break"', ICON.cup)}`;
+  } else {
+    const x = nextUp();
+    if (x?.st) next = `<span class="hero-next-text"><small>Next up${x.st.est ? ` · ${stepMinWords(x.st)}` : ''}</small><b>${esc(x.t.title)}${x.t.steps.length > 1 ? ` · ${esc(x.st.title)}` : ''}</b></span>${btn('primary', 'Start', `data-act="next-start" data-id="${x.t.id}" data-step="${x.st.id}"`, ICON.play)}`;
+  }
+  return `<section class="day-hero" aria-label="Today">
+    <div class="hero-top">
+      <div class="hero-words"><span class="hero-date">${esc(date)}</span><span class="hero-pace">${pace}</span><span class="hero-sub">${esc(sub)}</span></div>
+      <button class="hero-ring" data-act="show-today" title="Open Today" aria-label="Open Today">${ringSVG(total ? worked / total : 0, 72, 7)}</button>
+    </div>
+    ${next ? `<div class="hero-next">${next}</div>` : ''}
+  </section>`;
+}
+/* ----- Tasks grouped by when they matter: Today, This week, Later, then No date ----- */
+const GROUPS = [['today', 'Today'], ['week', 'This week'], ['later', 'Later'], ['none', 'No date']];
+function taskGroup(t) {
+  const today = dateKey(), live = state.meta.session?.active?.taskId === t.id;
+  const d = [t.due, plannedOf(t.id)?.date].filter(Boolean).sort()[0];
+  if (live || (d && d <= today)) return 'today';
+  if (d && d <= addDays(today, 6)) return 'week';
+  return d ? 'later' : 'none';
+}
+function groupsHTML(list, lay) {
+  const by = new Map(GROUPS.map(([k]) => [k, []]));
+  list.forEach(t => by.get(taskGroup(t)).push(t));
+  const used = GROUPS.filter(([k]) => by.get(k).length);
+  const ul = (k, ts) => `<ul class="tasks my-tasks" data-group="${k}" aria-label="${esc(GROUPS.find(g => g[0] === k)[1])}. Drag a task, or press Alt and an arrow key, to move it.">${ts.map(t => taskHTML(t, lay)).join('')}</ul>`;
+  if (used.length < 2) return ul(used[0][0], list); // one group needs no headings
+  return used.map(([k, name]) => {
+    const ts = by.get(k), min = ts.filter(isTimed).reduce((n, t) => n + minLeft(t), 0);
+    return `<div class="group-head"><h2>${name}</h2><span>${ts.length}${min >= 1 ? ` · ${shortDur(min * 60)}` : ''}</span></div>${ul(k, ts)}`;
+  }).join('');
 }
 /* ----- Nudges on the Tasks page: the timer and breaks, for when Paced is used as a plain to-do list ----- */
 const NUDGE_LATE_MIN = 60, NUDGE_SNOOZE_MIN = 15, BREAK_NUDGE = { ticks: 3, spanMin: 55, snoozeMin: 60 };
@@ -2415,11 +2504,11 @@ function homeHTML() {
   if (state.editing && !list.some(t => t.id === state.editing)) state.editing = null;
   const q = quickRun();
   return `${isWide() ? '' : `<h1 class="vh">${esc(listName(state.listId))}</h1>`}
+  ${state.sel ? '' : dayHeroHTML()}
   ${listBarHTML()}
-  ${state.sel ? '' : nudgeHTML()}
   ${quickHTML()}
   ${q ? `<div class="quick-run"><button class="btn text" data-act="start-quick" title="Run these on one timer and tick each off as you go: ${esc(q.map(t => t.title).join(', '))}">${ICON.play}Do all quick tasks <span class="muted-in">· ${q.length} · ${fmtMin(q.reduce((n, t) => n + quickLeft(t), 0))}</span></button></div>` : ''}
-  ${list.length ? `<ul class="tasks my-tasks" aria-label="My tasks. Drag a task, or press Alt and an arrow key, to move it.">${list.map(t => taskHTML(t, lay)).join('')}</ul>`
+  ${list.length ? groupsHTML(list, lay)
     : `<p class="empty-line">No tasks${userLists().length ? ` in ${esc(listName(state.listId))}` : ''} yet. Add one above.</p>`}
   ${doneHTML()}
   `;
@@ -2879,6 +2968,9 @@ function taskHTML(t, lay) {
   const action = !timed ? '' : !total || (!left && !stepsLeft(t).length && !live)
     ? `<button class="btn text" data-act="add-steps" data-id="${t.id}">${total ? 'Add a step' : 'Add steps'}</button>`
     : `<button class="play${live ? ' live' : ''}${live && (!current || a.autoStopped || a.pausedAt) ? ' wait' : ''} start" data-act="focus-task" data-id="${t.id}" title="${live ? 'Open the timer' : 'Start'}" aria-label="${live ? 'Open the timer for' : 'Start'} “${esc(t.title)}”${progress > 0 ? `, ${Math.round(progress * 100)}% done` : ''}">${progress > 0 ? ringSVG(progress, 34, 2.5) : ''}${live ? '<span class="dot"></span>' : ICON.play}</button>`;
+  // A timed task with minutes shows them as a bar: longer for longer tasks, filled as steps get done.
+  const planMin = t.steps.reduce((n, st) => n + (st.est || 0), 0);
+  if (timed && planMin) parts.unshift(`<span class="tbar" style="--len:${Math.max(.2, Math.min(1, planMin / 90)).toFixed(2)}" aria-hidden="true"><i style="width:${Math.round(progress * 100)}%"></i></span>`);
   return `<li class="task" data-id="${t.id}">
     <button class="check" data-act="complete-task" data-id="${t.id}" title="Mark as done" aria-label="Mark “${esc(t.title)}” as done"><span>${ICON.check}</span></button>
     <button class="task-body" data-act="open-task" data-id="${t.id}" aria-label="${esc(t.title)}. Click to change it.">
@@ -3087,7 +3179,6 @@ function sideHTML() {
   const list = (id, name) => `<button class="side-row list-chip${cur === id && v === 'home' ? ' on' : ''}" data-act="list-pick" data-v="${id || ''}" aria-pressed="${cur === id}">${ICON.list}<span>${esc(name)}</span><span class="list-count">${count(id)}</span></button>`;
   return `<div class="side-in">
     <div class="brand side-brand">${ICON.mark}<span class="brand-name">Paced</span></div>
-    ${todayRingHTML(false)}
     <div class="side-group">
       ${nav('home', ICON.check, 'Tasks')}${nav('today', ICON.clock, 'Today', v !== 'today' && !!carryOver())}${nav('history', ICON.history, 'History')}
     </div>
@@ -6045,8 +6136,9 @@ document.addEventListener('pointerdown', e => {
 // Picking a task up shrinks it to its name, so it never covers the list. The other tasks stay put, and a blue line
 // shows where it will land. Near the top or bottom of the window the page scrolls along.
 function liftRow() {
-  const d = rowDrag, rows = listRows();
+  const d = rowDrag, rows = listRows().filter(r => r.parentElement === rowDrag.row.parentElement); // a task moves within its own group
   if (rows.length < 2 && !userLists().length) { rowDrag = null; return; } // nowhere to move it
+  d.ids = rows.map(r => r.dataset.id);
   d.live = true; d.from = rows.indexOf(d.row); d.to = d.from;
   d.row.classList.add('lifted');
   document.body.classList.add('reordering');
@@ -6099,7 +6191,7 @@ function dropRow(cancel) {
   setTimeout(() => { skipClick = false; }, 60);
   if (cancel) return;
   if (d.chip != null) moveToList(d.id, d.chip || null);
-  else if (d.to !== d.from) { if (state.view === 'today') movePlanTo(d.id, d.to); else moveTask(d.id, d.to); }
+  else if (d.to !== d.from) { if (state.view === 'today') movePlanTo(d.id, d.to); else moveTask(d.id, groupSlot(d.ids, d.id, d.to)); }
 }
 // Dropping a task on a list's chip moves it there, to the top of that list, with Undo.
 function moveToList(id, listId) {
@@ -6113,6 +6205,11 @@ function moveToList(id, listId) {
 }
 // Puts a task at a place in your list, numbering the list again so the order is saved.
 // Only the list on screen is renumbered, using the places its tasks already had, so other lists keep their order.
+// A place inside a group, as a place in the whole list: just before the task it lands above, or just after the group's last.
+function groupSlot(ids, id, to) {
+  const others = ids.filter(x => x !== id), all = shownTasks().map(t => t.id).filter(x => x !== id);
+  return others[to] ? all.indexOf(others[to]) : all.indexOf(others[others.length - 1]) + 1;
+}
 function moveTask(id, to) {
   const vis = shownTasks(), slots = vis.map(t => t.order).sort((a, b) => a - b);
   const ids = vis.map(t => t.id).filter(x => x !== id);
@@ -6672,8 +6769,8 @@ document.addEventListener('keydown', e => {
     const row = el.closest?.('#main ul.my-tasks > li.task[data-id]');
     if (row) {
       e.preventDefault();
-      const list = shownTasks(), i = list.findIndex(t => t.id === row.dataset.id), to = i + (e.key === 'ArrowUp' ? -1 : 1);
-      if (to >= 0 && to < list.length) { moveTask(row.dataset.id, to); $(`#main [data-act="open-task"][data-id="${row.dataset.id}"]`)?.focus(); }
+      const ids = [...row.parentElement.children].map(r => r.dataset.id).filter(Boolean), i = ids.indexOf(row.dataset.id), to = i + (e.key === 'ArrowUp' ? -1 : 1);
+      if (to >= 0 && to < ids.length) { moveTask(row.dataset.id, groupSlot(ids, row.dataset.id, to)); $(`#main [data-act="open-task"][data-id="${row.dataset.id}"]`)?.focus(); }
       return;
     }
   }
@@ -6933,7 +7030,7 @@ function tick() {
     if (expireIdleSession()) { render(); return; }
     if (m.session?.active && !m.session.active.pausedAt) checkBreakDue(m.session);
     tickPlan(m);
-    if (state.view === 'home' && !state.editing && !state.listEdit && !state.focusOpen && !state.layer && !drag && !rowDrag) { const had = $('#main .nudge')?.outerHTML || '', now = nudgeHTML(); if ((had && now ? had.replace(/\s+/g, '') !== now.replace(/\s+/g, '') : !!had !== !!now)) renderMain(); }
+    if (state.view === 'home' && !state.editing && !state.listEdit && !state.focusOpen && !state.layer && !drag && !rowDrag) { const had = $('#main .day-hero')?.outerHTML || '', now = dayHeroHTML(); if (had.replace(/\s+/g, '') !== now.replace(/\s+/g, '')) renderMain(); }
     if (!drag && !daySel) renderDay('quiet'); // an open menu keeps its place until you're done with it
     showMinLeft();
     if (state.focusOpen && (m.session || m.brk)) renderFocus();

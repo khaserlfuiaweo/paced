@@ -246,6 +246,16 @@ On 2026-12-01 the owner said it still looked like Google Tasks, and chose a bold
 - **The running timer** (2026-12-01, the owner found it plain): the top of the screen is a full-width band in the rail color, holding the back button, task and step names, the clock in white inside a big pace ring (300px on phones, 360px on computers; fills with the step's time, soft amber past the plan), and Done (white) and Pause (translucent). Questions, steps and notes follow on the warm page below. The break screen and the between-steps screen stay on the page.
 - **Dark mode** (2026-12-01, the owner found teal on black clashed): neutrals carry a slight teal tint (page #0F1514, sheet #18201F), the teal accent is a calmer #5CCDBC, and the rail is made from the *light* accent in both themes (44% into #06100F in dark), so it stays a real deep teal, not a grey-green.
 
+### Day dashboard (2026-12-02)
+The owner said the app still looked like a boring Google Tasks clone, the biggest UI issue. They chose to turn the Tasks page into a day dashboard, changing its shape, not just its colors:
+- **The day header** (`dayHeroHTML`) sits at the top of Tasks, in the rail color. On a computer it's a 16px-cornered card with a soft teal shadow. On phones it grows out of the teal header band with rounded bottom corners.
+  - It shows the date ("Wednesday, December 2") and a big line: "**1h 15m** of 3h" with "worked today", or "**45m** planned", or "A fresh day".
+  - A 72px pace ring on the right opens Today.
+  - Under them, one translucent row holds the thing to do now, in this order: what's running (Open timer), a break in progress, a planned start that slipped by (Later / Start), the break suggestion, then Next up (Start).
+  - This replaces the separate nudge cards and the small today rings in the sidebar and phone header.
+- **Groups:** tasks fall under **Today** (due or planned today, overdue, or running), **This week** (within 6 days), **Later**, and **No date**. Each heading is small uppercase in the accent color, with a count and the minutes left on the right. Headings are skipped when everything falls in one group. Dragging and Alt+arrows move a task within its group (`groupSlot`).
+- **Time bars:** a timed task with minutes shows a 6px bar before its length. The bar grows with the minutes (up to 90 min, then full 120px) and fills as steps get done.
+
 ### Nudges (2026-12-01)
 For using Paced as a to-do list, where the timer gets forgotten. All inline and quiet, never popups:
 - **Time to start** (Tasks page, above the add box): when the first task on today's plan reached its start time within the last hour and nothing is running. "Essay was planned for 10:15", the step and minutes, **Later** (15 min) and **Start**. A card with a 4px accent left edge.
