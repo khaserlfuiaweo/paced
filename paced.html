@@ -262,6 +262,8 @@ body.reordering { cursor: grabbing; user-select: none; -webkit-user-select: none
 .task.lifted .check { height: 40px; }
 .task.lifted .task-body { padding-block: 9px; }
 .task.lifted .task-steps, .task.lifted .task-notes, .task.lifted .task-meta, .task.lifted .task-acts, .task.lifted .task-ask { display: none; }
+.pick-box { position: fixed; z-index: 40; border: 1px solid var(--accent); border-radius: 6px; background: color-mix(in srgb, var(--accent) 12%, transparent); pointer-events: none; }
+body.box-picking { user-select: none; -webkit-user-select: none; cursor: crosshair; }
 .drop-line { position: absolute; left: 40px; right: 8px; z-index: 4; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--accent); pointer-events: none; }
 .drop-line::before { content: ""; position: absolute; left: -6px; top: -3.5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); box-sizing: border-box; }
 body.reordering .list-chip:not(.on) { border-style: dashed; border-color: var(--accent); }
@@ -1592,9 +1594,11 @@ const Store = {
     state.notes = notes;
     state.meta = normMeta(meta);
     speedCache = null;
+    Undo.sync();
   },
 
   write(id, data) {
+    Undo.note(id, data);
     if (this.mode !== 'cloud') { clearTimeout(this.localTimer); this.localTimer = setTimeout(() => this.saveLocal(), 60); return; }
     let q = this.queue.get(id);
     if (!q) { q = { busy: false, next: null }; this.queue.set(id, q); }
@@ -1642,6 +1646,7 @@ const Store = {
       state.notes = new Map((d.notes || []).filter(n => n && n.id).map(n => [n.id, n]));
       state.meta = normMeta(d.meta);
       speedCache = null;
+      Undo.sync();
     } catch (e) {}
   },
 
@@ -1813,6 +1818,76 @@ function saveTask(t) {
 }
 function removeTask(id) { state.tasks.delete(id); speedCache = null; Store.write(id, null); }
 function saveMeta() { Store.write('meta', state.meta); }
+
+/* ----- Ctrl+Z and Ctrl+Y: every change you make to tasks, notes, lists, plans, templates and settings can be undone
+   and redone, one action at a time. Each save passes through here with what it was before. Changes made together
+   (in one click, or typing into one thing within a moment) undo together. The timer's own running state isn't part
+   of it, and a change Paced makes by itself, like the timer finishing a step, drops the undos for that task, so undo
+   never brings back an old copy over newer work. Idea from the opsecdemon777/paced fork. */
+const UNDO_KEYS = ['lists', 'templates', 'plan', 'dayPlans', 'schedules', 'hours', 'look', 'sound', 'idleMin', 'checkMin', 'method'];
+const UNDO_MAX = 100, UNDO_JOIN_MS = 1200, USER_MS = 1500;
+let lastUserAt = 0, lastTypeAt = 0;
+['pointerdown', 'pointerup', 'click', 'keydown', 'input', 'change', 'submit'].forEach(n => addEventListener(n, () => { lastUserAt = Date.now(); }, true));
+addEventListener('input', () => { lastTypeAt = Date.now(); }, true);
+const Undo = {
+  past: [], future: [], open: null, applying: false, known: new Map(), metaShadow: null,
+  metaPart: () => JSON.stringify(UNDO_KEYS.map(k => state.meta[k] ?? null)),
+  tracked: id => id === 'meta' || id.startsWith('t_') || id.startsWith('n_'),
+  // What everything is now, after loading or after another device changed it.
+  sync() {
+    this.known = new Map([...state.tasks.values(), ...state.notes.values()].map(x => [x.id, JSON.stringify(x)]));
+    this.metaShadow = this.metaPart();
+  },
+  note(id, data) {
+    if (!this.tracked(id) || this.metaShadow == null) return;
+    const before = id === 'meta' ? this.metaShadow : this.known.get(id) ?? null;
+    const after = id === 'meta' ? this.metaPart() : data == null ? null : JSON.stringify(data);
+    if (id === 'meta') this.metaShadow = after; else if (after == null) this.known.delete(id); else this.known.set(id, after);
+    if (this.applying || before === after) return;
+    if (Date.now() - lastUserAt > USER_MS) { const keep = b => !b.map.has(id); this.past = this.past.filter(keep); this.future = this.future.filter(keep); return; }
+    if (!this.open) { this.open = new Map(); setTimeout(() => this.close(), 0); }
+    const c = this.open.get(id);
+    if (c) c.after = after; else this.open.set(id, { before, after });
+  },
+  close() {
+    const map = this.open; this.open = null;
+    if (!map?.size) return;
+    const last = this.past.at(-1), now = Date.now(), [id] = map.keys(), typed = now - lastTypeAt < 250;
+    // Typing into one thing a key at a time is one change.
+    if (typed && last?.typed && map.size === 1 && last.map.size === 1 && last.map.has(id) && now - last.at < UNDO_JOIN_MS && id !== 'meta') { last.map.get(id).after = map.get(id).after; last.at = now; }
+    else this.past = [...this.past, { map, at: now, typed }].slice(-UNDO_MAX);
+    this.future = [];
+  },
+  apply(b, which) {
+    this.applying = true;
+    try {
+      for (const [id, v] of b.map) {
+        const val = v[which];
+        if (id === 'meta') { const parts = JSON.parse(val); UNDO_KEYS.forEach((k, i) => { if (parts[i] == null) delete state.meta[k]; else state.meta[k] = parts[i]; }); saveMeta(); applyLook(); }
+        else if (id.startsWith('t_')) { if (val == null) removeTask(id); else saveTask(normTask(id, JSON.parse(val))); }
+        else if (val == null) { state.notes.delete(id); Store.write(id, null); } else saveNote(JSON.parse(val));
+      }
+    } finally { this.applying = false; }
+    state.sel = null; state.selMenu = null; state.duePick = null;
+    if (state.editing && !state.tasks.has(state.editing)) state.editing = null;
+    if (state.listId && !userLists().some(l => l.id === state.listId)) state.listId = null;
+    render(); if (state.layer) renderLayer();
+  },
+  undo() {
+    this.close();
+    const b = this.past.pop();
+    if (!b) { toast('Nothing to undo'); return; }
+    this.apply(b, 'before'); this.future.push(b);
+    toast('Undone', 'Redo', () => this.redo());
+  },
+  redo() {
+    this.close();
+    const b = this.future.pop();
+    if (!b) { toast('Nothing to redo'); return; }
+    this.apply(b, 'after'); this.past.push(b);
+    toast('Redone', 'Undo', () => this.undo());
+  }
+};
 
 function clearStale() {
   dropFinishedStep();
@@ -3243,7 +3318,7 @@ function listBarHTML() {
       ${cur ? `<span class="list-more"><button class="icon-btn" data-act="list-menu" title="List options" aria-label="Options for ${esc(listName(cur))}" aria-haspopup="menu" aria-expanded="${!!state.listMenu}">${ICON.more}</button>${state.listMenu ? `<div class="fmenu list-menu" role="menu" aria-label="List options">
       <button class="fmenu-item" role="menuitem" data-act="list-rename">${ICON.edit}<span>Rename list</span></button>
       <button class="fmenu-item" role="menuitem" data-act="list-delete">${ICON.trash}<span>Delete list</span></button></div>` : ''}</span>` : ''}
-      ${shownTasks().length ? `<button class="btn text" data-act="select-start" aria-pressed="${!!state.sel}">${state.sel ? 'Done' : 'Select'}</button>` : ''}
+      ${shownTasks().length ? `<button class="btn text" data-act="select-start" aria-pressed="${!!state.sel}" title="Pick several tasks. You can also Shift-click one, drag across the page beside them, or hold one on a phone.">${state.sel ? 'Done' : 'Select'}</button>` : ''}
     </div>
   </div>`;
   const count = id => activeTasks().filter(t => listOf(t) === id).length;
@@ -3259,7 +3334,7 @@ function listBarHTML() {
     </div>
     <div class="list-tools">
       ${cur ? `<span class="list-more"><button class="icon-btn" data-act="list-menu" title="List options" aria-label="Options for ${esc(listName(cur))}" aria-haspopup="menu" aria-expanded="${!!state.listMenu}">${ICON.more}</button>${menu}</span>` : ''}
-      ${shownTasks().length ? `<button class="btn text" data-act="select-start" aria-pressed="${!!state.sel}">${state.sel ? 'Done' : 'Select'}</button>` : ''}
+      ${shownTasks().length ? `<button class="btn text" data-act="select-start" aria-pressed="${!!state.sel}" title="Pick several tasks. You can also Shift-click one, drag across the page beside them, or hold one on a phone.">${state.sel ? 'Done' : 'Select'}</button>` : ''}
     </div>
   </div>`;
 }
@@ -3803,6 +3878,8 @@ function lookHTML(enter) {
     ${idleMin() ? setRow('“Still working?” check-ins', n === 'on' ? 'Asks while you’re in another app.' : 'Needs notifications.', setSelect('set-check', 'check', checkMin(), [[0, 'Off'], [10, 'Every 10 min'], [15, 'Every 15 min'], [25, 'Every 25 min']]), 'set-check') : ''}
     <h3 class="set-head">Help</h3>
     ${setRow('Tour', 'A quick look at how Paced works.', '<button class="btn tonal" data-act="tour-start">Show me around</button>')}
+    ${setRow('Pick several tasks', 'Press Select, Shift-click a task, or drag across the page beside your tasks. On a phone, hold a task and let go.')}
+    ${!matchMedia('(pointer: coarse)').matches ? setRow('Undo', 'Ctrl+Z (⌘Z on a Mac) undoes your last change, and Ctrl+Y redoes it.') : ''}
     <h3 class="set-head">Account</h3>
     ${setRow(Store.mode === 'cloud' ? 'Saved to your account' : 'Saved in this browser', Account.user ? esc(Account.user.email) : Account.fb ? 'Sign in to use Paced on other devices.' : '', account)}
   </section>`;
@@ -6159,13 +6236,21 @@ document.addEventListener('pointerdown', e => {
   const row = e.target.closest(state.view === 'today' ? '#main ul.plan-rows > li.prow[data-id]:not(.fixed)' : '#main ul.my-tasks > li.task[data-id]');
   if (!row || e.target.closest('.check, .play, .task-acts, .prow-acts, .task-ask, .task-steps')) return;
   rowDrag = { id: row.dataset.id, pid: e.pointerId, x: e.clientX, y: e.clientY, scroll0: scrollY, row, touch: e.pointerType === 'touch', live: false };
-  if (rowDrag.touch) rowDrag.timer = setTimeout(() => { if (rowDrag && !rowDrag.live) liftRow(); }, LONG_PRESS_MS);
+  // A finger holds first, so it can still scroll. On Tasks, holding and letting go without moving picks the task.
+  if (rowDrag.touch) rowDrag.timer = setTimeout(() => {
+    if (!rowDrag || rowDrag.live) return;
+    rowDrag.held = state.view === 'home';
+    liftRow();
+  }, LONG_PRESS_MS);
 });
 // Picking a task up shrinks it to its name, so it never covers the list. The other tasks stay put, and a blue line
 // shows where it will land. Near the top or bottom of the window the page scrolls along.
 function liftRow() {
   const d = rowDrag, rows = listRows().filter(r => r.parentElement === rowDrag.row.parentElement); // a task moves within its own group
-  if (rows.length < 2 && !userLists().length) { rowDrag = null; return; } // nowhere to move it
+  if (rows.length < 2 && !userLists().length) { // nowhere to move it, but a held task can still be picked
+    if (d.held) { try { navigator.vibrate && navigator.vibrate(10); } catch (e) {} } else rowDrag = null;
+    return;
+  }
   d.ids = rows.map(r => r.dataset.id);
   d.live = true; d.from = rows.indexOf(d.row); d.to = d.from;
   d.row.classList.add('lifted');
@@ -6210,7 +6295,10 @@ function dropRow(cancel) {
   rowDrag = null;
   if (!d) return;
   clearTimeout(d.timer);
-  if (!d.live) return;
+  // Held and let go without moving: pick this task, to do something with several at once.
+  const pick = !cancel && d.held && (d.far || 0) < 10 && (!d.live || (d.to === d.from && d.chip == null));
+  if (pick) { skipClick = true; setTimeout(() => { skipClick = false; }, 60); }
+  if (!d.live) { if (pick) selStart(d.id); return; }
   document.body.classList.remove('reordering');
   d.row.style.transform = ''; d.row.classList.remove('lifted');
   d.line?.remove();
@@ -6218,6 +6306,7 @@ function dropRow(cancel) {
   skipClick = true;
   setTimeout(() => { skipClick = false; }, 60);
   if (cancel) return;
+  if (pick) { selStart(d.id); return; }
   if (d.chip != null) moveToList(d.id, d.chip || null);
   else if (d.to !== d.from) { if (state.view === 'today') movePlanTo(d.id, d.to); else moveTask(d.id, groupSlot(d.ids, d.id, d.to)); }
 }
@@ -6248,14 +6337,85 @@ function moveTask(id, to) {
 window.addEventListener('pointermove', e => {
   const d = rowDrag;
   if (!d || e.pointerId !== d.pid) return;
-  if (d.live) { moveRow(e.clientX, e.clientY); return; }
   const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+  d.far = Math.max(d.far || 0, moved);
+  if (d.live) { moveRow(e.clientX, e.clientY); return; }
   if (d.touch) { if (moved > 10) { clearTimeout(d.timer); rowDrag = null; } return; }
   if (moved > 5) { liftRow(); if (rowDrag) moveRow(e.clientX, e.clientY); }
 });
 window.addEventListener('pointerup', () => dropRow());
 window.addEventListener('pointercancel', () => dropRow(true));
 document.addEventListener('touchmove', e => { if (rowDrag?.live) e.preventDefault(); }, { passive: false });
+
+/* ----- picking several tasks with a box: with a mouse, drag across the empty page beside your tasks.
+   Shift-drag adds to what's already picked. Idea from the opsecdemon777/paced fork. */
+let boxPick = null;
+const pickRows = () => [...document.querySelectorAll('#main ul.my-tasks > li.task[data-id]')];
+document.addEventListener('pointerdown', e => {
+  if (e.button || e.pointerType === 'touch' || boxPick || rowDrag || drag || state.view !== 'home' || !state.ready
+    || state.layer || state.focusOpen || state.editing || state.tour != null || !shownTasks().length) return;
+  const el = e.target;
+  if (el.closest('button, a, input, textarea, select, label, [contenteditable], form, .side, .topbar, #selbar, #toast, #mini, #focus, #layer, .day-hero, .list-bar, .fmenu')) return;
+  if (!el.closest('#main, .app') && el !== document.body && el !== document.documentElement) return;
+  boxPick = { pid: e.pointerId, x0: e.clientX + scrollX, y0: e.clientY + scrollY, x: e.clientX, y: e.clientY, live: false, shift: e.shiftKey };
+});
+function boxMove(x, y) {
+  const b = boxPick; b.x = x; b.y = y;
+  const x0 = b.x0 - scrollX, y0 = b.y0 - scrollY, l = Math.min(x, x0), t = Math.min(y, y0), w = Math.abs(x - x0), h = Math.abs(y - y0);
+  b.el.style.cssText = `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
+  const sel = new Set(b.base);
+  pickRows().forEach(row => {
+    const r = row.getBoundingClientRect(), on = r.bottom > t && r.top < t + h && r.right > l && r.left < l + w;
+    if (on) sel.add(row.dataset.id);
+    const picked = sel.has(row.dataset.id);
+    row.classList.toggle('picked', picked);
+    row.querySelectorAll('[data-act="msel-toggle"]').forEach(x => x.setAttribute('aria-pressed', picked));
+    row.querySelector('.check')?.classList.toggle('on', picked);
+  });
+  const changed = sel.size !== state.sel.size || [...sel].some(id => !state.sel.has(id));
+  state.sel = sel;
+  if (changed) renderSelbar();
+}
+function boxEdge() {
+  const b = boxPick;
+  if (!b?.live) return;
+  const zone = 60, v = b.y < zone ? -(zone - b.y) / 4 : b.y > innerHeight - zone ? (b.y - innerHeight + zone) / 4 : 0;
+  if (v) { scrollBy(0, Math.round(v)); boxMove(b.x, b.y); }
+  requestAnimationFrame(boxEdge);
+}
+window.addEventListener('pointermove', e => {
+  const b = boxPick;
+  if (!b || e.pointerId !== b.pid) return;
+  if (!b.live) {
+    if (Math.hypot(e.clientX + scrollX - b.x0, e.clientY + scrollY - b.y0) < 6) return;
+    b.live = true; b.was = state.sel ? new Set(state.sel) : null;
+    b.base = b.shift && state.sel ? new Set(state.sel) : new Set();
+    // Picking hides the day header, so the box stays pinned to the tasks it started beside.
+    const anchor = () => pickRows()[0]?.getBoundingClientRect().top ?? 0, top0 = anchor();
+    if (!state.sel) selStart(); else { state.sel = new Set(b.base); render(); }
+    b.y0 += anchor() - top0;
+    b.el = document.createElement('div'); b.el.className = 'pick-box'; document.body.appendChild(b.el);
+    document.body.classList.add('box-picking');
+    window.getSelection()?.removeAllRanges();
+    requestAnimationFrame(boxEdge);
+  }
+  e.preventDefault();
+  boxMove(e.clientX, e.clientY);
+});
+function boxEnd(cancel) {
+  const b = boxPick; boxPick = null;
+  if (!b?.live) return;
+  b.el.remove();
+  document.body.classList.remove('box-picking');
+  skipClick = true; setTimeout(() => { skipClick = false; }, 60);
+  if (cancel) state.sel = b.was;
+  // A box that caught nothing, started from nothing picked, leaves things as they were.
+  if (state.sel && !state.sel.size && !b.was) state.sel = null;
+  state.selMenu = null;
+  render();
+}
+window.addEventListener('pointerup', () => boxEnd());
+window.addEventListener('pointercancel', () => boxEnd(true));
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
@@ -6803,6 +6963,7 @@ document.addEventListener('keydown', e => {
     }
   }
   if (e.key === 'Escape' && rowDrag?.live) { dropRow(true); return; }
+  if (e.key === 'Escape' && boxPick?.live) { boxEnd(true); return; }
   const calStep = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
   if (calStep && el.matches?.('.cal-day')) { e.preventDefault(); moveDueFocus(addDays(el.dataset.v, calStep)); return; }
   if (el.dataset?.size && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
@@ -6839,6 +7000,13 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'Backspace' || e.key === 'Delete') && !state.layer && !state.focusOpen && !el.closest?.('input, textarea, select, [contenteditable]')) {
     const del = $('.day-menu [data-act="sel-delete"]');
     if (del) { e.preventDefault(); del.click(); return; }
+  }
+  // Ctrl+Z (⌘Z) undoes, Ctrl+Y or Ctrl+Shift+Z redoes. In a text box they're the box's own, for what you're typing.
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && ['z', 'y'].includes(e.key.toLowerCase()) && !el.closest?.('input, textarea, select, [contenteditable]')) {
+    e.preventDefault();
+    if (drag || rowDrag?.live) return;
+    if (e.key.toLowerCase() === 'y' || e.shiftKey) Undo.redo(); else Undo.undo();
+    return;
   }
   if (e.key === 'Escape') {
     if (drag) { endDrag(true); return; }
@@ -7079,6 +7247,7 @@ render();
 Store.init().then(() => {
   clearStale();
   state.ready = true;
+  Undo.sync();
   render();
   if (document.activeElement === document.body) focusAddBox();
   checkRepeats();

@@ -307,6 +307,14 @@ Pill chips above the add box (`My tasks 4`, `School 2`), the chosen one in accen
 ### Selection bar
 A sheet-coloured floating bar at the bottom (16px corners, hairline and lift) with the count and text buttons with icons: Due date and Move to open menus upward, then Complete, Delete (red text) and ✕. Below 520px the buttons show icons only. Selected rows get an accent-soft fill and square checkboxes.
 
+### Picking several (2026-12-02, from the opsecdemon777/paced fork)
+Four ways in, all landing in the same selection mode and bar: **Select**, Shift-click a task, drag a box across the empty page beside your tasks (mouse only; a 1px accent outline with a 12% accent fill, Shift-drag adds to what's picked), or on a phone hold a task and let go without moving (hold and move still reorders). The box stays pinned to the tasks while the day header folds away. Esc cancels a box.
+
+### Undo and redo (2026-12-02, from the opsecdemon777/paced fork)
+Ctrl+Z (⌘Z) undoes the last change to tasks, notes, lists, plans, templates and settings; Ctrl+Y or Ctrl+Shift+Z redoes it. Inside a text box they stay the box's own. One click is one undo, and typing into one thing within about a second is one undo. Changes Paced makes by itself (the timer) aren't undone, and drop older undos for that task. The toast says "Undone · Redo". Settings, Help lists both shortcuts. The toast Undo buttons stay as they were.
+
+Not taken from the fork: side-by-side lists, the pop-out list, a separate Study mode, user-made groups and docked notes (they clash with one column, no popups, plain/timed tasks and the date groups).
+
 ### Completed and Templates
 Fold buttons with a chevron at the end of the list. Completed rows have a filled check (press to put back) and a struck-through name; opening one shows Save as template, Put back and Delete for good.
 

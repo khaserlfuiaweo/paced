@@ -70,8 +70,9 @@ A to-do list with a work timer that tells you when to take a break. It's a singl
 - **Another fork:** a version at opsecdemon777.github.io/paced exists. Its plain tasks, lists, details, multi-select and due times were adopted. Its sign-in wall, side layout and popups were rejected.
 
 ## State right now
-- The last pushed commit is `a778066` (clearer task editor, list chips, dark mode removed, new colors).
-- **Not pushed yet:** a working-tree change in `paced.html` and `index.html`. Every step in the task editor now always shows a dashed "+ min" box, including on plain tasks. Before this it was hidden until you pressed "Time this task". Adding minutes turns the timer on automatically. It was tested and works. Commit and push it.
+- The "+ min" box on every step was pushed in `445c8c3`.
+- Next commit: ideas from the opsecdemon777/paced fork's branches (side-lists-undo and earlier). Ctrl+Z / Ctrl+Y undo and redo anything (the `Undo` object beside `saveTask`, fed by `Store.write`). Pick several tasks by dragging a box beside them (`boxPick`) or, on a phone, by holding a task and letting go (`rowDrag.held` in `dropRow`). Settings, Help names both. Tested at 1280×800 and on a Pixel 7 size.
+- Rejected from that fork: side-by-side lists, the pop-out list, Study mode, user-made groups, docked notes.
 
 ## Open ideas and known issues
 - The break screen and the between-steps screen haven't had the teal band treatment yet.
