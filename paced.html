@@ -38,26 +38,7 @@
   --rail: color-mix(in srgb, var(--accent) 62%, #031513);
   --rail-ink: #FFFFFF;
   --rail-hi: color-mix(in srgb, var(--accent) 28%, #FFFFFF);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0F1514; --surface: #18201F; --surface-2: #222C2A; --ink: #E3E8E6; --muted: #A3ADAA; --line: #2A3532; --pencil: #8A9693;
-    --rail-hi: var(--accent);
-    --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
-    --warn-on-ink: #8A5300;
-    --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
-    --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0F1514; --surface: #18201F; --surface-2: #222C2A; --ink: #E3E8E6; --muted: #A3ADAA; --line: #2A3532; --pencil: #8A9693;
-    --rail-hi: var(--accent);
-  --accent: #5EEAD4; --accent-ink: #042F2E; --accent-soft: #123B37;
-  --warn-on-ink: #8A5300;
-  --zone: #6FD3A2; --zone-soft: #163126; --warn: #E9AC4F; --warn-soft: #382A13; --stop: #F18A75; --stop-soft: #3B1E19;
-  --scrim: rgba(0, 0, 0, .55); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .3);
-  color-scheme: dark;
+  color-scheme: light; /* Paced has one look; dark mode was removed on 2026-12-02 */
 }
 
 * { box-sizing: border-box; }
@@ -1057,6 +1038,54 @@ body.wide #main .my-tasks { margin-top: 16px; }
 #main .sessions > li + li { border-top: none; }
 #main .sessions > li + li::before { content: ""; display: block; margin: 0 8px; border-top: 1px solid var(--line); }
 #main .session-day:first-of-type { margin-top: 12px; }
+/* The task editor: name, details, then labeled rows (List, Due, Work on it, Length, Timer), Steps, and Delete / Start / Done */
+.task.editing .edit-body { gap: 14px; padding-right: 4px; }
+.edit-notes { border-color: transparent; background: transparent; padding: 4px 6px; margin-left: -6px; width: calc(100% + 6px); }
+.edit-notes:hover { border-color: transparent; background: var(--surface-2); }
+.edit-notes:focus { border-color: var(--line); background: var(--surface); box-shadow: none; }
+.props { display: grid; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.prop { display: grid; grid-template-columns: 20px 92px minmax(0, 1fr); align-items: center; column-gap: 10px; min-height: 48px; padding: 4px 0; }
+.prop + .prop { border-top: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.prop-icon { display: grid; place-items: center; color: var(--muted); }
+.prop-icon svg { width: 17px; height: 17px; }
+.prop-label { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
+.prop-ctl { min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: var(--fs-sm); }
+.prop-val { font-weight: 500; }
+.prop-ctl > div { min-width: 0; }
+.prop .due-row { gap: 6px; flex-wrap: wrap; }
+.prop .due-btn { width: auto; min-height: 34px; padding: 6px 10px; margin-left: -10px; border: none; border-radius: var(--r-md); background: transparent; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.prop .due-btn svg { display: none; }
+.prop .due-btn.none { color: var(--accent); }
+.prop .due-btn:hover { background: var(--surface-2); }
+.prop .due-time { min-height: 34px; padding: 6px 10px; border-radius: var(--r-md); border-color: var(--line); background: transparent; font-size: var(--fs-sm); }
+.prop .field-x { width: 32px; height: 32px; }
+.prop .list-pick svg { display: none; }
+.prop .list-pick select { min-height: 34px; padding: 6px 28px 6px 10px; margin-left: -10px; border: none; border-radius: var(--r-md); font-weight: 600; color: var(--ink); background-color: transparent; }
+.prop .list-pick select:hover { background-color: var(--surface-2); }
+.prop .min-field { min-height: 34px; border-radius: var(--r-md); background: transparent; }
+.prop .btn.text { min-height: 32px; }
+.prop .plan-note { font-size: var(--fs-xs); color: var(--muted); }
+@media (max-width: 480px) { .prop { grid-template-columns: 20px 74px minmax(0, 1fr); column-gap: 8px; } }
+.edit-steps { display: grid; gap: 6px; }
+.edit-label { font-size: var(--fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.edit-label .muted { font-weight: 600; text-transform: none; letter-spacing: 0; margin-left: 6px; }
+.edit-steps .sub-add { border: none; background: transparent; padding: 0; border-radius: var(--r-md); }
+.edit-steps .sub-add:hover { background: var(--surface-2); }
+.edit-steps .sub-add:focus-within { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.edit-steps .sub-add .add-icon { width: 36px; }
+.task.editing .edit-foot { padding-top: 12px; border-top: 1px solid var(--line); }
+.edit-foot .btn.danger { box-shadow: none; padding-inline: 8px; margin-left: -8px; }
+.edit-foot .btn.danger svg { width: 16px; height: 16px; }
+/* List chips on phones: one shape for all of them */
+.list-chips .list-chip { min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; }
+.list-chips .list-chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.list-chips .list-chip.on .list-count { color: inherit; opacity: .8; }
+.list-chips .list-new { min-height: 34px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: none; background: transparent; }
+.list-chips .list-new:hover:not(:disabled) { background: var(--accent-soft); box-shadow: none; }
+@media (max-width: 480px) { .list-chips .list-new { width: 34px; padding: 0; } }
+.list-bar .list-tools .btn.text { box-shadow: none; padding-inline: 10px; }
+.list-bar .list-tools .btn.text:hover:not(:disabled) { background: var(--accent-soft); }
+.list-chips .list-form .text-input { min-height: 34px; }
 /* The day header: Paced's own top of the Tasks page, in the rail color */
 .day-hero { display: grid; gap: 16px; margin-bottom: 20px; padding: 22px 24px; border-radius: var(--r-lg); background: var(--rail); color: var(--rail-ink); box-shadow: 0 8px 24px color-mix(in srgb, var(--rail) 25%, transparent); }
 .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -1209,6 +1238,7 @@ const ICON = {
   up: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
   down: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
   list: '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor"/></svg>',
+  watch: '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M9.5 3.5h5M18.5 6.5l1.5-1.5"/></svg>',
   clock: '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   calendar: '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5h13a2 2 0 012 2v11a2 2 0 01-2 2h-13a2 2 0 01-2-2v-11a2 2 0 012-2zM3.5 10.5h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>',
   chev: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>',
@@ -1471,35 +1501,28 @@ function methodStats() {
   });
 }
 
-/* Look and feel: accent color and light/dark, saved with your account. [light accent, text on it, soft tint] / same for dark. */
+/* Look and feel: your accent color, saved with your account. [accent, text on it, soft tint] */
 const COLORS = {
-  teal: { name: 'Teal', light: ['#0F766E', '#FFFFFF', '#DDF3EF'], dark: ['#5CCDBC', '#042F2E', '#163F3A'] },
-  ink: { name: 'Ink', light: ['#1F1F1F', '#FFFFFF', '#F1F3F4'], dark: ['#E3E3E3', '#131314', '#2A2B2D'] },
-  blue: { name: 'Blue', light: ['#1A73E8', '#FFFFFF', '#E8F0FE'], dark: ['#8AB4F8', '#0B1E3F', '#233350'] },
-  purple: { name: 'Purple', light: ['#6B3FC4', '#FFFFFF', '#ECE4FA'], dark: ['#B79CFF', '#1E1035', '#2B2147'] },
-  pink: { name: 'Pink', light: ['#B5356F', '#FFFFFF', '#F8E1EC'], dark: ['#F28DB9', '#33101F', '#3A1C2B'] },
-  orange: { name: 'Orange', light: ['#AD4E0C', '#FFFFFF', '#FBE7D6'], dark: ['#F4A261', '#2E1606', '#3A2514'] },
-  graphite: { name: 'Graphite', light: ['#3D4A5C', '#FFFFFF', '#E3E7EC'], dark: ['#AFBCCD', '#121820', '#252C36'] }
+  teal: { name: 'Teal', c: ['#0F766E', '#FFFFFF', '#DCEFEA'] },
+  forest: { name: 'Forest', c: ['#2F6A45', '#FFFFFF', '#E0ECE3'] },
+  ocean: { name: 'Ocean', c: ['#1E5E8A', '#FFFFFF', '#DFEAF2'] },
+  slate: { name: 'Slate', c: ['#3F5562', '#FFFFFF', '#E2E8EB'] },
+  ink: { name: 'Ink', c: ['#26292B', '#FFFFFF', '#E7E5E0'] }
 };
-let themeSetByApp = false;
+const OLD_COLORS = { blue: 'ocean', graphite: 'slate' }; // colors that were retired; the others go back to teal
 function applyLook() {
-  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS.teal; // Paced's own teal, unless you picked another color
+  const look = state.meta.look || {}, c = COLORS[look.color] || COLORS[OLD_COLORS[look.color]] || COLORS.teal; // Paced's own teal, unless you picked another color
   let el = document.getElementById('look-vars');
   if (!el) { el = document.createElement('style'); el.id = 'look-vars'; document.body.appendChild(el); } // after the page's own styles, so it wins
   const v = ([a, ink, soft]) => `--accent:${a};--accent-ink:${ink};--accent-soft:${soft};`;
-  const rail = (mix, base) => `--rail:color-mix(in srgb, ${c.light[0]} ${mix}%, ${base});`;
-  const L = v(c.light) + rail(62, '#031513'), D = v(c.dark) + rail(44, '#06100F');
-  el.textContent = `:root{${L}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${D}}}:root[data-theme="dark"]{${D}}`;
+  el.textContent = `:root{${v(c.c)}--rail:color-mix(in srgb, ${c.c[0]} 64%, #0A1112);}`;
   // The browser tab icon: the same metronome as the header, in your color.
   const mark = ICON.mark.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')
-    .replace('aria-hidden="true">', `><style>.bg{fill:${c.light[0]}}</style>`);
+    .replace('aria-hidden="true">', `><style>.bg{fill:${c.c[0]}}</style>`);
   const href = 'data:image/svg+xml,' + encodeURIComponent(mark);
   let icon = document.getElementById('tab-icon');
   if (!icon) { icon = document.createElement('link'); icon.id = 'tab-icon'; icon.rel = 'icon'; icon.type = 'image/svg+xml'; document.head.appendChild(icon); }
   if (icon.getAttribute('href') !== href) icon.setAttribute('href', href);
-  const root = document.documentElement;
-  if (look.theme === 'light' || look.theme === 'dark') { root.dataset.theme = look.theme; themeSetByApp = true; }
-  else if (themeSetByApp) { delete root.dataset.theme; themeSetByApp = false; }
 }
 
 /* ---------- storage: your account when available, this browser otherwise ---------- */
@@ -3038,6 +3061,8 @@ function selApply(label, change) {
 }
 
 /* ----- editing a task right in the list, like Google Tasks ----- */
+// One labeled row of the task editor: an icon, what it is, and the control for it.
+const prop = (icon, label, control) => `<div class="prop"><span class="prop-icon">${icon}</span><span class="prop-label">${label}</span><div class="prop-ctl">${control}</div></div>`;
 function editorHTML(t) {
   const live = state.meta.session?.active, self = isSelf(t), subs = self ? [] : t.steps;
   const rows = subs.map(s => {
@@ -3063,27 +3088,30 @@ function editorHTML(t) {
     <div class="edit-body" role="group" aria-label="Change “${esc(t.title)}”">
       <textarea id="detail-title" class="step-title edit-title" rows="1" aria-label="Task name">${esc(t.title)}</textarea>
       <textarea id="detail-notes" class="edit-notes" rows="1" placeholder="Add details" aria-label="Details">${esc(t.notes || '')}</textarea>
-      ${self || !timed ? '' : `<p class="edit-sum" id="detail-sum">${detailSummary(t)}</p>`}
-      <div class="edit-chips">
-        ${listPickHTML(t)}
-        <div id="due-field">${dueFieldHTML()}</div>
-        ${timed ? `<div id="plan-field">${planFieldHTML()}</div>` : ''}
-        ${one && timed ? `<label class="min-field" title="How long it will take (optional)"><input type="number" id="sm-${one.id}" min="1" max="600" inputmode="numeric" data-field="est" data-step="${one.id}" value="${one.est ?? ''}" placeholder="–" aria-label="Minutes it will take (optional)"><span>min</span></label>` : ''}
+      <div class="props">
+        ${listPickHTML(t) ? prop(ICON.list, 'List', listPickHTML(t)) : ''}
+        ${prop(ICON.calendar, 'Due', `<div id="due-field">${dueFieldHTML()}</div>`)}
+        ${timed ? prop(ICON.clock, 'Work on it', `<div id="plan-field">${planFieldHTML()}</div>`) : ''}
+        ${one && timed ? prop(ICON.watch, 'Length', `<label class="min-field" title="How long it will take (optional)"><input type="number" id="sm-${one.id}" min="1" max="600" inputmode="numeric" data-field="est" data-step="${one.id}" value="${one.est ?? ''}" placeholder="–" aria-label="Minutes it will take (optional)"><span>min</span></label>`) : ''}
+        ${prop(ICON.play, 'Timer', !timed ? `<span class="prop-val muted">Off</span><button class="btn text" data-act="time-on" data-id="${t.id}" title="Give it minutes, plan it on your day and start a timer">Time this task</button>`
+          : `<span class="prop-val">On${minLeft(t) ? ` · about ${fmtMin(minLeft(t))} left` : ''}</span>${!recorded ? `<button class="btn text" data-act="time-off" data-id="${t.id}" title="Make it a plain task you just tick off">Turn off</button>` : ''}`)}
       </div>
       <div id="date-cal">${dateCalHTML()}</div>
-      ${subs.length ? `<ol class="steps subs" aria-label="Steps">${rows}</ol>` : ''}
-      <form class="sub-add" id="detail-add">
-        <span class="add-icon" aria-hidden="true">${ICON.plus}</span>
-        <input id="detail-step" class="text-input" placeholder="Add a step" autocomplete="off" aria-label="Add a step">
-        <label class="min-field quiet"><input id="detail-min" type="number" min="1" max="600" inputmode="numeric" placeholder="–" aria-label="Minutes for the new step (optional)"><span>min</span></label>
-        <button type="submit" class="btn text">Add</button>
-      </form>
+      <div class="edit-steps">
+        <div class="edit-label">Steps${subs.length ? ` <span class="muted">${subs.filter(x => x.done).length} of ${subs.length} done</span>` : ''}</div>
+        ${subs.length ? `<ol class="steps subs" aria-label="Steps">${rows}</ol>` : ''}
+        <form class="sub-add" id="detail-add">
+          <span class="add-icon" aria-hidden="true">${ICON.plus}</span>
+          <input id="detail-step" class="text-input" placeholder="Add a step" autocomplete="off" aria-label="Add a step">
+          <label class="min-field quiet"><input id="detail-min" type="number" min="1" max="600" inputmode="numeric" placeholder="–" aria-label="Minutes for the new step (optional)"><span>min</span></label>
+          <button type="submit" class="btn text">Add</button>
+        </form>
+      </div>
       ${timed && subs.length >= 2 ? `<label class="list-switch"><input type="checkbox" id="list-mode" data-id="${t.id}"${isList(t) ? ' checked' : ''}><span><b>One timer for the whole list</b><small>Tick steps off as you go, with no stop after each one.</small></span></label>` : ''}
       <div class="edit-foot">
-        <button class="icon-btn" data-act="delete-task" data-id="${t.id}" title="Delete task" aria-label="Delete “${esc(t.title)}”">${ICON.trash}</button>
-        ${!timed ? `<button class="btn text" data-act="time-on" data-id="${t.id}" title="Give it minutes, plan it on your day and start a timer">${ICON.clock}Time this task</button>` : !recorded ? `<button class="btn text" data-act="time-off" data-id="${t.id}" title="Make it a plain task you just tick off">Stop timing</button>` : ''}
-        <span class="edit-end"><button class="btn text" data-act="close-edit">Done</button>
-        ${timed && stepsLeft(t).length ? `<button class="btn primary" data-act="focus-task" data-id="${t.id}">${ICON.play}Start</button>` : ''}</span>
+        <button class="btn danger" data-act="delete-task" data-id="${t.id}" aria-label="Delete “${esc(t.title)}”">${ICON.trash}Delete</button>
+        <span class="edit-end">${timed && stepsLeft(t).length ? `<button class="btn text" data-act="focus-task" data-id="${t.id}">${ICON.play}Start</button>` : ''}
+        <button class="btn primary" data-act="close-edit">Done</button></span>
       </div>
     </div>
   </li>`;
@@ -3099,7 +3127,7 @@ const TOUR = [
   { title: 'Time a task', text: 'Add minutes, like “essay 45m”. Then press ▶ to start the timer, and Paced tells you when to take a break.', at: ['#quick-add'] },
   { title: 'Plan your day', text: 'Today shows your timed tasks in order, with start times and breaks.', at: ['.side [data-act="show-today"]', '.topbar [data-act="show-today"]'] },
   { title: 'Make lists', text: 'Keep school, work and home apart. Use the ⋯ next to a list to rename or delete it.', at: ['.side .side-new', '#main [data-act="list-new"]'] },
-  { title: 'Settings', text: 'Change the color and theme. You can watch this tour again from here.', at: ['.side [data-act="open-look"]', '.topbar [data-act="open-look"]'] }
+  { title: 'Settings', text: 'Pick your color here. You can watch this tour again from here too.', at: ['.side [data-act="open-look"]', '.topbar [data-act="open-look"]'] }
 ];
 let tourChecked = false;
 const tourTarget = () => (TOUR[state.tour]?.at || []).map(q => $(q)).find(n => n && n.getClientRects().length) || null;
@@ -3644,7 +3672,7 @@ function calHTML(due, noPast, top = '', bottom = '') {
 function dueFieldHTML() {
   const due = dueValue(), at = dueAtValue(), times = Array.from({ length: 96 }, (_, i) => (i * 15 + 360) % 1440);
   return `<div class="due-row">
-      <button type="button" id="due-toggle" class="text-input due-btn${due ? '' : ' none'}" data-act="due-toggle" aria-expanded="${!!state.duePick && !state.duePick.plan}" title="Due date">${ICON.calendar}${due ? esc(`Due ${fmtFullDay(due)}`) : 'Due date'}</button>
+      <button type="button" id="due-toggle" class="text-input due-btn${due ? '' : ' none'}" data-act="due-toggle" aria-expanded="${!!state.duePick && !state.duePick.plan}" title="Due date">${ICON.calendar}${due ? esc(fmtFullDay(due)) : 'Add a due date'}</button>
       ${due ? `<select id="due-time" class="text-input due-time" aria-label="Due time (optional)"><option value="">Any time</option>${times.map(m => `<option value="${m}"${at === m ? ' selected' : ''}>${clockAt(m)}</option>`).join('')}</select>` : ''}
       ${due ? `<button type="button" class="icon-btn field-x" data-act="due-set" data-v="" title="Remove" aria-label="Remove the due date">${ICON.x}</button>` : ''}
     </div>`; // its calendar opens under both fields, in #date-cal
@@ -3680,7 +3708,7 @@ function planFieldHTML() {
   const b = t && p && p.date === dateKey() ? layoutDay().blocks.find(x => x.task.id === t.id && !x.item.stepId) : null;
   const note = b ? (b.pieces[0].late ? '<span class="plan-note late">Doesn’t fit today</span>' : `<span class="plan-note">Starts ${b.start > minuteNow() + 1 ? clockAt(b.start) : 'now'}</span>`) : '';
   return `<div class="due-row">
-      <button type="button" id="plan-toggle" class="text-input due-btn${p ? '' : ' none'}" data-act="plan-toggle" aria-expanded="${open}" title="When you'll work on it">${ICON.clock}${p ? esc(planWords(p)) : 'Schedule'}</button>
+      <button type="button" id="plan-toggle" class="text-input due-btn${p ? '' : ' none'}" data-act="plan-toggle" aria-expanded="${open}" title="When you'll work on it">${ICON.clock}${p ? esc(planWords(p)) : 'Pick a day'}</button>
       ${p ? `<button type="button" class="icon-btn field-x" data-act="plan-clear" title="Remove" aria-label="Take it off your plan">${ICON.x}</button>` : ''}
       ${note}
     </div>`;
@@ -3757,16 +3785,14 @@ window.addEventListener('resize', () => { autosizeAll($('#layer')); autosizeAll(
 const setRow = (label, desc, control, id) => `<div class="set-row"><div class="set-text">${id ? `<label for="${id}">${label}</label>` : `<b>${label}</b>`}${desc ? `<small>${desc}</small>` : ''}</div><div class="set-ctl">${control}</div></div>`;
 const setSelect = (id, setting, cur, opts) => `<select id="${id}" class="text-input set-select" data-setting="${setting}">${opts.map(([v, l]) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 function lookHTML(enter) {
-  const look = state.meta.look || {}, theme = look.theme || 'auto', color = COLORS[look.color] ? look.color : 'teal';
-  const themeBtn = (v, label) => `<button class="seg-btn${theme === v ? ' on' : ''}" data-act="look-theme" data-v="${v}" aria-pressed="${theme === v}">${label}</button>`;
+  const look = state.meta.look || {}, color = COLORS[look.color] ? look.color : OLD_COLORS[look.color] || 'teal';
   const sound = state.meta.sound !== false, n = Alert.notifyState();
   const notify = n === 'ask' ? '<button class="btn tonal" data-act="alert-notify">Turn on</button>' : `<span class="set-state">${{ on: 'On', blocked: 'Blocked', none: 'Not available' }[n]}</span>`;
   const notifyWords = { ask: 'So alerts reach you in other apps.', on: 'Alerts reach you in other apps.', blocked: 'Allow them for this site in your browser’s settings.', none: 'This browser can’t show them, so Paced uses sound and the tab title.' }[n];
   const account = !Account.fb ? '' : Account.user ? '<button class="btn tonal" data-act="auth-signout">Sign out</button>' : '<button class="btn tonal" data-act="auth-show">Sign in</button>';
   return `${sheetOpen(enter, 'Settings')}${sheetHead('Settings')}
     <h3 class="set-head">Appearance</h3>
-    ${setRow('Theme', '', `<div class="seg">${themeBtn('auto', 'Auto')}${themeBtn('light', 'Light')}${themeBtn('dark', 'Dark')}</div>`)}
-    ${setRow('Color', '', `<div class="swatches">${Object.entries(COLORS).map(([id, c]) => `<button class="swatch${color === id ? ' on' : ''}" data-act="look-color" data-v="${id}" aria-pressed="${color === id}" title="${c.name}" aria-label="${c.name}"><i style="background:${c.light[0]}">${color === id ? ICON.check : ''}</i></button>`).join('')}</div>`)}
+    ${setRow('Color', '', `<div class="swatches">${Object.entries(COLORS).map(([id, c]) => `<button class="swatch${color === id ? ' on' : ''}" data-act="look-color" data-v="${id}" aria-pressed="${color === id}" title="${c.name}" aria-label="${c.name}"><i style="background:${c.c[0]}">${color === id ? ICON.check : ''}</i></button>`).join('')}</div>`)}
     <h3 class="set-head">Timer</h3>
     ${setRow('Sound', 'When time is up or a break ends.', `<input type="checkbox" role="switch" id="set-sound" class="switch" data-setting="sound"${sound ? ' checked' : ''}>`, 'set-sound')}
     ${setRow('Notifications', notifyWords, notify)}
@@ -5096,7 +5122,6 @@ function pageDetails() {
     window: `${innerWidth} × ${innerHeight}`,
     display: `${screen.width} × ${screen.height} at ${Math.round(devicePixelRatio * 100) / 100}x`,
     browser: browserWords(),
-    theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') + ' (auto)',
     timer: m.brk ? 'On a break' : a ? (a.pausedAt ? 'Step paused' : 'Step running') : m.session ? 'Between steps' : 'Not working',
     build: window.PACED_BUILT || 'local',
     errors: recentErrors.slice(),
@@ -6541,9 +6566,9 @@ document.addEventListener('click', e => {
       changePlan('Break added', placeItem(p, { id: newId('i'), brk: PLAN_BREAK_MIN, at: 0 }, first ? Math.ceil(first.end / PLAN_SNAP) * PLAN_SNAP : minuteNow() + 60));
       break;
     }
-    case 'look-theme': case 'look-color': {
+    case 'look-color': {
       const look = { ...(state.meta.look || {}) };
-      look[act === 'look-theme' ? 'theme' : 'color'] = v;
+      look.color = v; delete look.theme;
       state.meta.look = look; saveMeta(); applyLook(); renderLayer();
       break;
     }

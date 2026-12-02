@@ -33,7 +33,7 @@ A to-do list that helps you work at a steady pace and balance work with free tim
 - Coming back after 30 minutes or more away from a paused step, such as overnight, counts as your break, so Paced doesn't ask for another one.
 - While something is running, the bar at the bottom has **Stop**, so you can stop working without opening the timer.
 - It tells you when to take a break once you slow down, or to switch tasks when something is due soon.
-- Settings has four groups: Appearance (theme and color), Timer (sound, notifications, pausing when you're away, check-ins), Help (replay the tour) and Account (where your tasks are saved, and sign in). Paced doesn't connect to other apps; Google Calendar was removed on 2026-12-01.
+- Settings has four groups: Appearance (color), Timer (sound, notifications, pausing when you're away, check-ins), Help (replay the tour) and Account (where your tasks are saved, and sign in). Paced doesn't connect to other apps; Google Calendar was removed on 2026-12-01.
 - Paced only shows a message when there's something to undo, or something went wrong.
 - Sound, notifications and the tab title reach you when you're not looking at Paced. Notifications need the page open in a desktop browser; on most phones you get sound and vibration only.
 - **Pop out timer** opens a small timer window that stays on top of your other apps, with the current step, the time left, and buttons to finish or pause. It turns red when you run over. It works in desktop Zen, Firefox and Chrome, opens only when you press the button, and closes with the Paced tab.
@@ -71,7 +71,7 @@ Sign-in and saving across devices use Firebase, on the website only.
 
 ## Testers
 
-People testing Paced can leave notes in a shared **Tester notes** panel, with a tab for each tester and an **All** tab. Open it on the website with `?debug` at the end of the address (https://khaserlfuiaweo.github.io/paced/?debug), or press Ctrl+Shift+D (⌘⇧D on a Mac). Each note also saves what was on screen, the window and screen size, the browser, light or dark, the build and any recent errors. It saves nothing from your tasks, and no email. Testers can delete only their own notes. Anyone who isn't a tester sees nothing.
+People testing Paced can leave notes in a shared **Tester notes** panel, with a tab for each tester and an **All** tab. Open it on the website with `?debug` at the end of the address (https://khaserlfuiaweo.github.io/paced/?debug), or press Ctrl+Shift+D (⌘⇧D on a Mac). Each note also saves what was on screen, the window and screen size, the browser, the build and any recent errors. It saves nothing from your tasks, and no email. Testers can delete only their own notes. Anyone who isn't a tester sees nothing.
 
 To set it up once, in the [Firebase console](https://console.firebase.google.com/) for `paced-5dbc5`:
 

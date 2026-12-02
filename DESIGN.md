@@ -182,7 +182,7 @@ On 2026-11-30 the owner said the app had "a lot of small random UI issues" and d
 - Rows with a rounded-square checkbox, the name, one small grey line with date chips, and a quiet ▶.
 - Each task is its own white card (1px line, 10px corners, 8px apart) on the warm grey page. The task being edited gets an accent outline.
 - One accent colour (blue by default, chosen in Settings) for the add row, ticks, the active tab, primary buttons and the now line.
-- Plus Jakarta Sans for everything, clocks bold with tabular figures. Warm grays (page #F3F1EC, dark #121413) and Paced's own deep teal (#0F766E, dark #5EEAD4), with a solid deep-teal rail.
+- Plus Jakarta Sans for everything, clocks bold with tabular figures. Warm grays (page #F3F1EC) and Paced's own deep teal (#0F766E), with a solid deep-teal rail. Light only: dark mode was removed on 2026-12-02 at the owner's request.
 - One centered column, never side-by-side panes.
 
 ## Scales
@@ -198,7 +198,7 @@ On 2026-11-30 the owner said the app had "a lot of small random UI issues" and d
 Neutral page and ink with one accent. Every colour has a light and night value; night keys end in `-night`.
 
 ### Accent (user setting)
-Settings offers an accent (`COLORS` map, default **Teal**): Teal, Ink, Blue, Purple, Pink, Orange, Graphite. Each sets `--accent`, `--accent-ink` and `--accent-soft` for light and dark through an injected style after the page's own. It colours the add row's plus and placeholder, ticked checkboxes, the selected tab, links, primary buttons, planned timeline blocks (soft fill with an accent edge) and the now line.
+Settings offers an accent (`COLORS` map, default **Teal**). Since 2026-12-02 there are five calm, deep tones that sit well on the warm page: Teal #0F766E, Forest #2F6A45, Ocean #1E5E8A, Slate #3F5562 and Ink #26292B. The owner disliked the old purple, pink and orange. Saved old choices map Blue to Ocean and Graphite to Slate; the rest fall back to Teal (`OLD_COLORS`). Each color sets `--accent`, `--accent-ink`, `--accent-soft` and `--rail` (the accent 64% into #0A1112) through an injected style after the page's own. It colours the add row's plus and placeholder, ticked checkboxes, the selected tab, links, primary buttons, planned timeline blocks (soft fill with an accent edge) and the now line.
 
 ### State
 - **Zone Green** (`zone`, `zone-soft`): breaks on the timeline, the running bar's dot, the status dot on the timer.
@@ -240,11 +240,10 @@ From 1000px wide, a fixed 256px navigation sidebar sits on the left (logo, Tasks
 The owner said the app looked too much like Google Tasks. The structure stays, but Paced gets its own identity: deep teal instead of Google blue (blue is still a choice in Settings), Plus Jakarta Sans instead of Inter, and the logo's pace ring as a signature. It appears in two places (a third, a day line above the list, was tried and removed): the **today ring** (worked today out of worked plus planned, in the sidebar or the phone header), and a thin **progress ring** around a timed task's ▶ (by step minutes).
 
 On 2026-12-01 the owner said it still looked like Google Tasks, and chose a bolder look on the same layout:
-- **The rail:** the sidebar on computers and the header band on phones are a solid deep color (`--rail`, the accent mixed toward near-black; in dark mode a dark tint of it) with white text and a light accent (`--rail-hi`) for the chosen tab, ring and New list. It follows the color chosen in Settings.
+- **The rail:** the sidebar on computers and the header band on phones are a solid deep color (`--rail`, the accent mixed toward near-black) with white text and a light accent (`--rail-hi`) for the chosen tab, ring and New list. It follows the color chosen in Settings.
 - **A warm grey page** with each task as its own white card, not one box with hairlines.
 - **Rounded-square checkboxes** and 10px buttons in place of Google's circles and pills.
 - **The running timer** (2026-12-01, the owner found it plain): the top of the screen is a full-width band in the rail color, holding the back button, task and step names, the clock in white inside a big pace ring (300px on phones, 360px on computers; fills with the step's time, soft amber past the plan), and Done (white) and Pause (translucent). Questions, steps and notes follow on the warm page below. The break screen and the between-steps screen stay on the page.
-- **Dark mode** (2026-12-01, the owner found teal on black clashed): neutrals carry a slight teal tint (page #0F1514, sheet #18201F), the teal accent is a calmer #5CCDBC, and the rail is made from the *light* accent in both themes (44% into #06100F in dark), so it stays a real deep teal, not a grey-green.
 
 ### Day dashboard (2026-12-02)
 The owner said the app still looked like a boring Google Tasks clone, the biggest UI issue. They chose to turn the Tasks page into a day dashboard, changing its shape, not just its colors:
@@ -255,6 +254,20 @@ The owner said the app still looked like a boring Google Tasks clone, the bigges
   - This replaces the separate nudge cards and the small today rings in the sidebar and phone header.
 - **Groups:** tasks fall under **Today** (due or planned today, overdue, or running), **This week** (within 6 days), **Later**, and **No date**. Each heading is small uppercase in the accent color, with a count and the minutes left on the right. Headings are skipped when everything falls in one group. Dragging and Alt+arrows move a task within its group (`groupSlot`).
 - **Time bars:** a timed task with minutes shows a 6px bar before its length. The bar grows with the minutes (up to 90 min, then full 120px) and fills as steps get done.
+
+### Task editor (2026-12-02)
+The owner found editing a task confusing. A row of mixed chips (list select, due pill, time select, ✕, a big dashed Add a step box, Time this task) became clear labeled rows:
+- The name, then **Add details** as quiet text (it only gets a box on hover or focus).
+- A block of rows divided by hairlines, each one an icon, a muted label in a 92px column (74px on phones), then the value:
+  - **List** (only if you have lists)
+  - **Due**: the date, any-time select and ✕, or "Add a due date" in accent
+  - **Work on it**: the day, or "Pick a day" (timed tasks only)
+  - **Length** (stopwatch icon, one-step timed tasks)
+  - **Timer**: "Off" with Time this task, or "On · about 20 min left" with Turn off
+- A small uppercase **Steps** label with "1 of 3 done", the steps, and a plain "+ Add a step" row.
+- A footer above a hairline: a red **Delete** text button on the left, then **Start** (outlined) and **Done** (filled) on the right.
+
+List chips on phones now share one shape: 34px pills, the chosen one filled with the accent, New list a dashed pill (just a + under 480px). Select and ⋯ are plain text buttons.
 
 ### Nudges (2026-12-01)
 For using Paced as a to-do list, where the timer gets forgotten. All inline and quiet, never popups:
