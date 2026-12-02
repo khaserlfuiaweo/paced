@@ -273,7 +273,6 @@ body.reordering .list-chip:not(.on) { border-style: dashed; border-color: var(--
 .edit-notes:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .edit-notes:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
 .edit-notes::placeholder { color: var(--muted); }
-.task.editing.plain .min-field { display: none; }
 .edit-foot .btn.text { padding-inline: 10px; }
 /* Editing a task right in the list */
 .task.editing { margin: 2px 0; padding: 0 12px 12px 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); cursor: default; }
@@ -293,6 +292,10 @@ body.reordering .list-chip:not(.on) { border-style: dashed; border-color: var(--
 .edit-chips > .min-field { min-height: 34px; border-radius: 999px; padding-right: 12px; background: transparent; }
 .min-field.quiet { border-color: transparent; background: transparent; }
 .min-field.quiet:hover { border-color: var(--line); }
+/* A step with no minutes yet shows a dashed "+ min" box, so it's clear you can add them */
+.min-field.quiet:has(input:placeholder-shown) { border: 1px dashed color-mix(in srgb, var(--accent) 50%, var(--line)); color: var(--accent); }
+.min-field.quiet:has(input:placeholder-shown):hover { background: var(--accent-soft); }
+.min-field.quiet input::placeholder { color: var(--accent); font-weight: 700; opacity: 1; }
 .min-field.quiet input { font-family: var(--font-body); font-size: var(--fs-sm); width: 2.6em; padding: 6px 2px; }
 .steps.subs .icon-btn { width: 34px; height: 34px; }
 /* Add a step looks like a button until you click into it, then it's a field to type in */
@@ -3078,7 +3081,7 @@ function editorHTML(t) {
         <textarea class="step-title" rows="1" id="st-${s.id}" data-field="title" data-step="${s.id}" aria-label="Step name">${esc(s.title)}</textarea>
         ${sub}
       </div>
-      <label class="min-field quiet" title="Minutes (optional)"><input type="number" id="sm-${s.id}" min="1" max="600" inputmode="numeric" data-field="est" data-step="${s.id}" value="${s.est ?? ''}" placeholder="–" aria-label="Minutes for ${esc(s.title)} (optional)"><span>min</span></label>
+      <label class="min-field quiet" title="Minutes (optional)"><input type="number" id="sm-${s.id}" min="1" max="600" inputmode="numeric" data-field="est" data-step="${s.id}" value="${s.est ?? ''}" placeholder="+" aria-label="Minutes for ${esc(s.title)} (optional)"><span>min</span></label>
       <button class="icon-btn" data-act="delete-step" data-id="${t.id}" data-step="${s.id}" title="Delete step" aria-label="Delete step: ${esc(s.title)}">${ICON.x}</button>
     </li>`;
   }).join('');
@@ -3103,7 +3106,7 @@ function editorHTML(t) {
         <form class="sub-add" id="detail-add">
           <span class="add-icon" aria-hidden="true">${ICON.plus}</span>
           <input id="detail-step" class="text-input" placeholder="Add a step" autocomplete="off" aria-label="Add a step">
-          <label class="min-field quiet"><input id="detail-min" type="number" min="1" max="600" inputmode="numeric" placeholder="–" aria-label="Minutes for the new step (optional)"><span>min</span></label>
+          <label class="min-field quiet"><input id="detail-min" type="number" min="1" max="600" inputmode="numeric" placeholder="+" aria-label="Minutes for the new step (optional)"><span>min</span></label>
           <button type="submit" class="btn text">Add</button>
         </form>
       </div>
