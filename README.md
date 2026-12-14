@@ -57,6 +57,8 @@ When it runs as a Claude artifact on claude.ai, tasks are saved to your Claude a
 
 ## Website (GitHub Pages)
 
+Two old versions stay on the site to show how Paced developed: the very first website (Oct 28, 2026) at `/paced/v1/` and the mid-November one (Nov 16, 2026) at `/paced/v2/`. They're fixed copies of those builds, not built from `paced.html`. Sign-in is off in them and they save under their own names in the browser, so they can't touch anyone's real tasks. Don't edit them; `build-pages.sh` leaves them alone.
+
 The site is at https://khaserlfuiaweo.github.io/paced/. `index.html` is the version for the website. After changing `paced.html`, rebuild it with:
 
 ```sh
